@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>બ્રહ્મવીર કન્સ્ટ્રક્શન (NM) - BBS કેલ્ક્યુલેટર</title>
+<title>બ્રહ્મવીર કન્સ્ટ્રક્શન (NM) - TMT સ્ટીલ BBS કેલ્ક્યુલેટર</title>
 <style>
   :root {
     --primary: #0b1329;
+    --accent: #2563eb;
     --gold: #d97706;
     --gold-light: #fef3c7;
     --border: #cbd5e1;
@@ -17,6 +18,7 @@
   }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { margin: 0; padding: 10px; background: var(--bg); color: var(--text); padding-bottom: 95px; }
+
   .header-card {
     background: var(--primary);
     color: #fff;
@@ -41,7 +43,7 @@
   .header-actions { display: flex; gap: 6px; }
   .btn-top {
     border: none;
-    padding: 6px 10px;
+    padding: 7px 12px;
     border-radius: 6px;
     font-weight: 700;
     font-size: 11px;
@@ -58,6 +60,7 @@
     padding: 12px;
     margin-bottom: 12px;
   }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; margin-bottom: 10px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   label { font-size: 12px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px; }
   input, select {
@@ -71,6 +74,26 @@
     background: #fff;
   }
 
+  .file-manage-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .btn-file-act {
+    flex: 1;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  /* MM Controller */
   .mm-control-wrap { display: flex; align-items: center; gap: 4px; }
   .btn-step {
     background: #e2e8f0;
@@ -84,7 +107,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #2563eb;
+    color: var(--accent);
   }
   .mm-display-btn {
     flex: 1;
@@ -126,6 +149,7 @@
     margin-top: 6px;
   }
 
+  /* Table */
   .table-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -143,6 +167,13 @@
   table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
   th { background: #f1f5f9; padding: 8px 4px; border-bottom: 1px solid var(--border); font-weight: 700; }
   td { padding: 8px 4px; border-bottom: 1px solid #f1f5f9; font-weight: 600; }
+  tfoot td {
+    background: #fef08a;
+    font-weight: 800;
+    color: #854d0e;
+    border-top: 2px solid #eab308;
+    padding: 9px 4px;
+  }
   .btn-del {
     background: #fee2e2;
     color: #ef4444;
@@ -153,6 +184,7 @@
     cursor: pointer;
   }
 
+  /* Floating Bottom Footer */
   .sticky-footer {
     position: fixed;
     bottom: 0;
@@ -169,10 +201,19 @@
   .total-left { font-size: 12px; opacity: 0.9; }
   .total-right { text-align: right; }
   .total-val { font-size: 20px; font-weight: 900; color: #facc15; }
+
+  @media print {
+    body { padding: 0; background: #fff; }
+    .sticky-footer, .form-box, .btn-del, .header-actions { display: none !important; }
+    .table-card { border: none; }
+    th, td, tfoot td { border: 1px solid #000 !important; color: #000 !important; }
+    tfoot td { background: #eee !important; }
+  }
 </style>
 </head>
 <body>
 
+  <!-- Header -->
   <div class="header-card">
     <div class="header-left">
       <div class="logo-box">NM</div>
@@ -187,19 +228,29 @@
     </div>
   </div>
 
+  <!-- Client & File Info -->
   <div class="form-box">
-    <div class="grid-2">
+    <div class="grid-3">
+      <div>
+        <label>ફાઈલ નં.</label>
+        <input type="text" id="fileNumber" placeholder="દા.ત. 101" value="101">
+      </div>
       <div>
         <label>ગ્રાહકનું નામ</label>
-        <input type="text" id="clientName" placeholder="નામ લખો">
+        <input type="text" id="clientName" placeholder="ગ્રાહકનું નામ">
       </div>
       <div>
         <label>ગામ / શહેર</label>
-        <input type="text" id="clientCity" placeholder="ગામ લખો">
+        <input type="text" id="clientCity" placeholder="ગામ">
       </div>
+    </div>
+    <div class="file-manage-bar">
+      <button type="button" class="btn-file-act" onclick="saveCurrentFile()">💾 ફાઈલ સેવ / અપડેટ</button>
+      <button type="button" class="btn-file-act" onclick="loadSavedFile()">📂 જૂની ફાઈલ ખોલો</button>
     </div>
   </div>
 
+  <!-- Steel Input Box -->
   <div class="form-box">
     <div class="grid-2">
       <div>
@@ -224,7 +275,7 @@
     </div>
 
     <div>
-      <label>લંબાઈ (દા.ત. 15' 6" અથવા 15.6)</label>
+      <label>લંબાઈ (દા.ત. 15' 6", 15.6 અથવા 15 6)</label>
       <input type="text" id="lengthInput" placeholder="15' 6&quot;" value="15' 6&quot;">
     </div>
 
@@ -243,6 +294,7 @@
     <button type="button" class="btn-reset" onclick="resetForm()">નવું માપ / સાફ કરો</button>
   </div>
 
+  <!-- Itemized List Table -->
   <div class="table-card">
     <div class="table-head-title">૧. સળિયા કટીંગ યાદી (ITEMIZED CUTTING LIST)</div>
     <table>
@@ -263,9 +315,19 @@
           <td colspan="8" style="padding: 16px; color: #94a3b8;">હજુ સુધી કોઈ માપ ઉમેરેલ નથી.</td>
         </tr>
       </tbody>
+      <tfoot id="tableFoot" style="display: none;">
+        <tr>
+          <td colspan="4" style="text-align: right; padding-right: 8px;">કુલ સરવાળો (TOTAL):</td>
+          <td id="footQty">0</td>
+          <td id="footLength">0'</td>
+          <td id="footWeight">0.00 Kg</td>
+          <td>-</td>
+        </tr>
+      </tfoot>
     </table>
   </div>
 
+  <!-- Bottom Floating Total -->
   <div class="sticky-footer">
     <div class="total-left">
       કુલ સળિયા નંગ: <b id="totalBarsCount">0</b> નંગ<br>
@@ -279,7 +341,7 @@
 
 <script>
   const mmSizes = [6, 8, 10, 12, 16, 20, 25, 32];
-  let currentMMIndex = 3;
+  let currentMMIndex = 3; // 12 mm
   let items = [];
 
   function updateMMDisplay() {
@@ -298,20 +360,42 @@
     updateMMDisplay();
   }
 
-  function parseFeet(inputStr) {
-    if (!inputStr) return 0;
+  // Parse feet-inches & format clean (handles 15.6, 15 6, 15'6")
+  function parseAndFormatFeet(inputStr) {
+    if (!inputStr) return { feetVal: 0, text: "" };
     inputStr = inputStr.trim().replace(/”|″/g, '"').replace(/’|′/g, "'");
+
+    let feet = 0;
+    let inches = 0;
+
     if (inputStr.includes("'")) {
       const parts = inputStr.split("'");
-      const feet = parseFloat(parts[0]) || 0;
-      let inches = 0;
+      feet = parseFloat(parts[0]) || 0;
       if (parts[1]) {
         inches = parseFloat(parts[1].replace('"', '')) || 0;
       }
-      return feet + (inches / 12);
+    } else if (inputStr.includes(".")) {
+      const parts = inputStr.split(".");
+      feet = parseFloat(parts[0]) || 0;
+      inches = parseFloat(parts[1]) || 0;
+    } else if (inputStr.includes(" ")) {
+      const parts = inputStr.split(" ");
+      feet = parseFloat(parts[0]) || 0;
+      inches = parseFloat(parts[1]) || 0;
+    } else {
+      feet = parseFloat(inputStr) || 0;
+      inches = 0;
     }
-    const val = parseFloat(inputStr);
-    return isNaN(val) ? 0 : val;
+
+    if (inches >= 12) {
+      feet += Math.floor(inches / 12);
+      inches = inches % 12;
+    }
+
+    const totalDecimalFeet = feet + (inches / 12);
+    const displayText = inches > 0 ? `${feet}' ${inches}"` : `${feet}'`;
+
+    return { feetVal: totalDecimalFeet, text: displayText };
   }
 
   function addItemToList() {
@@ -330,19 +414,19 @@
       return;
     }
 
-    const singleLengthFeet = parseFeet(lengthRaw);
-    if (singleLengthFeet <= 0) {
+    const parsed = parseAndFormatFeet(lengthRaw);
+    if (parsed.feetVal <= 0) {
       alert("લંબાઈનું માપ યોગ્ય નથી.");
       return;
     }
 
-    const totalLengthFeet = singleLengthFeet * qty;
+    const totalLengthFeet = parsed.feetVal * qty;
     const totalLengthMeter = totalLengthFeet * 0.3048;
     const weightKg = ((mm * mm) / 162) * totalLengthMeter;
 
     items.push({
       type: barType,
-      rawLength: lengthRaw,
+      rawLength: parsed.text,
       mm: mm,
       qty: qty,
       totalFeet: totalLengthFeet.toFixed(1),
@@ -367,8 +451,11 @@
 
   function renderTable() {
     const tbody = document.getElementById('tableBody');
+    const tfoot = document.getElementById('tableFoot');
+
     if (items.length === 0) {
       tbody.innerHTML = '<tr><td colspan="8" style="padding: 16px; color: #94a3b8;">હજુ સુધી કોઈ માપ ઉમેરેલ નથી.</td></tr>';
+      tfoot.style.display = 'none';
       document.getElementById('grandTotalWeight').innerText = '0.00 Kg';
       document.getElementById('totalBarsCount').innerText = '0';
       document.getElementById('fullBarsCount').innerText = '0';
@@ -389,20 +476,64 @@
         <tr>
           <td>${idx + 1}</td>
           <td style="text-align: left; padding-left: 6px;">${item.type}</td>
-          <td>${item.rawLength}</td>
-          <td><b>${item.mm}</b></td>
+          <td><b>${item.rawLength}</b></td>
+          <td>${item.mm} mm</td>
           <td>${item.qty}</td>
           <td>${item.totalFeet}'</td>
-          <td>${item.weight.toFixed(2)}</td>
+          <td><b>${item.weight.toFixed(2)}</b></td>
           <td><button type="button" class="btn-del" onclick="removeItem(${idx})">✕</button></td>
         </tr>
       `;
     });
 
     tbody.innerHTML = rowsHtml;
+    tfoot.style.display = 'table-footer-group';
+
+    // Update Table Footer (Below Weight Row)
+    document.getElementById('footQty').innerText = totalQty;
+    document.getElementById('footLength').innerText = grandTotalFeet.toFixed(1) + "'";
+    document.getElementById('footWeight').innerText = grandWeight.toFixed(2) + ' Kg';
+
+    // Update Bottom Sticky Bar
     document.getElementById('grandTotalWeight').innerText = grandWeight.toFixed(2) + ' Kg';
     document.getElementById('totalBarsCount').innerText = totalQty;
     document.getElementById('fullBarsCount').innerText = (grandTotalFeet / 40).toFixed(1);
+  }
+
+  // Save / Update file locally by File Number
+  function saveCurrentFile() {
+    const fileNo = document.getElementById('fileNumber').value.trim();
+    if (!fileNo) {
+      alert("કૃપા કરીને ફાઈલ નંબર દાખલ કરો.");
+      return;
+    }
+    const data = {
+      fileNo: fileNo,
+      clientName: document.getElementById('clientName').value,
+      clientCity: document.getElementById('clientCity').value,
+      items: items
+    };
+    localStorage.setItem('BBS_FILE_' + fileNo, JSON.stringify(data));
+    alert("ફાઈલ નં. " + fileNo + " સફળતાપૂર્વક સેવ/અપડેટ થઈ ગઈ છે!");
+  }
+
+  // Load old file
+  function loadSavedFile() {
+    const fileNo = prompt("જે ફાઈલ ખોલવી હોય તેનો ફાઈલ નંબર લખો:", document.getElementById('fileNumber').value);
+    if (!fileNo) return;
+
+    const saved = localStorage.getItem('BBS_FILE_' + fileNo);
+    if (!saved) {
+      alert("ફાઈલ નં. " + fileNo + " મળેલ નથી.");
+      return;
+    }
+    const data = JSON.parse(saved);
+    document.getElementById('fileNumber').value = data.fileNo || fileNo;
+    document.getElementById('clientName').value = data.clientName || '';
+    document.getElementById('clientCity').value = data.clientCity || '';
+    items = data.items || [];
+    renderTable();
+    alert("ફાઈલ નં. " + fileNo + " નો ડેટા લોડ થઈ ગયો છે!");
   }
 
   function shareWhatsApp() {
@@ -410,11 +541,12 @@
       alert("વોટ્સએપ શેર કરવા માટે પહેલાં ઓછામાં ઓછું એક માપ ઉમેરો.");
       return;
     }
+    const fileNo = document.getElementById('fileNumber').value || '-';
     const client = document.getElementById('clientName').value || 'ગ્રાહક';
     const city = document.getElementById('clientCity').value || '-';
     let text = `*બ્રહ્મવીર કન્સ્ટ્રક્શન (NM)*\n`;
     text += `*TMT સ્ટીલ કટીંગ યાદી (BBS)*\n`;
-    text += `ગ્રાહક: ${client} (${city})\n`;
+    text += `ફાઈલ નં: ${fileNo} | ગ્રાહક: ${client} (${city})\n`;
     text += `--------------------------------\n`;
 
     items.forEach((it, i) => {
@@ -424,7 +556,7 @@
     const grandWeight = document.getElementById('grandTotalWeight').innerText;
     const fullBars = document.getElementById('fullBarsCount').innerText;
     text += `--------------------------------\n`;
-    text += `*કુલ વજન: ${grandWeight}*\n`;
+    text += `*કુલ વજન (ટોટલ): ${grandWeight}*\n`;
     text += `*૪૦ ફૂટના આખા સળિયા: ${fullBars} નંગ*\n`;
 
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
