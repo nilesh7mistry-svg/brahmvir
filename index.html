@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>બ્રહ્મવીર કન્સ્ટ્રક્શન (NM) - TMT સ્ટીલ BBS કેલ્ક્યુલેટર</title>
 <style>
   :root {
@@ -17,7 +19,7 @@
     --bg: #f8fafc;
   }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; padding: 10px; background: var(--bg); color: var(--text); padding-bottom: 95px; }
+  body { margin: 0; padding: 10px; background: var(--bg); color: var(--text); padding-bottom: 120px; }
 
   .header-card {
     background: var(--primary);
@@ -149,7 +151,7 @@
     margin-top: 6px;
   }
 
-  /* Table */
+  /* Tables */
   .table-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -163,17 +165,12 @@
     padding: 10px 12px;
     border-bottom: 1px solid var(--border);
     background: #f8fafc;
+    color: var(--primary);
   }
   table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
   th { background: #f1f5f9; padding: 8px 4px; border-bottom: 1px solid var(--border); font-weight: 700; }
   td { padding: 8px 4px; border-bottom: 1px solid #f1f5f9; font-weight: 600; }
-  tfoot td {
-    background: #fef08a;
-    font-weight: 800;
-    color: #854d0e;
-    border-top: 2px solid #eab308;
-    padding: 9px 4px;
-  }
+  
   .btn-del {
     background: #fee2e2;
     color: #ef4444;
@@ -184,6 +181,31 @@
     cursor: pointer;
   }
 
+  /* MM Summary Table specific */
+  .mm-table th { background: #e0f2fe; color: #0369a1; }
+  .mm-badge {
+    background: #0284c7;
+    color: #fff;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-weight: 800;
+  }
+
+  .mm-row td {
+    font-size: 13px;
+    padding: 9px 4px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .grand-row td {
+    background: #fef08a !important;
+    font-weight: 900 !important;
+    color: #854d0e !important;
+    border-top: 2px solid #ca8a04 !important;
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+
   /* Floating Bottom Footer */
   .sticky-footer {
     position: fixed;
@@ -192,22 +214,42 @@
     right: 0;
     background: var(--primary);
     color: #fff;
-    padding: 10px 14px;
+    padding: 8px 12px;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.15);
+    z-index: 100;
+  }
+  .sticky-top-line {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #334155;
+    margin-bottom: 6px;
+  }
+  .sticky-mm-chip {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    color: #38bdf8;
+  }
+  .sticky-bottom-line {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 -3px 10px rgba(0,0,0,0.15);
   }
-  .total-left { font-size: 12px; opacity: 0.9; }
+  .total-left { font-size: 11px; opacity: 0.9; }
   .total-right { text-align: right; }
-  .total-val { font-size: 20px; font-weight: 900; color: #facc15; }
+  .total-val { font-size: 18px; font-weight: 900; color: #facc15; }
 
   @media print {
     body { padding: 0; background: #fff; }
     .sticky-footer, .form-box, .btn-del, .header-actions { display: none !important; }
-    .table-card { border: none; }
-    th, td, tfoot td { border: 1px solid #000 !important; color: #000 !important; }
-    tfoot td { background: #eee !important; }
+    .table-card { border: none; margin-bottom: 20px; }
+    th, td { border: 1px solid #000 !important; color: #000 !important; }
+    .grand-row td { background: #eee !important; color: #000 !important; }
   }
 </style>
 </head>
@@ -294,7 +336,7 @@
     <button type="button" class="btn-reset" onclick="resetForm()">નવું માપ / સાફ કરો</button>
   </div>
 
-  <!-- Itemized List Table -->
+  <!-- 1. Itemized Cutting List Table -->
   <div class="table-card">
     <div class="table-head-title">૧. સળિયા કટીંગ યાદી (ITEMIZED CUTTING LIST)</div>
     <table>
@@ -315,13 +357,34 @@
           <td colspan="8" style="padding: 16px; color: #94a3b8;">હજુ સુધી કોઈ માપ ઉમેરેલ નથી.</td>
         </tr>
       </tbody>
-      <tfoot id="tableFoot" style="display: none;">
+    </table>
+  </div>
+
+  <!-- 2. MM-Wise Grand Total Summary Table -->
+  <div class="table-card">
+    <div class="table-head-title">૨. સાઈઝ મુજબ ગ્રાન્ડ ટોટલ સમરી (MM-WISE GRAND TOTAL)</div>
+    <table class="mm-table">
+      <thead>
         <tr>
-          <td colspan="4" style="text-align: right; padding-right: 8px;">કુલ સરવાળો (TOTAL):</td>
-          <td id="footQty">0</td>
-          <td id="footLength">0'</td>
-          <td id="footWeight">0.00 Kg</td>
-          <td>-</td>
+          <th>સાઈઝ (MM)</th>
+          <th>કુલ નંગ</th>
+          <th>કુલ લંબાઈ</th>
+          <th>૪૦ ફૂટના આખા સળિયા</th>
+          <th>ટોટલ વજન (Kg)</th>
+        </tr>
+      </thead>
+      <tbody id="mmSummaryBody">
+        <tr>
+          <td colspan="5" style="padding: 14px; color: #94a3b8;">કોઈ વિગત નથી.</td>
+        </tr>
+      </tbody>
+      <tfoot id="mmSummaryFoot" style="display: none;">
+        <tr class="grand-row">
+          <td>બધાનું કુલ ટોટલ</td>
+          <td id="mmFootQty">0</td>
+          <td id="mmFootLength">0'</td>
+          <td id="mmFootBars">0</td>
+          <td id="mmFootWeight">0.00 Kg</td>
         </tr>
       </tfoot>
     </table>
@@ -329,17 +392,37 @@
 
   <!-- Bottom Floating Total -->
   <div class="sticky-footer">
-    <div class="total-left">
-      કુલ સળિયા નંગ: <b id="totalBarsCount">0</b> નંગ<br>
-      ૪૦ ફૂટના આખા સળિયા: <b id="fullBarsCount">0</b> નંગ
+    <div class="sticky-top-line" id="stickyMMSummary">
+      <span style="font-size: 11px; opacity: 0.7;">માપ ઉમેરતાં જ સાઈઝ મુજબ ટોટલ અહીં દેખાશે...</span>
     </div>
-    <div class="total-right">
-      <div style="font-size: 11px;">કુલ વજન (ગ્રાન્ડ ટોટલ)</div>
-      <div class="total-val" id="grandTotalWeight">0.00 Kg</div>
+    <div class="sticky-bottom-line">
+      <div class="total-left">
+        કુલ સળિયા: <b id="totalBarsCount">0</b> નંગ | ૪૦': <b id="fullBarsCount">0</b>
+      </div>
+      <div class="total-right">
+        <span style="font-size: 10px;">બધાનું કુલ વજન:</span>
+        <span class="total-val" id="grandTotalWeight">0.00 Kg</span>
+      </div>
     </div>
   </div>
 
 <script>
+  if ('serviceWorker' in navigator) {
+    const swCode = `
+      const CACHE_NAME = 'brahmvir-bbs-v3';
+      self.addEventListener('install', (e) => {
+        e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href])));
+        self.skipWaiting();
+      });
+      self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+      self.addEventListener('fetch', (e) => {
+        e.respondWith(caches.match(e.request).then((res) => res || fetch(e.request).catch(() => caches.match(self.location.href))));
+      });
+    `;
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+  }
+
   const mmSizes = [6, 8, 10, 12, 16, 20, 25, 32];
   let currentMMIndex = 3; // 12 mm
   let items = [];
@@ -360,7 +443,6 @@
     updateMMDisplay();
   }
 
-  // Parse feet-inches & format clean (handles 15.6, 15 6, 15'6")
   function parseAndFormatFeet(inputStr) {
     if (!inputStr) return { feetVal: 0, text: "" };
     inputStr = inputStr.trim().replace(/”|″/g, '"').replace(/’|′/g, "'");
@@ -371,9 +453,7 @@
     if (inputStr.includes("'")) {
       const parts = inputStr.split("'");
       feet = parseFloat(parts[0]) || 0;
-      if (parts[1]) {
-        inches = parseFloat(parts[1].replace('"', '')) || 0;
-      }
+      if (parts[1]) inches = parseFloat(parts[1].replace('"', '')) || 0;
     } else if (inputStr.includes(".")) {
       const parts = inputStr.split(".");
       feet = parseFloat(parts[0]) || 0;
@@ -384,7 +464,6 @@
       inches = parseFloat(parts[1]) || 0;
     } else {
       feet = parseFloat(inputStr) || 0;
-      inches = 0;
     }
 
     if (inches >= 12) {
@@ -434,13 +513,13 @@
       rate: rate
     });
 
-    renderTable();
+    renderAll();
     document.getElementById('lengthInput').value = '';
   }
 
   function removeItem(index) {
     items.splice(index, 1);
-    renderTable();
+    renderAll();
   }
 
   function resetForm() {
@@ -449,35 +528,26 @@
     document.getElementById('rateInput').value = '';
   }
 
-  function renderTable() {
-    const tbody = document.getElementById('tableBody');
-    const tfoot = document.getElementById('tableFoot');
+  function renderAll() {
+    renderItemTable();
+    renderMMSummary();
+  }
 
+  function renderItemTable() {
+    const tbody = document.getElementById('tableBody');
     if (items.length === 0) {
       tbody.innerHTML = '<tr><td colspan="8" style="padding: 16px; color: #94a3b8;">હજુ સુધી કોઈ માપ ઉમેરેલ નથી.</td></tr>';
-      tfoot.style.display = 'none';
-      document.getElementById('grandTotalWeight').innerText = '0.00 Kg';
-      document.getElementById('totalBarsCount').innerText = '0';
-      document.getElementById('fullBarsCount').innerText = '0';
       return;
     }
 
     let rowsHtml = '';
-    let grandWeight = 0;
-    let totalQty = 0;
-    let grandTotalFeet = 0;
-
     items.forEach((item, idx) => {
-      grandWeight += item.weight;
-      totalQty += item.qty;
-      grandTotalFeet += parseFloat(item.totalFeet);
-
       rowsHtml += `
         <tr>
           <td>${idx + 1}</td>
           <td style="text-align: left; padding-left: 6px;">${item.type}</td>
           <td><b>${item.rawLength}</b></td>
-          <td>${item.mm} mm</td>
+          <td><span class="mm-badge">${item.mm} mm</span></td>
           <td>${item.qty}</td>
           <td>${item.totalFeet}'</td>
           <td><b>${item.weight.toFixed(2)}</b></td>
@@ -485,22 +555,82 @@
         </tr>
       `;
     });
+    tbody.innerHTML = rowsHtml;
+  }
+
+  // MM-Wise automatic separation & Totals
+  function renderMMSummary() {
+    const tbody = document.getElementById('mmSummaryBody');
+    const tfoot = document.getElementById('mmSummaryFoot');
+    const stickyChips = document.getElementById('stickyMMSummary');
+
+    if (items.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="padding: 14px; color: #94a3b8;">કોઈ વિગત નથી.</td></tr>';
+      tfoot.style.display = 'none';
+      stickyChips.innerHTML = '<span style="font-size: 11px; opacity: 0.7;">માપ ઉમેરતાં જ સાઈઝ મુજબ ટોટલ અહીં દેખાશે...</span>';
+      document.getElementById('grandTotalWeight').innerText = '0.00 Kg';
+      document.getElementById('totalBarsCount').innerText = '0';
+      document.getElementById('fullBarsCount').innerText = '0';
+      return;
+    }
+
+    const summary = {};
+    items.forEach(item => {
+      if (!summary[item.mm]) {
+        summary[item.mm] = { qty: 0, feet: 0, weight: 0 };
+      }
+      summary[item.mm].qty += item.qty;
+      summary[item.mm].feet += parseFloat(item.totalFeet);
+      summary[item.mm].weight += item.weight;
+    });
+
+    const sortedMMs = Object.keys(summary).map(Number).sort((a, b) => a - b);
+
+    let rowsHtml = '';
+    let chipsHtml = '';
+    let grandQty = 0;
+    let grandFeet = 0;
+    let grandWeight = 0;
+
+    sortedMMs.forEach(mm => {
+      const data = summary[mm];
+      const fullBars = (data.feet / 40).toFixed(1);
+
+      grandQty += data.qty;
+      grandFeet += data.feet;
+      grandWeight += data.weight;
+
+      rowsHtml += `
+        <tr class="mm-row">
+          <td><span class="mm-badge">${mm} mm</span></td>
+          <td><b>${data.qty}</b> નંગ</td>
+          <td>${data.feet.toFixed(1)}'</td>
+          <td><b>${fullBars}</b> આખા</td>
+          <td style="color: #b45309; font-weight: 900; font-size: 14px;">${data.weight.toFixed(2)} Kg</td>
+        </tr>
+      `;
+
+      chipsHtml += `
+        <div class="sticky-mm-chip">
+          <b>${mm}mm:</b> ${data.weight.toFixed(1)} Kg (${fullBars} સળિયા)
+        </div>
+      `;
+    });
 
     tbody.innerHTML = rowsHtml;
     tfoot.style.display = 'table-footer-group';
+    stickyChips.innerHTML = chipsHtml;
 
-    // Update Table Footer (Below Weight Row)
-    document.getElementById('footQty').innerText = totalQty;
-    document.getElementById('footLength').innerText = grandTotalFeet.toFixed(1) + "'";
-    document.getElementById('footWeight').innerText = grandWeight.toFixed(2) + ' Kg';
+    document.getElementById('mmFootQty').innerText = grandQty + " નંગ";
+    document.getElementById('mmFootLength').innerText = grandFeet.toFixed(1) + "'";
+    document.getElementById('mmFootBars').innerText = (grandFeet / 40).toFixed(1) + " આખા";
+    document.getElementById('mmFootWeight').innerText = grandWeight.toFixed(2) + " Kg";
 
-    // Update Bottom Sticky Bar
     document.getElementById('grandTotalWeight').innerText = grandWeight.toFixed(2) + ' Kg';
-    document.getElementById('totalBarsCount').innerText = totalQty;
-    document.getElementById('fullBarsCount').innerText = (grandTotalFeet / 40).toFixed(1);
+    document.getElementById('totalBarsCount').innerText = grandQty;
+    document.getElementById('fullBarsCount').innerText = (grandFeet / 40).toFixed(1);
   }
 
-  // Save / Update file locally by File Number
   function saveCurrentFile() {
     const fileNo = document.getElementById('fileNumber').value.trim();
     if (!fileNo) {
@@ -517,7 +647,6 @@
     alert("ફાઈલ નં. " + fileNo + " સફળતાપૂર્વક સેવ/અપડેટ થઈ ગઈ છે!");
   }
 
-  // Load old file
   function loadSavedFile() {
     const fileNo = prompt("જે ફાઈલ ખોલવી હોય તેનો ફાઈલ નંબર લખો:", document.getElementById('fileNumber').value);
     if (!fileNo) return;
@@ -532,7 +661,7 @@
     document.getElementById('clientName').value = data.clientName || '';
     document.getElementById('clientCity').value = data.clientCity || '';
     items = data.items || [];
-    renderTable();
+    renderAll();
     alert("ફાઈલ નં. " + fileNo + " નો ડેટા લોડ થઈ ગયો છે!");
   }
 
@@ -545,19 +674,36 @@
     const client = document.getElementById('clientName').value || 'ગ્રાહક';
     const city = document.getElementById('clientCity').value || '-';
     let text = `*બ્રહ્મવીર કન્સ્ટ્રક્શન (NM)*\n`;
-    text += `*TMT સ્ટીલ કટીંગ યાદી (BBS)*\n`;
+    text += `*TMT સ્ટીલ BBS રિપોર્ટ*\n`;
     text += `ફાઈલ નં: ${fileNo} | ગ્રાહક: ${client} (${city})\n`;
     text += `--------------------------------\n`;
+    text += `*૧. કટીંગ યાદી:*\n`;
 
     items.forEach((it, i) => {
-      text += `${i + 1}. ${it.type} | ${it.mm}mm | ${it.rawLength} x ${it.qty} નંગ = ${it.weight.toFixed(2)} Kg\n`;
+      text += `${i + 1}. ${it.type} | ${it.mm}mm | ${it.rawLength} x ${it.qty} = ${it.weight.toFixed(2)} Kg\n`;
+    });
+
+    const summary = {};
+    items.forEach(it => {
+      if (!summary[it.mm]) summary[it.mm] = { weight: 0, feet: 0, qty: 0 };
+      summary[it.mm].weight += it.weight;
+      summary[it.mm].feet += parseFloat(it.totalFeet);
+      summary[it.mm].qty += it.qty;
+    });
+
+    text += `--------------------------------\n`;
+    text += `*૨. સાઈઝ મુજબ ટોટલ (MM Totals):*\n`;
+    Object.keys(summary).map(Number).sort((a,b)=>a-b).forEach(mm => {
+      const s = summary[mm];
+      const bars = (s.feet / 40).toFixed(1);
+      text += `• *${mm} mm* = *${s.weight.toFixed(2)} Kg* (૪૦' આખા: ${bars} નંગ)\n`;
     });
 
     const grandWeight = document.getElementById('grandTotalWeight').innerText;
     const fullBars = document.getElementById('fullBarsCount').innerText;
     text += `--------------------------------\n`;
-    text += `*કુલ વજન (ટોટલ): ${grandWeight}*\n`;
-    text += `*૪૦ ફૂટના આખા સળિયા: ${fullBars} નંગ*\n`;
+    text += `*બધાનું કુલ ટોટલ વજન: ${grandWeight}*\n`;
+    text += `*કુલ ૪૦ ફૂટના સળિયા: ${fullBars} નંગ*\n`;
 
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
