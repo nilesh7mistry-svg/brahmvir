@@ -1,174 +1,250 @@
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>બ્રહ્મવીર કન્સ્ટ્રક્શન (NM) - BBS કેલ્ક્યુલેટર</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Brahmvir NM">
-  <meta name="theme-color" content="#0b1329">
-  
-  <!-- Apple Touch Icon with NM Logo -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23ffffff'/%3E%3Cg transform='translate(15,15)'%3E%3Cpath d='M35 55 L75 18 L120 52 L120 70 L75 35 Z' fill='%23d97706'/%3E%3Cpath d='M10 75 L68 28 L82 38 L24 85 Z' fill='%230284c7'/%3E%3Crect x='85' y='42' width='44' height='60' rx='3' fill='none' stroke='%230284c7' stroke-width='6'/%3E%3Crect x='93' y='50' width='28' height='46' fill='%23e0f2fe'/%3E%3Crect x='97' y='55' width='6' height='8' fill='%230284c7'/%3E%3Crect x='109' y='55' width='6' height='8' fill='%230284c7'/%3E%3Crect x='97' y='68' width='6' height='8' fill='%230284c7'/%3E%3Crect x='109' y='68' width='6' height='8' fill='%230284c7'/%3E%3Cpath d='M12 120 L12 70 L34 70 L34 95 L50 70 L65 70 L65 120 L45 120 L45 92 L28 120 Z' fill='%230369a1'/%3E%3Cpath d='M70 120 L70 70 L90 70 L102 96 L114 70 L134 70 L134 120 L115 120 L115 92 L102 115 L88 92 L88 120 Z' fill='%230284c7'/%3E%3Crect x='5' y='122' width='140' height='8' rx='2' fill='%23d97706'/%3E%3C/g%3E%3C/svg%3E">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1329'/%3E%3Ctext x='50' y='65' fill='%23fbbf24' font-size='42' font-family='Arial, sans-serif' font-weight='bold' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>બ્રહ્મવીર કન્સ્ટ્રક્શન (NM) - BBS કેલ્ક્યુલેટર</title>
+<style>
+  :root {
+    --primary: #0b1329;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --green: #16a34a;
+    --card: #ffffff;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; padding: 10px; background: var(--bg); color: var(--text); padding-bottom: 95px; }
+  .header-card {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .logo-box {
+    background: #fff;
+    color: #0284c7;
+    font-weight: 900;
+    font-size: 18px;
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+  .header-title h1 { margin: 0; font-size: 15px; font-weight: 700; }
+  .header-title p { margin: 2px 0 0; font-size: 11px; opacity: 0.8; }
+  .header-actions { display: flex; gap: 6px; }
+  .btn-top {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    color: #fff;
+  }
+  .btn-print { background: var(--gold); }
+  .btn-wa { background: var(--green); }
 
-  <style>
-    :root {
-      --primary: #0b1329;
-      --gold: #d97706;
-      --gold-light: #fef3c7;
-      --border-dot: #94a3b8;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg); color: var(--text-main); padding-bottom: 70px; }
-    .header { background: #0b1329; color: #fff; padding: 12px 16px; border-bottom: 2px solid var(--gold); }
-    .brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .logo-box { display: flex; align-items: center; gap: 10px; }
-    .brand-title { font-size: 17px; font-weight: 700; color: #fff; }
-    .brand-sub { font-size: 11px; color: #94a3b8; }
-    .header-btns { display: flex; gap: 6px; }
-    .h-btn { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 4px; }
-    .btn-print { background: #f59e0b; color: #000; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .container { max-width: 650px; margin: 0 auto; padding: 12px; }
-    .card { background: var(--card-bg); border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px dotted var(--border-dot); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .input-group { margin-bottom: 10px; }
-    .input-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
-    .input-box { width: 100%; height: 42px; border: 1px dotted var(--border-dot); border-radius: 8px; padding: 0 10px; font-size: 15px; background: #fff; outline: none; }
-    .input-box:focus { border-style: solid; border-color: var(--gold); }
-    .mm-control-row { display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px; align-items: center; }
-    .step-btn { height: 44px; border: 1px dotted var(--border-dot); background: #f1f5f9; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .mm-display { height: 44px; border: 1px dotted var(--gold); background: var(--gold-light); border-radius: 8px; font-size: 17px; font-weight: 800; color: #b45309; text-align: center; line-height: 44px; cursor: pointer; }
-    .btn-add { width: 100%; height: 46px; background: #0b1329; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; }
-    .btn-clear { width: 100%; height: 38px; background: #f1f5f9; color: #475569; border: 1px dotted var(--border-dot); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 6px; }
-    .table-card { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-    th { background: #f8fafc; padding: 8px 6px; border-bottom: 1px dotted var(--border-dot); font-weight: 700; color: #334155; }
-    td { padding: 9px 6px; border-bottom: 1px dotted var(--border-dot); }
-    .grand-card { background: #0b1329; color: #fff; border-radius: 12px; padding: 14px; text-align: center; border: 1px dotted #fbbf24; margin-top: 10px; }
-    .grand-num { font-size: 26px; font-weight: 800; color: #fbbf24; }
-    .del-btn { background: #fee2e2; border: 1px dotted #ef4444; color: #dc2626; border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 12px; }
-    @media print {
-      body { background: #fff; color: #000; padding: 0; }
-      .header, .card:not(.table-card):not(.grand-card), .btn-clear, .btn-add, .h-btn, .del-btn { display: none !important; }
-      .table-card { border: 1px dotted #000; box-shadow: none; }
-      th, td { border-bottom: 1px dotted #000 !important; color: #000 !important; }
-      .grand-card { background: #fff !important; color: #000 !important; border: 1px dotted #000 !important; }
-      .grand-num { color: #000 !important; }
-    }
-  </style>
+  .form-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  label { font-size: 12px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+  }
+
+  .mm-control-wrap { display: flex; align-items: center; gap: 4px; }
+  .btn-step {
+    background: #e2e8f0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 44px;
+    height: 42px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+  }
+  .mm-display-btn {
+    flex: 1;
+    height: 42px;
+    border: 1.5px dashed var(--gold);
+    background: var(--gold-light);
+    color: #b45309;
+    font-weight: 800;
+    font-size: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .btn-reset {
+    width: 100%;
+    padding: 10px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .table-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+  .table-head-title {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+  th { background: #f1f5f9; padding: 8px 4px; border-bottom: 1px solid var(--border); font-weight: 700; }
+  td { padding: 8px 4px; border-bottom: 1px solid #f1f5f9; font-weight: 600; }
+  .btn-del {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.15);
+  }
+  .total-left { font-size: 12px; opacity: 0.9; }
+  .total-right { text-align: right; }
+  .total-val { font-size: 20px; font-weight: 900; color: #facc15; }
+</style>
 </head>
 <body>
 
-<div class="header">
-  <div class="brand-row">
-    <div class="logo-box">
-      <!-- Integrated NM Logo -->
-      <svg width="44" height="44" viewBox="0 0 180 180" style="background:#fff; border-radius:8px; padding:2px;">
-        <g transform="translate(15,15)">
-          <path d="M35 55 L75 18 L120 52 L120 70 L75 35 Z" fill="#d97706"/>
-          <path d="M10 75 L68 28 L82 38 L24 85 Z" fill="#0284c7"/>
-          <rect x="85" y="42" width="44" height="60" rx="3" fill="none" stroke="#0284c7" stroke-width="6"/>
-          <rect x="93" y="50" width="28" height="46" fill="#e0f2fe"/>
-          <rect x="97" y="55" width="6" height="8" fill="#0284c7"/>
-          <rect x="109" y="55" width="6" height="8" fill="#0284c7"/>
-          <rect x="97" y="68" width="6" height="8" fill="#0284c7"/>
-          <rect x="109" y="68" width="6" height="8" fill="#0284c7"/>
-          <path d="M12 120 L12 70 L34 70 L34 95 L50 70 L65 70 L65 120 L45 120 L45 92 L28 120 Z" fill="#0369a1"/>
-          <path d="M70 120 L70 70 L90 70 L102 96 L114 70 L134 70 L134 120 L115 120 L115 92 L102 115 L88 92 L88 120 Z" fill="#0284c7"/>
-          <rect x="5" y="122" width="140" height="8" rx="2" fill="#d97706"/>
-        </g>
-      </svg>
-      <div>
-        <div class="brand-title">બ્રહ્મવીર કન્સ્ટ્રક્શન (NM)</div>
-        <div class="brand-sub">TMT સ્ટીલ BBS કેલ્ક્યુલેટર (ઓફલાઇન)</div>
+  <div class="header-card">
+    <div class="header-left">
+      <div class="logo-box">NM</div>
+      <div class="header-title">
+        <h1>બ્રહ્મવીર કન્સ્ટ્રક્શન (NM)</h1>
+        <p>TMT સ્ટીલ BBS કેલ્ક્યુલેટર (ઓફલાઇન)</p>
       </div>
     </div>
-    <div class="header-btns">
-      <button class="h-btn btn-print" onclick="window.print()">🖨️ પ્રિન્ટ</button>
-      <button class="h-btn btn-wa" onclick="shareWhatsApp()">💬 WhatsApp</button>
-    </div>
-  </div>
-</div>
-
-<div class="container">
-  <div class="card grid-2">
-    <div>
-      <label class="input-label">ગ્રાહકનું નામ</label>
-      <input type="text" id="clientName" class="input-box" placeholder="નામ લખો">
-    </div>
-    <div>
-      <label class="input-label">ગામ / શહેર</label>
-      <input type="text" id="clientCity" class="input-box" placeholder="ગામ લખો">
+    <div class="header-actions">
+      <button type="button" class="btn-top btn-print" onclick="window.print()">🖨️ પ્રિન્ટ</button>
+      <button type="button" class="btn-top btn-wa" onclick="shareWhatsApp()">💬 WhatsApp</button>
     </div>
   </div>
 
-  <div class="card">
+  <div class="form-box">
     <div class="grid-2">
-      <div class="input-group">
-        <label class="input-label">સળિયાનો પ્રકાર</label>
-        <select id="barType" class="input-box" onchange="toggleInputs()">
-          <option value="ring">૧. રિંગ (Ring)</option>
-          <option value="beam" selected>૨. બીમ (Beam)</option>
-          <option value="column">૩. કોલમ (Column)</option>
-          <option value="slab">૪. સ્લેબ સ્ટીલ (Slab Main)</option>
-          <option value="slab_top">૫. સ્લેબ ટોપ (Slab Top)</option>
-          <option value="beam_top">૬. બીમ ટોપ (Beam Top)</option>
+      <div>
+        <label>ગ્રાહકનું નામ</label>
+        <input type="text" id="clientName" placeholder="નામ લખો">
+      </div>
+      <div>
+        <label>ગામ / શહેર</label>
+        <input type="text" id="clientCity" placeholder="ગામ લખો">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <div class="grid-2">
+      <div>
+        <label>સળિયાનો પ્રકાર</label>
+        <select id="barType">
+          <option value="૧. રિંગ (Stirrups)">૧. રિંગ (Stirrups)</option>
+          <option value="૨. બીમ (Beam)" selected>૨. બીમ (Beam)</option>
+          <option value="૩. કોલમ (Column)">૩. કોલમ (Column)</option>
+          <option value="૪. સ્લેબ (Slab)">૪. સ્લેબ (Slab)</option>
+          <option value="૫. લિન્ટલ / પટ્ટી">૫. લિન્ટલ / પટ્ટી</option>
+          <option value="૬. ફુટિંગ / જાળી">૬. ફુટિંગ / જાળી</option>
         </select>
       </div>
-      <div class="input-group">
-        <label class="input-label">સાઈઝ (MM)</label>
-        <div class="mm-control-row">
-          <button class="step-btn" onclick="stepMM(-1)">▼</button>
-          <div class="mm-display" id="mmDisplay" onclick="stepMM(1)">12 mm</div>
-          <button class="step-btn" onclick="stepMM(1)">▲</button>
+      <div>
+        <label>સાઈઝ (MM)</label>
+        <div class="mm-control-wrap">
+          <button type="button" class="btn-step" onclick="changeMM(-1)">▼</button>
+          <button type="button" class="mm-display-btn" id="mmDisplay" onclick="cycleMM()">12 mm</button>
+          <button type="button" class="btn-step" onclick="changeMM(1)">▲</button>
         </div>
       </div>
     </div>
 
-    <div id="ringBox" style="display: none;">
-      <div class="grid-2">
-        <div class="input-group">
-          <label class="input-label">પહોળાઈ (ઈંચ)</label>
-          <input type="number" id="ringW" class="input-box" value="7">
-        </div>
-        <div class="input-group">
-          <label class="input-label">ઊંચાઈ (ઈંચ)</label>
-          <input type="number" id="ringH" class="input-box" value="12">
-        </div>
+    <div>
+      <label>લંબાઈ (દા.ત. 15' 6" અથવા 15.6)</label>
+      <input type="text" id="lengthInput" placeholder="15' 6&quot;" value="15' 6&quot;">
+    </div>
+
+    <div class="grid-2" style="margin-top: 10px;">
+      <div>
+        <label>નંગ (Quantity)</label>
+        <input type="number" id="qtyInput" placeholder="નંગ" value="16">
+      </div>
+      <div>
+        <label>ભાવ પ્રતિ કિલો (₹)</label>
+        <input type="number" id="rateInput" placeholder="ઓપ્શનલ">
       </div>
     </div>
 
-    <div id="lengthBox">
-      <div class="input-group">
-        <label class="input-label">લંબાઈ (દા.ત. 15' 6" અથવા 15.6)</label>
-        <input type="text" id="smartLen" class="input-box" value="15' 6&quot;">
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="input-group">
-        <label class="input-label">નંગ (Quantity)</label>
-        <input type="number" id="barQty" class="input-box" value="16">
-      </div>
-      <div class="input-group">
-        <label class="input-label">ભાવ પ્રતિ કિલો (₹)</label>
-        <input type="number" id="steelRate" class="input-box" placeholder="ઓપ્શનલ">
-      </div>
-    </div>
-
-    <button class="btn-add" onclick="addItem()">+ યાદીમાં ઉમેરો</button>
-    <button class="btn-clear" onclick="clearForm()">નવું માપ / સાફ કરો</button>
+    <button type="button" class="btn-submit" onclick="addItemToList()">+ યાદીમાં ઉમેરો</button>
+    <button type="button" class="btn-reset" onclick="resetForm()">નવું માપ / સાફ કરો</button>
   </div>
 
-  <div class="card table-card">
-    <div style="font-weight: 700; font-size: 14px; margin-bottom: 8px;">૧. સળિયા કટીંગ યાદી (ITEMIZED CUTTING LIST)</div>
+  <div class="table-card">
+    <div class="table-head-title">૧. સળિયા કટીંગ યાદી (ITEMIZED CUTTING LIST)</div>
     <table>
       <thead>
         <tr>
@@ -182,130 +258,180 @@
           <th>ક્રિયા</th>
         </tr>
       </thead>
-      <tbody id="itemsList"></tbody>
+      <tbody id="tableBody">
+        <tr>
+          <td colspan="8" style="padding: 16px; color: #94a3b8;">હજુ સુધી કોઈ માપ ઉમેરેલ નથી.</td>
+        </tr>
+      </tbody>
     </table>
   </div>
 
-  <div class="grand-card">
-    <div style="font-size: 13px; color: #94a3b8;">કુલ વજન (ગ્રાન્ડ ટોટલ)</div>
-    <div class="grand-num" id="totalKgText">0.00 Kg</div>
-    <div style="font-size: 13px; margin-top: 4px;" id="totalBarsText">૪૦ ફૂટના આખા સળિયા: 0 નંગ</div>
+  <div class="sticky-footer">
+    <div class="total-left">
+      કુલ સળિયા નંગ: <b id="totalBarsCount">0</b> નંગ<br>
+      ૪૦ ફૂટના આખા સળિયા: <b id="fullBarsCount">0</b> નંગ
+    </div>
+    <div class="total-right">
+      <div style="font-size: 11px;">કુલ વજન (ગ્રાન્ડ ટોટલ)</div>
+      <div class="total-val" id="grandTotalWeight">0.00 Kg</div>
+    </div>
   </div>
-</div>
 
 <script>
-  var mmSizes = [6, 8, 10, 12, 16, 20, 25, 32];
-  var currentMMIdx = 3;
-  var items = [
-    { type: 'રિંગ (Ring)', cut: '3' 6" (7"×12")', mm: 8, qty: 120, totalFt: 420.0, kg: 50.52 },
-    { type: 'બીમ (Beam)', cut: '15' 6"', mm: 12, qty: 16, totalFt: 248.0, kg: 67.12 },
-    { type: 'સ્લેબ સ્ટીલ (Slab Main)', cut: '10' 3"', mm: 10, qty: 45, totalFt: 461.3, kg: 86.76 },
-    { type: 'રિંગ (Ring)', cut: '3' 0" (7"×9")', mm: 8, qty: 100, totalFt: 300.0, kg: 36.06 }
-  ];
+  const mmSizes = [6, 8, 10, 12, 16, 20, 25, 32];
+  let currentMMIndex = 3;
+  let items = [];
 
-  function stepMM(dir) {
-    currentMMIdx = Math.max(0, Math.min(mmSizes.length - 1, currentMMIdx + dir));
-    document.getElementById('mmDisplay').innerText = mmSizes[currentMMIdx] + ' mm';
+  function updateMMDisplay() {
+    document.getElementById('mmDisplay').innerText = mmSizes[currentMMIndex] + ' mm';
   }
 
-  function toggleInputs() {
-    var isRing = document.getElementById('barType').value === 'ring';
-    document.getElementById('ringBox').style.display = isRing ? 'block' : 'none';
-    document.getElementById('lengthBox').style.display = isRing ? 'none' : 'block';
-    if(isRing) currentMMIdx = 1;
-    document.getElementById('mmDisplay').innerText = mmSizes[currentMMIdx] + ' mm';
+  function changeMM(direction) {
+    currentMMIndex += direction;
+    if (currentMMIndex < 0) currentMMIndex = 0;
+    if (currentMMIndex >= mmSizes.length) currentMMIndex = mmSizes.length - 1;
+    updateMMDisplay();
   }
 
-  function parseSmartFeet(val) {
-    if (!val) return 0;
-    var s = String(val).trim().replace(/["']/g, ' ');
-    var parts = s.split(/[\s-]+/).filter(Boolean);
-    var f = parseFloat(parts[0]) || 0;
-    var i = parseFloat(parts[1]) || 0;
-    return f + (i / 12);
+  function cycleMM() {
+    currentMMIndex = (currentMMIndex + 1) % mmSizes.length;
+    updateMMDisplay();
   }
 
-  function addItem() {
-    var typeSelect = document.getElementById('barType');
-    var typeText = typeSelect.options[typeSelect.selectedIndex].text.replace(/^[૦-૯\d]+\.\s*/, '');
-    var isRing = typeSelect.value === 'ring';
-    var mm = mmSizes[currentMMIdx];
-    var qty = parseInt(document.getElementById('barQty').value) || 1;
-    var cutText = '', singleFt = 0;
+  function parseFeet(inputStr) {
+    if (!inputStr) return 0;
+    inputStr = inputStr.trim().replace(/”|″/g, '"').replace(/’|′/g, "'");
+    if (inputStr.includes("'")) {
+      const parts = inputStr.split("'");
+      const feet = parseFloat(parts[0]) || 0;
+      let inches = 0;
+      if (parts[1]) {
+        inches = parseFloat(parts[1].replace('"', '')) || 0;
+      }
+      return feet + (inches / 12);
+    }
+    const val = parseFloat(inputStr);
+    return isNaN(val) ? 0 : val;
+  }
 
-    if (isRing) {
-      var w = parseFloat(document.getElementById('ringW').value) || 0;
-      var h = parseFloat(document.getElementById('ringH').value) || 0;
-      var totInches = (2 * (w + h)) + 4;
-      var f = Math.floor(totInches / 12);
-      var remIn = Math.round(totInches % 12);
-      cutText = f + "' " + remIn + '" (' + w + '"×' + h + '")';
-      singleFt = totInches / 12;
-    } else {
-      var txt = document.getElementById('smartLen').value;
-      singleFt = parseSmartFeet(txt);
-      cutText = txt;
+  function addItemToList() {
+    const barType = document.getElementById('barType').value;
+    const mm = mmSizes[currentMMIndex];
+    const lengthRaw = document.getElementById('lengthInput').value.trim();
+    const qty = parseInt(document.getElementById('qtyInput').value, 10);
+    const rate = parseFloat(document.getElementById('rateInput').value) || 0;
+
+    if (!lengthRaw) {
+      alert("કૃપા કરીને લંબાઈ દાખલ કરો.");
+      return;
+    }
+    if (isNaN(qty) || qty <= 0) {
+      alert("કૃપા કરીને સાચા નંગ દાખલ કરો.");
+      return;
     }
 
-    var totalFt = singleFt * qty;
-    var meter = totalFt * 0.3048;
-    var kgPerM = (mm * mm) / 162.28;
-    var totalKg = meter * kgPerM;
+    const singleLengthFeet = parseFeet(lengthRaw);
+    if (singleLengthFeet <= 0) {
+      alert("લંબાઈનું માપ યોગ્ય નથી.");
+      return;
+    }
 
-    items.push({ type: typeText, cut: cutText, mm: mm, qty: qty, totalFt: totalFt, kg: totalKg });
+    const totalLengthFeet = singleLengthFeet * qty;
+    const totalLengthMeter = totalLengthFeet * 0.3048;
+    const weightKg = ((mm * mm) / 162) * totalLengthMeter;
+
+    items.push({
+      type: barType,
+      rawLength: lengthRaw,
+      mm: mm,
+      qty: qty,
+      totalFeet: totalLengthFeet.toFixed(1),
+      weight: weightKg,
+      rate: rate
+    });
+
+    renderTable();
+    document.getElementById('lengthInput').value = '';
+  }
+
+  function removeItem(index) {
+    items.splice(index, 1);
     renderTable();
   }
 
-  function deleteItem(idx) {
-    items.splice(idx, 1);
-    renderTable();
+  function resetForm() {
+    document.getElementById('lengthInput').value = '';
+    document.getElementById('qtyInput').value = '1';
+    document.getElementById('rateInput').value = '';
   }
 
   function renderTable() {
-    var tb = document.getElementById('itemsList');
-    tb.innerHTML = '';
-    var sumKg = 0, sumFt = 0;
+    const tbody = document.getElementById('tableBody');
+    if (items.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="padding: 16px; color: #94a3b8;">હજુ સુધી કોઈ માપ ઉમેરેલ નથી.</td></tr>';
+      document.getElementById('grandTotalWeight').innerText = '0.00 Kg';
+      document.getElementById('totalBarsCount').innerText = '0';
+      document.getElementById('fullBarsCount').innerText = '0';
+      return;
+    }
 
-    items.forEach(function(item, idx) {
-      sumKg += item.kg;
-      sumFt += item.totalFt;
-      var tr = document.createElement('tr');
-      tr.innerHTML = '<td>#' + (idx + 1) + '</td>' +
-                     '<td>' + item.type + '</td>' +
-                     '<td>' + item.cut + '</td>' +
-                     '<td>' + item.mm + ' mm</td>' +
-                     '<td>' + item.qty + '</td>' +
-                     '<td>' + item.totalFt.toFixed(1) + ''</td>' +
-                     '<td><strong>' + item.kg.toFixed(2) + '</strong></td>' +
-                     '<td><button class="del-btn" onclick="deleteItem(' + idx + ')">✕</button></td>';
-      tb.appendChild(tr);
+    let rowsHtml = '';
+    let grandWeight = 0;
+    let totalQty = 0;
+    let grandTotalFeet = 0;
+
+    items.forEach((item, idx) => {
+      grandWeight += item.weight;
+      totalQty += item.qty;
+      grandTotalFeet += parseFloat(item.totalFeet);
+
+      rowsHtml += `
+        <tr>
+          <td>${idx + 1}</td>
+          <td style="text-align: left; padding-left: 6px;">${item.type}</td>
+          <td>${item.rawLength}</td>
+          <td><b>${item.mm}</b></td>
+          <td>${item.qty}</td>
+          <td>${item.totalFeet}'</td>
+          <td>${item.weight.toFixed(2)}</td>
+          <td><button type="button" class="btn-del" onclick="removeItem(${idx})">✕</button></td>
+        </tr>
+      `;
     });
 
-    document.getElementById('totalKgText').innerText = sumKg.toFixed(2) + ' Kg';
-    var bars40 = Math.ceil(sumFt / 40);
-    document.getElementById('totalBarsText').innerText = '૪૦ ફૂટના આખા સળિયા: ' + bars40 + ' નંગ (કુલ ' + sumFt.toFixed(0) + ' ફૂટ)';
-  }
-
-  function clearForm() {
-    document.getElementById('smartLen').value = '';
-    document.getElementById('barQty').value = '1';
+    tbody.innerHTML = rowsHtml;
+    document.getElementById('grandTotalWeight').innerText = grandWeight.toFixed(2) + ' Kg';
+    document.getElementById('totalBarsCount').innerText = totalQty;
+    document.getElementById('fullBarsCount').innerText = (grandTotalFeet / 40).toFixed(1);
   }
 
   function shareWhatsApp() {
-    var client = document.getElementById('clientName').value || 'ગ્રાહક';
-    var text = "🧱 *બ્રહ્મવીર કન્સ્ટ્રક્શન (NM)* - સળિયા વિગત\n";
-    text += "ગ્રાહક: " + client + "\n";
-    text += "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n";
-    items.forEach(function(item, i) {
-      text += (i+1) + ". " + item.type + " | " + item.cut + " | " + item.mm + "mm | " + item.qty + "નંગ | " + item.kg.toFixed(1) + "kg\n";
+    if (items.length === 0) {
+      alert("વોટ્સએપ શેર કરવા માટે પહેલાં ઓછામાં ઓછું એક માપ ઉમેરો.");
+      return;
+    }
+    const client = document.getElementById('clientName').value || 'ગ્રાહક';
+    const city = document.getElementById('clientCity').value || '-';
+    let text = `*બ્રહ્મવીર કન્સ્ટ્રક્શન (NM)*\n`;
+    text += `*TMT સ્ટીલ કટીંગ યાદી (BBS)*\n`;
+    text += `ગ્રાહક: ${client} (${city})\n`;
+    text += `--------------------------------\n`;
+
+    items.forEach((it, i) => {
+      text += `${i + 1}. ${it.type} | ${it.mm}mm | ${it.rawLength} x ${it.qty} નંગ = ${it.weight.toFixed(2)} Kg\n`;
     });
-    text += "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n";
-    text += "*કુલ વજન:* " + document.getElementById('totalKgText').innerText + "\n";
-    text += "*" + document.getElementById('totalBarsText').innerText + "*";
-    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text));
+
+    const grandWeight = document.getElementById('grandTotalWeight').innerText;
+    const fullBars = document.getElementById('fullBarsCount').innerText;
+    text += `--------------------------------\n`;
+    text += `*કુલ વજન: ${grandWeight}*\n`;
+    text += `*૪૦ ફૂટના આખા સળિયા: ${fullBars} નંગ*\n`;
+
+    const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
   }
 
-  renderTable();
+  updateMMDisplay();
 </script>
 </body>
 </html>
