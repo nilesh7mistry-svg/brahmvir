@@ -1,3 +1,12 @@
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    var s = "const C='b-v1';self.oninstall=e=>e.waitUntil(caches.open(C).then(c=>c.addAll([location.href])));self.onfetch=e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));";
+    navigator.serviceWorker.register(URL.createObjectURL(new Blob([s],{type:'application/javascript'}))).catch(function(){});
+  });
+}
+</script>
+
 <!DOCTYPE html>
 <html lang="gu" translate="no" class="notranslate">
 <head>
