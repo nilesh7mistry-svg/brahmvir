@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>NirmanPrime Accounts - Brahmvir Construction</title>
+<title>NirmanPrime 2027 - Brahmvir Construction</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Brahmvir">
 <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
 
 <script>
-// ૧૦૦% ઓફલાઇન સર્વિસ વર્કર
+// ૧૦૦% ઓફલાઇન સપોર્ટ (Offline Service Worker)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
-    var swCode = "const CACHE_NAME = 'brahmvir-v36';" +
+    var swCode = "const CACHE_NAME = 'brahmvir-2027-v1';" +
       "self.addEventListener('install', e => { self.skipWaiting(); });" +
       "self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });" +
       "self.addEventListener('fetch', e => {" +
@@ -27,7 +27,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// NM Logo Generator
+// NM બ્રાન્ડ લોગો
 (function(){
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 120 120">'
     + '<rect x="0" y="0" width="120" height="120" fill="#ffffff"/>'
@@ -55,85 +55,79 @@ if ('serviceWorker' in navigator) {
 
 <style>
 :root {
-  --app-bg: #f8fafc;
-  --card-bg: #ffffff;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --primary: #0284c7;
-  --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-  --border-c: #cbd5e1;
-  --header-bg: linear-gradient(90deg, #0f172a 0%, #1e3a5f 100%);
+  --bg-app: #090d16;
+  --bg-card: #111827;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-glow: rgba(56, 189, 248, 0.2);
+  --border-c: #1e293b;
+  --header-bg: #030712;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-/* iPhone સાચું સ્ક્રોલિંગ - ક્યારેય પેજ કપાશે નહીં */
 html, body {
   margin: 0; padding: 0;
-  min-height: 100%;
+  min-height: 100vh;
   overflow-x: hidden;
   overflow-y: auto !important;
   -webkit-overflow-scrolling: touch;
-  background: var(--app-bg);
+  background: var(--bg-app);
   color: var(--text-main);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13.5px;
 }
 
-/* TOP HEADER */
+/* ટોપ હેડર */
 .t-titlebar {
   background: var(--header-bg);
   color: #fff; min-height: 44px; display: flex; justify-content: space-between; align-items: center;
-  padding: 6px 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  padding: 6px 14px; position: sticky; top: 0; z-index: 200; border-bottom: 1px solid var(--border-c);
 }
-.t-logo-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.t-logo-text { font-size: 15px; font-weight: 900; letter-spacing: 0.5px; color: #38bdf8; }
+.t-logo-group { display: flex; align-items: center; gap: 8px; }
+.t-logo-text { font-size: 15px; font-weight: 900; color: var(--primary); letter-spacing: 0.5px; }
 .t-top-nav { display: flex; gap: 6px; align-items: center; }
-.t-theme-btn, .v16-look-select {
-  background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 6px; padding: 4px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+.t-theme-btn {
+  background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
 }
-.v16-look-select option { background: #0f172a; color: #fff; }
 
-/* TOP INFO STRIP */
+/* ટોપ ઇન્ફો પટ્ટી */
 .top-info-strip {
-  background: var(--card-bg); border-bottom: 1.5px solid var(--border-c);
-  min-height: 44px; display: flex; justify-content: space-between; align-items: center;
-  padding: 6px 12px; gap: 8px; flex-wrap: wrap;
+  background: var(--bg-card); border-bottom: 1px solid var(--border-c);
+  min-height: 42px; display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 14px; gap: 8px; flex-wrap: wrap;
 }
 .strip-left { display: flex; align-items: center; gap: 8px; }
-.strip-co { font-weight: 900; font-size: 14px; color: var(--text-main); }
+.strip-co { font-weight: 900; font-size: 13.5px; color: var(--text-main); }
 .strip-right { display: flex; align-items: center; gap: 6px; }
-.strip-cash { background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 3px 9px; border-radius: 6px; font-weight: 800; font-size: 11.5px; }
+.strip-cash { background: #064e3b; color: #6ee7b7; border: 1px solid #059669; padding: 3px 9px; border-radius: 6px; font-weight: 800; font-size: 11px; }
 
-/* HORIZONTAL APP TABS (ટોપ નેવિગેશન બાર) */
+/* હોરિઝોન્ટલ ટેબ્સ (આઇફોન સ્ક્રોલિંગ ટેબ્સ) */
 #v16TopAppNav {
-  display: flex; background: #ffffff; border-bottom: 1.5px solid var(--border-c);
+  display: flex; background: var(--bg-card); border-bottom: 1.5px solid var(--border-c);
   padding: 8px 10px; gap: 6px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;
 }
 #v16TopAppNav::-webkit-scrollbar { display: none; }
 .v16-top-tab {
-  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
-  border-radius: 20px; padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--border-c);
+  border-radius: 20px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
 }
 .v16-top-tab.active {
-  background: var(--primary-gradient); color: #fff; border-color: var(--primary);
-  box-shadow: 0 2px 6px rgba(2,132,199,0.3);
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #fff; border-color: var(--primary);
+  box-shadow: 0 2px 6px var(--primary-glow);
 }
 
-/* MAIN WORKSPACE */
-.np-workspace {
-  display: block; width: 100%; padding-bottom: 60px;
-}
+/* કન્ટેન્ટ એરિયા - ૧૦૦% સાચું સ્ક્રોલિંગ */
 .np-content-area {
-  padding: 12px; max-width: 1100px; margin: 0 auto;
+  padding: 12px; max-width: 950px; margin: 0 auto; padding-bottom: 80px;
 }
 
-/* PANELS & CARDS */
+/* પેનલ્સ અને કાર્ડ્સ */
 .welcome-screen, .view-panel {
-  background: var(--card-bg); border: 1.5px solid var(--border-c);
+  background: var(--bg-card); border: 1.5px solid var(--border-c);
   border-radius: 12px; padding: 14px; margin-bottom: 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 .view-panel { display: none; }
 .view-panel.active { display: block; }
@@ -144,94 +138,73 @@ html, body {
 .vp-title { font-size: 15px; font-weight: 900; }
 .vp-close { background: #ef4444; color: #fff; border: 0; padding: 5px 12px; border-radius: 6px; font-weight: 800; cursor: pointer; }
 
-/* KPI CARDS */
+/* KPI કાર્ડ્સ */
 .erp-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-@media(min-width: 768px) { .erp-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+@media(min-width: 600px) { .erp-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
 .erp-kpi-card {
-  background: #f8fafc; border: 1.5px solid var(--border-c); border-radius: 10px;
+  background: rgba(255,255,255,0.03); border: 1.5px solid var(--border-c); border-radius: 10px;
   padding: 10px 12px; border-left: 4px solid var(--primary); cursor: pointer;
 }
-.erp-kpi-lbl { font-size: 11px; font-weight: 800; color: #64748b; display: flex; justify-content: space-between; }
+.erp-kpi-lbl { font-size: 11px; font-weight: 800; color: var(--text-muted); display: flex; justify-content: space-between; }
 .erp-kpi-val { font-size: 15px; font-weight: 900; margin-top: 3px; }
 
-/* FORMS & INPUTS - આઇફોન ટચ માટે મોટા અને ક્લીન */
+/* ફોર્મ અને ઇનપુટ્સ */
 .t-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
 @media(min-width: 600px) { .t-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
-.t-field label { display: block; font-size: 11.5px; font-weight: 800; margin-bottom: 4px; color: #334155; }
+.t-field label { display: block; font-size: 11.5px; font-weight: 800; margin-bottom: 5px; color: var(--text-muted); }
 .t-field input, .t-field select, .t-field textarea {
-  width: 100%; padding: 9px 10px; border: 1.5px solid var(--border-c); border-radius: 8px;
-  background: #ffffff; color: var(--text-main); font-size: 13.5px; font-weight: 600; outline: none;
+  width: 100%; padding: 11px 12px; border: 1.5px solid var(--border-c); border-radius: 8px;
+  background: #1f2937; color: #ffffff; font-size: 13.5px; font-weight: 600; outline: none;
 }
 .t-field input:focus, .t-field select:focus, .t-field textarea:focus {
-  border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2,132,199,0.18);
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow);
 }
 .t-btn {
-  border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
+  border: 0; border-radius: 8px; padding: 11px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
 }
-.t-btn.primary { background: var(--primary); color: #fff; }
-.t-btn.green { background: #16a34a; color: #fff; }
+.t-btn.primary { background: var(--primary); color: #000; }
+.t-btn.green { background: #10b981; color: #fff; }
 .t-btn.danger { background: #ef4444; color: #fff; }
-.t-btn.yellow { background: #f59e0b; color: #fff; }
+.t-btn.yellow { background: #f59e0b; color: #000; }
 
-/* TABLES WITH HORIZONTAL SCROLL */
+/* ટેબલ્સ */
 .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; border: 1px solid var(--border-c); margin-top: 10px; }
 .t-table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
-.t-table th { background: #f1f5f9; color: #1e293b; padding: 8px 10px; border-bottom: 1.5px solid var(--border-c); text-align: left; font-weight: 800; }
-.t-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-c); background: #ffffff; }
+.t-table th { background: #1e293b; color: var(--primary); padding: 9px 12px; border-bottom: 1.5px solid var(--border-c); text-align: left; font-weight: 800; }
+.t-table td { padding: 9px 12px; border-bottom: 1px solid var(--border-c); background: var(--bg-card); }
 .text-right { text-align: right; }
-.c-in { color: #16a34a; font-weight: 800; }
-.c-out { color: #dc2626; font-weight: 800; }
+.c-in { color: #34d399; font-weight: 800; }
+.c-out { color: #f87171; font-weight: 800; }
 
-/* BOTTOM MENU BAR (MOBILE FRIENDLY) */
+/* બોટમ નેવિગેશન બાર */
 .mobile-nav-bar {
-  position: fixed; bottom: 0; left: 0; right: 0; height: 48px;
-  background: #ffffff; border-top: 1.5px solid var(--border-c);
-  display: flex; justify-content: space-around; align-items: center; z-index: 100;
-  box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+  position: fixed; bottom: 0; left: 0; right: 0; height: 50px;
+  background: #0f172a; border-top: 1.5px solid var(--border-c);
+  display: flex; justify-content: space-around; align-items: center; z-index: 500;
 }
 .mob-btn {
   background: transparent; border: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; font-size: 10px; font-weight: 800;
-  color: #475569; padding: 4px; cursor: pointer; flex: 1;
+  color: var(--text-muted); padding: 4px; cursor: pointer; flex: 1;
 }
-.mob-btn span { font-size: 14px; margin-bottom: 1px; }
+.mob-btn span { font-size: 15px; margin-bottom: 2px; }
 .mob-btn.active { color: var(--primary); }
-
-/* LOOKS / THEMES */
-body.look-app { --primary: #0d9488; --primary-gradient: linear-gradient(135deg, #0d9488, #0f766e); --header-bg: linear-gradient(90deg, #042f2e, #134e4a); }
-body.look-royal { --primary: #b45309; --primary-gradient: linear-gradient(135deg, #b45309, #d97706); --header-bg: linear-gradient(90deg, #07162b, #0f2748); --app-bg: #faf7f2; }
-body.look-apple { --app-bg: #f2f2f7; --border-c: #d1d1d6; --primary: #007aff; --primary-gradient: linear-gradient(135deg, #007aff, #0056b3); --header-bg: #1c1c1e; }
-body.look-darkpro {
-  --app-bg: #090d16; --card-bg: #111827; --text-main: #f8fafc; --text-muted: #94a3b8;
-  --border-c: #1e293b; --header-bg: #030712; --primary: #38bdf8;
-}
-body.look-darkpro .t-table td { background: #111827; }
-body.look-darkpro .t-table th { background: #1f2937; color: #38bdf8; }
-body.look-darkpro .t-field input, body.look-darkpro .t-field select { background: #1f2937; color: #fff; border-color: #374151; }
-body.look-darkpro .erp-kpi-card { background: #1f2937; }
-body.look-darkpro .mobile-nav-bar { background: #0f172a; border-color: #1e293b; }
-body.look-darkpro .mob-btn { color: #94a3b8; }
-body.look-darkpro .mob-btn.active { color: #38bdf8; }
 
 @media print {
   .t-titlebar, .top-info-strip, #v16TopAppNav, .mobile-nav-bar, .no-print { display: none !important; }
   .np-content-area { padding: 0; }
-  .view-panel.active { border: 0; padding: 0; box-shadow: none; }
+  .view-panel.active { border: 0; padding: 0; box-shadow: none; background: #fff !important; color: #000 !important; }
+  .t-table th { background: #eee !important; color: #000 !important; }
+  .t-table td { background: #fff !important; color: #000 !important; }
 }
 </style>
 </head>
-<body class="look-royal">
+<body>
 
-<!-- TOP TITLEBAR -->
+<!-- ૧. ટોપ હેડર -->
 <div class="t-titlebar">
   <div class="t-logo-group">
-    <span class="t-logo-text">NirmanPrime</span>
-    <select id="v16LookSelector" class="v16-look-select no-print" onchange="applySoftwareLook(this.value)">
-      <option value="look-royal">👑 ૨. રોયલ કન્સ્ટ્રક્શન</option>
-      <option value="look-app">✨ ૧. મોર્ડન એપ (ટીલ)</option>
-      <option value="look-apple">🍎 ૩. એપલ iOS લુક</option>
-      <option value="look-darkpro">🌙 ૪. એક્ઝિક્યુટિવ ડાર્ક</option>
-    </select>
+    <span class="t-logo-text">NirmanPrime 2027</span>
   </div>
   <div class="t-top-nav">
     <button type="button" class="t-theme-btn" onclick="backupData()">💾 બેકઅપ</button>
@@ -240,7 +213,7 @@ body.look-darkpro .mob-btn.active { color: #38bdf8; }
   </div>
 </div>
 
-<!-- TOP INFO STRIP -->
+<!-- ૨. ટોપ પટ્ટી -->
 <div class="top-info-strip">
   <div class="strip-left">
     <div class="strip-co" id="dspCoName">Brahmvir Construction</div>
@@ -248,11 +221,11 @@ body.look-darkpro .mob-btn.active { color: #38bdf8; }
   </div>
   <div class="strip-right">
     <div class="strip-cash">રોકડ: <span id="dspNetCash">₹ 0.00</span></div>
-    <div class="strip-cash" style="background:#eff6ff;color:#1d4ed8;border-color:#93c5fd">બેંક: <span id="dspNetBank">₹ 0.00</span></div>
+    <div class="strip-cash" style="background:#1e3a8a;color:#93c5fd;border-color:#3b82f6">બેંક: <span id="dspNetBank">₹ 0.00</span></div>
   </div>
 </div>
 
-<!-- HORIZONTAL TOP TABS -->
+<!-- ૩. સ્ક્રોલિંગ ટેબ્સ (આડી પટ્ટી) -->
 <div id="v16TopAppNav" class="no-print">
   <button type="button" class="v16-top-tab active" onclick="showDashboardHome()">🏠 ડેશબોર્ડ</button>
   <button type="button" class="v16-top-tab" onclick="openScreen('panelVouchers')">➕ રોજમેળ</button>
@@ -267,325 +240,300 @@ body.look-darkpro .mob-btn.active { color: #38bdf8; }
   <button type="button" class="v16-top-tab" onclick="openScreen('panelMasters')">⚙️ માસ્ટર્સ</button>
 </div>
 
-<!-- MAIN WORKSPACE -->
-<div class="np-workspace">
-  <div class="np-content-area" id="mainArea">
+<!-- ૪. મુખ્ય કન્ટેન્ટ એરિયા -->
+<div class="np-content-area">
 
-    <!-- HOME DASHBOARD -->
-    <div id="viewHome" class="welcome-screen">
-      <div style="font-size:16px;font-weight:900;margin-bottom:12px">🏢 એકાઉન્ટ્સ ડેશબોર્ડ</div>
-      
-      <div class="erp-kpi-grid">
-        <div class="erp-kpi-card" onclick="openScreen('panelDayBook')">
-          <div class="erp-kpi-lbl"><span>કુલ બેલેન્સ</span><span>₹</span></div>
-          <div class="erp-kpi-val" id="kpiTotalBal">₹ 0.00</div>
-        </div>
-        <div class="erp-kpi-card" style="border-left-color:#16a34a" onclick="openScreen('panelVouchers')">
-          <div class="erp-kpi-lbl"><span>આજનો હિસાબ</span><span>Net</span></div>
-          <div class="erp-kpi-val" id="kpiTodayNet" style="color:#16a34a">₹ 0.00</div>
-        </div>
-        <div class="erp-kpi-card" style="border-left-color:#d97706" onclick="openScreen('panelClientSlip')">
-          <div class="erp-kpi-lbl"><span>ગ્રાહક બાકી</span><span>લેવાના</span></div>
-          <div class="erp-kpi-val" id="kpiClientDue" style="color:#d97706">₹ 0.00</div>
-        </div>
-        <div class="erp-kpi-card" style="border-left-color:#dc2626" onclick="openScreen('panelWorkers')">
-          <div class="erp-kpi-lbl"><span>કારીગર બાકી</span><span>ચૂકવવાના</span></div>
-          <div class="erp-kpi-val" id="kpiWorkerDue" style="color:#dc2626">₹ 0.00</div>
-        </div>
+  <!-- હોમ ડેશબોર્ડ -->
+  <div id="viewHome" class="welcome-screen">
+    <div style="font-size:16px;font-weight:900;margin-bottom:12px">🏢 એકાઉન્ટ્સ ડેશબોર્ડ (૨૦૨૭)</div>
+    
+    <div class="erp-kpi-grid">
+      <div class="erp-kpi-card" onclick="openScreen('panelDayBook')">
+        <div class="erp-kpi-lbl"><span>કુલ બેલેન્સ</span><span>₹</span></div>
+        <div class="erp-kpi-val" id="kpiTotalBal">₹ 0.00</div>
       </div>
-
-      <div class="t-grid" style="margin-top:14px">
-        <button class="t-btn primary" style="padding:12px" onclick="openScreen('panelVouchers')">➕ નવી રોજમેળ એન્ટ્રી</button>
-        <button class="t-btn green" style="padding:12px" onclick="openScreen('panelHajari')">👷 કારીગર દૈનિક હાજરી</button>
-        <button class="t-btn yellow" style="padding:12px" onclick="openScreen('panelClientSlip')">🧾 ગ્રાહક મજૂરી બિલ</button>
+      <div class="erp-kpi-card" style="border-left-color:#10b981" onclick="openScreen('panelVouchers')">
+        <div class="erp-kpi-lbl"><span>આજનો હિસાબ</span><span>Net</span></div>
+        <div class="erp-kpi-val" id="kpiTodayNet" style="color:#10b981">₹ 0.00</div>
+      </div>
+      <div class="erp-kpi-card" style="border-left-color:#f59e0b" onclick="openScreen('panelClientSlip')">
+        <div class="erp-kpi-lbl"><span>ગ્રાહક બાકી</span><span>લેવાના</span></div>
+        <div class="erp-kpi-val" id="kpiClientDue" style="color:#f59e0b">₹ 0.00</div>
+      </div>
+      <div class="erp-kpi-card" style="border-left-color:#ef4444" onclick="openScreen('panelWorkers')">
+        <div class="erp-kpi-lbl"><span>કારીગર બાકી</span><span>ચૂકવવાના</span></div>
+        <div class="erp-kpi-val" id="kpiWorkerDue" style="color:#ef4444">₹ 0.00</div>
       </div>
     </div>
 
-    <!-- 1. VOUCHERS PANEL -->
-    <div id="panelVouchers" class="view-panel">
-      <div class="vp-head">
-        <div class="vp-title">રોજમેળ વાઉચર એન્ટ્રી</div>
-        <button class="vp-close" onclick="showDashboardHome()">Esc ✕</button>
-      </div>
-      <input type="hidden" id="eEditId" value="">
-      <div class="t-grid">
-        <div class="t-field"><label>૧. તારીખ *</label><input type="date" id="eDate"></div>
-        <div class="t-field">
-          <label>૨. ખાતાનો પ્રકાર *</label>
-          <select id="eCategory" onchange="onEntryCategoryChange()">
-            <option value="ગ્રાહક">ગ્રાહક</option>
-            <option value="વેપારી / મટીરીયલ">વેપારી / મટીરીયલ</option>
-            <option value="સગા-સંબંધી / લોન">લોન / ઉછીના ખાતું</option>
-            <option value="કારીગર">કારીગર</option>
-            <option value="મજૂર">મજૂર</option>
-            <option value="ઘર ખર્ચ">ઘર ખર્ચ</option>
-            <option value="અન્ય ખર્ચ">અન્ય ખર્ચ</option>
-          </select>
-        </div>
-        <div class="t-field">
-          <label id="accLabel">૩. પાર્ટી / ખાતાનું નામ *</label>
-          <input id="eAccount" list="accountOptions" placeholder="ખાતું પસંદ કરો..." oninput="onAccountSelected()">
-          <datalist id="accountOptions"></datalist>
-        </div>
-      </div>
+    <div class="t-grid" style="margin-top:14px">
+      <button class="t-btn primary" style="padding:14px" onclick="openScreen('panelVouchers')">➕ નવી રોજમેળ એન્ટ્રી</button>
+      <button class="t-btn green" style="padding:14px" onclick="openScreen('panelHajari')">👷 કારીગર દૈનિક હાજરી</button>
+      <button class="t-btn yellow" style="padding:14px" onclick="openScreen('panelClientSlip')">🧾 ગ્રાહક મજૂરી બિલ</button>
+    </div>
+  </div>
 
-      <div class="t-grid">
-        <div class="t-field" id="siteField"><label>૪. સાઇટનું નામ</label><select id="eSite"></select></div>
-        <div class="t-field"><label>૫. પ્રકાર (જમા / ઉધાર) *</label><select id="eType"></select></div>
-        <div class="t-field"><label>૬. રકમ (₹) *</label><input type="number" id="eAmount" placeholder="0.00" step="0.01"></div>
+  <!-- ૧. રોજમેળ પેનલ -->
+  <div id="panelVouchers" class="view-panel">
+    <div class="vp-head"><div class="vp-title">રોજમેળ વાઉચર એન્ટ્રી</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="t-grid">
+      <div class="t-field"><label>૧. તારીખ *</label><input type="date" id="eDate"></div>
+      <div class="t-field">
+        <label>૨. ખાતાનો પ્રકાર *</label>
+        <select id="eCategory" onchange="onEntryCategoryChange()">
+          <option value="ગ્રાહક">ગ્રાહક</option>
+          <option value="વેપારી / મટીરીયલ">વેપારી / મટીરીયલ</option>
+          <option value="સગા-સંબંધી / લોન">લોન / ઉછીના ખાતું</option>
+          <option value="કારીગર">કારીગર</option>
+          <option value="મજૂર">મજૂર</option>
+          <option value="ઘર ખર્ચ">ઘર ખર્ચ</option>
+          <option value="અન્ય ખર્ચ">અન્ય ખર્ચ</option>
+        </select>
       </div>
-
-      <div class="t-grid">
-        <div class="t-field">
-          <label>૭. ચુકવણી માધ્યમ</label>
-          <select id="ePayment">
-            <option value="Cash (રોકડ)">Cash (રોકડ)</option>
-            <option value="Google Pay / UPI">Google Pay / UPI</option>
-            <option value="Bank Transfer">Bank Transfer</option>
-            <option value="Cheque (ચેક)">Cheque (ચેક)</option>
-          </select>
-        </div>
-        <div class="t-field"><label>૮. વિગત / નોંધ</label><input id="eNote" placeholder="કામની નોંધ / બિલ નંબર"></div>
-      </div>
-
-      <div style="margin-top:14px;display:flex;gap:8px">
-        <button class="t-btn green" id="btnSaveVoucher" onclick="saveEntryAction()">✓ સેવ કરો</button>
-        <button class="t-btn danger" onclick="showDashboardHome()">Cancel</button>
+      <div class="t-field">
+        <label id="accLabel">૩. પાર્ટી / ખાતાનું નામ *</label>
+        <input id="eAccount" list="accountOptions" placeholder="ખાતું પસંદ કરો..." oninput="onAccountSelected()">
+        <datalist id="accountOptions"></datalist>
       </div>
     </div>
-
-    <!-- 2. DAY BOOK PANEL -->
-    <div id="panelDayBook" class="view-panel">
-      <div class="vp-head">
-        <div class="vp-title">દૈનિક રોજમેળ ચોપડો</div>
-        <button class="vp-close" onclick="showDashboardHome()">Esc ✕</button>
+    <div class="t-grid">
+      <div class="t-field"><label>૪. સાઇટનું નામ</label><select id="eSite"></select></div>
+      <div class="t-field"><label>૫. પ્રકાર (જમા / ઉધાર) *</label><select id="eType"></select></div>
+      <div class="t-field"><label>૬. રકમ (₹) *</label><input type="number" id="eAmount" placeholder="0.00" step="0.01"></div>
+    </div>
+    <div class="t-grid">
+      <div class="t-field">
+        <label>૭. ચુકવણી માધ્યમ</label>
+        <select id="ePayment">
+          <option value="Cash (રોકડ)">Cash (રોકડ)</option>
+          <option value="Google Pay / UPI">Google Pay / UPI</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Cheque (ચેક)">Cheque (ચેક)</option>
+        </select>
       </div>
+      <div class="t-field"><label>૮. વિગત / નોંધ</label><input id="eNote" placeholder="કામની નોંધ / બિલ નંબર"></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px">
+      <button class="t-btn green" onclick="saveEntryAction()">✓ સેવ કરો</button>
+      <button class="t-btn danger" onclick="showDashboardHome()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ૨. ચોપડો પેનલ -->
+  <div id="panelDayBook" class="view-panel">
+    <div class="vp-head"><div class="vp-title">દૈનિક રોજમેળ ચોપડો</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div style="margin-bottom:8px;display:flex;gap:8px">
+      <button class="t-btn primary" onclick="window.print()">🖨️ પ્રિન્ટ</button>
+      <button class="t-btn green" onclick="exportExcelAll()">📊 Excel ડાઉનલોડ</button>
+    </div>
+    <div class="table-wrap">
+      <table class="t-table">
+        <thead><tr><th>તારીખ</th><th>સાઇટ</th><th>ખાતું</th><th>વિગત</th><th>માધ્યમ</th><th class="text-right">Debit (₹)</th><th class="text-right">Credit (₹)</th><th class="no-print">ક્રિયા</th></tr></thead>
+        <tbody id="entryRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ૩. હાજરી પેનલ -->
+  <div id="panelHajari" class="view-panel">
+    <div class="vp-head"><div class="vp-title">કારીગર દૈનિક હાજરી & ઉપાડ</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="t-grid">
+      <div class="t-field"><label>૧. તારીખ *</label><input type="date" id="attDate"></div>
+      <div class="t-field"><label>૨. કારીગર / મજૂરનું નામ *</label><select id="attWorkerSelect" onchange="onWorkerPick()"></select></div>
+      <div class="t-field"><label>૩. સાઇટનું નામ</label><select id="attSite"></select></div>
+    </div>
+    <div class="t-grid">
+      <div class="t-field">
+        <label>૪. હાજરી *</label>
+        <select id="attStatusSelect" onchange="calcCleanWage()">
+          <option value="1">🟢 પૂરી હાજરી (1.0)</option>
+          <option value="0.5">🟡 અડધી હાજરી (0.5)</option>
+          <option value="1.5">🟣 ઓવરટાઇમ (1.5)</option>
+          <option value="0">🔴 ગેરહાજર (0.0)</option>
+        </select>
+      </div>
+      <div class="t-field"><label>૫. રોજ દર (₹)</label><input type="number" id="attDailyWage" oninput="calcCleanWage()"></div>
+      <div class="t-field"><label>૬. આજે ઉપાડ (₹)</label><input type="number" id="attUpadAmount"></div>
+      <div class="t-field"><label>બનેલી મજૂરી</label><div id="dspCleanWage" style="padding:11px;background:#064e3b;color:#6ee7b7;font-weight:900;border-radius:8px">₹ 0.00</div></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px">
+      <button class="t-btn green" onclick="saveAttendance()">✓ સેવ કરો</button>
+      <button class="t-btn danger" onclick="showDashboardHome()">Cancel</button>
+    </div>
+    <div class="table-wrap" style="margin-top:14px">
+      <table class="t-table">
+        <thead><tr><th>તારીખ</th><th>નામ</th><th>સાઇટ</th><th>હાજરી</th><th>દર</th><th class="text-right">મજૂરી (₹)</th><th class="text-right">ઉપાડ (₹)</th><th class="no-print">ક્રિયા</th></tr></thead>
+        <tbody id="attRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ૪. ગ્રાહક બિલ પેનલ -->
+  <div id="panelClientSlip" class="view-panel">
+    <div class="vp-head"><div class="vp-title">ગ્રાહક મજૂરી બિલ</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="t-grid">
+      <div class="t-field"><label>ગ્રાહકનું નામ *</label><input id="csClientName" placeholder="ગ્રાહકનું નામ" oninput="renderClientSlip()"></div>
+      <div class="t-field"><label>સાઇટનું નામ *</label><select id="csSiteSelect" onchange="renderClientSlip()"></select></div>
+      <div class="t-field"><label>તારીખથી</label><input type="date" id="csFromDate" onchange="renderClientSlip()"></div>
+      <div class="t-field"><label>તારીખ સુધી</label><input type="date" id="csToDate" onchange="renderClientSlip()"></div>
+    </div>
+    <div class="t-grid" style="align-items:end">
+      <div class="t-field"><label>કામની વિગત</label><input id="csWorkDesc" placeholder="દા.ત. ચણતર, પ્લાસ્ટર"></div>
+      <div class="t-field"><label>માપ (Qty)</label><input type="number" id="csQty" placeholder="0.00"></div>
+      <div class="t-field"><label>ભાવ (₹)</label><input type="number" id="csRate" placeholder="ભાવ"></div>
+      <div><button class="t-btn green" onclick="addClientSlipFoot()">+ ઉમેરો</button></div>
+    </div>
+    <div class="table-wrap" style="margin-top:14px">
+      <table class="t-table">
+        <thead><tr><th>#</th><th>વિગત</th><th class="text-right">માપ</th><th class="text-right">ભાવ</th><th class="text-right">રકમ (₹)</th><th class="no-print">ક્રિયા</th></tr></thead>
+        <tbody id="csRows"></tbody>
+        <tfoot>
+          <tr><td colspan="4" class="text-right font-bold">કુલ રકમ:</td><td class="text-right c-in font-bold" id="csTotalBill">₹ 0.00</td><td></td></tr>
+          <tr><td colspan="4" class="text-right font-bold">બાદ: એડવાન્સ/ઉપાડ:</td><td class="text-right c-out font-bold" id="csTotalAdv">₹ 0.00</td><td></td></tr>
+          <tr><td colspan="4" class="text-right font-bold">ચોખ્ખી બાકી રકમ:</td><td class="text-right font-bold" id="csNetDue" style="font-size:15px;color:var(--primary)">₹ 0.00</td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px">
+      <button class="t-btn primary" onclick="window.print()">🖨️ પ્રિન્ટ / PDF</button>
+      <button class="t-btn green" onclick="shareClientSlipWhatsApp()">📲 WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- ૫. લેબર બિલ પેનલ (માપ) -->
+  <div id="panelLabourBill" class="view-panel">
+    <div class="vp-head"><div class="vp-title">લેબર બિલ (માપ અને કટિંગ)</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="t-grid">
+      <div class="t-field"><label>૧. બિલ નં.</label><input id="lbBillNo" value="LB-001"></div>
+      <div class="t-field"><label>૨. તારીખ</label><input type="date" id="lbDate"></div>
+      <div class="t-field"><label>૩. ગ્રાહક / ખાતું</label><input id="lbAccount" placeholder="ગ્રાહક"></div>
+      <div class="t-field"><label>૪. સાઇટનું નામ</label><select id="lbSite"></select></div>
+    </div>
+    <div class="table-wrap">
+      <table class="t-table">
+        <thead><tr><th>#</th><th>વિગત</th><th>લંબાઈ (ફૂટ)</th><th>પહોળાઈ (ફૂટ)</th><th class="text-right">કુલ માપ</th><th>ભાવ (₹)</th><th class="text-right">રકમ (₹)</th></tr></thead>
+        <tbody id="lbItemRows"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <button class="t-btn primary" onclick="addLabourRow()">+ નવી લાઇન</button>
+      <div style="font-size:15px;font-weight:900">કુલ બિલ: <span id="lbTotalAmt" style="color:#10b981">₹ 0.00</span></div>
+    </div>
+  </div>
+
+  <!-- ૬. પગાર સ્લિપ પેનલ -->
+  <div id="panelWageSlip" class="view-panel">
+    <div class="vp-head"><div class="vp-title">કારીગર પગાર સ્લિપ</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="t-grid">
+      <div class="t-field"><label>કારીગર પસંદ કરો</label><select id="salWorkerSelect"></select></div>
+      <div class="t-field"><label>તારીખથી</label><input type="date" id="salFromDate"></div>
+      <div class="t-field"><label>તારીખ સુધી</label><input type="date" id="salToDate"></div>
+      <div style="align-self:end"><button class="t-btn primary" onclick="generateWageSlip()">📊 હિસાબ બનાવો</button></div>
+    </div>
+    <div id="wageSlipCard" style="display:none;margin-top:14px;background:rgba(255,255,255,0.03);padding:14px;border-radius:10px;border:1.5px solid var(--border-c)">
+      <div style="font-weight:900;font-size:15px;margin-bottom:8px" id="wsWorkerTitle"></div>
       <div class="table-wrap">
         <table class="t-table">
-          <thead><tr><th>તારીખ</th><th>સાઇટ</th><th>ખાતું</th><th>વિગત</th><th>માધ્યમ</th><th class="text-right">Debit (₹)</th><th class="text-right">Credit (₹)</th><th class="no-print">ક્રિયા</th></tr></thead>
-          <tbody id="entryRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 3. ATTENDANCE PANEL -->
-    <div id="panelHajari" class="view-panel">
-      <div class="vp-head">
-        <div class="vp-title">કારીગર દૈનિક હાજરી & ઉપાડ</div>
-        <button class="vp-close" onclick="showDashboardHome()">Esc ✕</button>
-      </div>
-      <input type="hidden" id="attEditId" value="">
-      <div class="t-grid">
-        <div class="t-field"><label>૧. તારીખ *</label><input type="date" id="attDate"></div>
-        <div class="t-field"><label>૨. કારીગર / મજૂરનું નામ *</label><select id="attWorkerSelect" onchange="onWorkerPick()"></select></div>
-        <div class="t-field"><label>૩. સાઇટનું નામ</label><select id="attSite"></select></div>
-      </div>
-      <div class="t-grid">
-        <div class="t-field">
-          <label>૪. હાજરી *</label>
-          <select id="attStatusSelect" onchange="calcCleanWage()">
-            <option value="1">🟢 પૂરી હાજરી (1.0)</option>
-            <option value="0.5">🟡 અડધી હાજરી (0.5)</option>
-            <option value="1.5">🟣 ઓવરટાઇમ (1.5)</option>
-            <option value="0">🔴 ગેરહાજર (0.0)</option>
-          </select>
-        </div>
-        <div class="t-field"><label>૫. રોજ દર (₹)</label><input type="number" id="attDailyWage" oninput="calcCleanWage()"></div>
-        <div class="t-field"><label>૬. આજે ઉપાડ (₹)</label><input type="number" id="attUpadAmount"></div>
-        <div class="t-field"><label>બનેલી મજૂરી</label><div id="dspCleanWage" style="padding:9px;background:#dcfce7;color:#15803d;font-weight:900;border-radius:8px">₹ 0.00</div></div>
-      </div>
-      <div style="margin-top:14px;display:flex;gap:8px">
-        <button class="t-btn green" id="btnSaveAttendance" onclick="saveAttendance()">✓ સેવ કરો</button>
-        <button class="t-btn danger" onclick="showDashboardHome()">Cancel</button>
-      </div>
-      <div class="table-wrap" style="margin-top:14px">
-        <table class="t-table">
-          <thead><tr><th>તારીખ</th><th>નામ</th><th>સાઇટ</th><th>હાજરી</th><th>દર</th><th class="text-right">મજૂરી (₹)</th><th class="text-right">ઉપાડ (₹)</th><th class="no-print">ક્રિયા</th></tr></thead>
-          <tbody id="attRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 4. CLIENT BILL PANEL -->
-    <div id="panelClientSlip" class="view-panel">
-      <div class="vp-head">
-        <div class="vp-title">ગ્રાહક મજૂરી બિલ</div>
-        <button class="vp-close" onclick="showDashboardHome()">Esc ✕</button>
-      </div>
-      <div class="t-grid">
-        <div class="t-field"><label>ગ્રાહકનું નામ *</label><input id="csClientName" placeholder="ગ્રાહકનું નામ" oninput="renderClientSlip()"></div>
-        <div class="t-field"><label>સાઇટનું નામ *</label><select id="csSiteSelect" onchange="renderClientSlip()"></select></div>
-        <div class="t-field"><label>તારીખથી</label><input type="date" id="csFromDate" onchange="renderClientSlip()"></div>
-        <div class="t-field"><label>તારીખ સુધી</label><input type="date" id="csToDate" onchange="renderClientSlip()"></div>
-      </div>
-      <div class="t-grid" style="align-items:end">
-        <div class="t-field"><label>કામની વિગત</label><input id="csWorkDesc" placeholder="દા.ત. ચણતર, પ્લાસ્ટર"></div>
-        <div class="t-field"><label>માપ (Qty)</label><input type="number" id="csQty" placeholder="0.00"></div>
-        <div class="t-field"><label>ભાવ (₹)</label><input type="number" id="csRate" placeholder="ભાવ"></div>
-        <div><button class="t-btn green" onclick="addClientSlipFoot()">+ ઉમેરો</button></div>
-      </div>
-      <div class="table-wrap" style="margin-top:14px">
-        <table class="t-table">
-          <thead><tr><th>#</th><th>વિગત</th><th class="text-right">માપ</th><th class="text-right">ભાવ</th><th class="text-right">રકમ (₹)</th><th class="no-print">ક્રિયા</th></tr></thead>
-          <tbody id="csRows"></tbody>
+          <thead><tr><th>તારીખ</th><th>સાઇટ</th><th>વિગત</th><th class="text-right">મજૂરી (Cr)</th><th class="text-right">ઉપાડ (Dr)</th></tr></thead>
+          <tbody id="wsRows"></tbody>
           <tfoot>
-            <tr><td colspan="4" class="text-right font-bold">કુલ રકમ:</td><td class="text-right c-in font-bold" id="csTotalBill">₹ 0.00</td><td></td></tr>
-            <tr><td colspan="4" class="text-right font-bold">બાદ: એડવાન્સ/ઉપાડ:</td><td class="text-right c-out font-bold" id="csTotalAdv">₹ 0.00</td><td></td></tr>
-            <tr><td colspan="4" class="text-right font-bold">ચોખ્ખી બાકી રકમ:</td><td class="text-right font-bold" id="csNetDue" style="font-size:14px">₹ 0.00</td><td></td></tr>
+            <tr><td colspan="3" class="text-right font-bold">કુલ મજૂરી:</td><td class="text-right c-in font-bold" id="wsTotEarned">₹ 0.00</td><td></td></tr>
+            <tr><td colspan="3" class="text-right font-bold">કુલ ઉપાડ:</td><td></td><td class="text-right c-out font-bold" id="wsTotUpad">₹ 0.00</td></tr>
+            <tr><td colspan="3" class="text-right font-bold">ચોખ્ખી ચૂકવવાપાત્ર રકમ:</td><td colspan="2" class="text-right font-bold" id="wsNetPay" style="font-size:15px;color:var(--primary)">₹ 0.00</td></tr>
           </tfoot>
         </table>
       </div>
-      <div style="margin-top:14px">
-        <button class="t-btn primary" onclick="window.print()">🖨️ પ્રિન્ટ / PDF</button>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="t-btn primary" onclick="window.print()">🖨️ પ્રિન્ટ સ્લિપ</button>
+        <button class="t-btn yellow" onclick="shareWageSlipWhatsApp()">📲 WhatsApp</button>
       </div>
     </div>
-
-    <!-- 5. LABOUR BILL PANEL -->
-    <div id="panelLabourBill" class="view-panel">
-      <div class="vp-head">
-        <div class="vp-title">લેબર બિલ (માપ અને કટિંગ)</div>
-        <button class="vp-close" onclick="showDashboardHome()">Esc ✕</button>
-      </div>
-      <div class="t-grid">
-        <div class="t-field"><label>૧. બિલ નં.</label><input id="lbBillNo" value="LB-001"></div>
-        <div class="t-field"><label>૨. તારીખ</label><input type="date" id="lbDate"></div>
-        <div class="t-field"><label>૩. ગ્રાહકનું નામ</label><input id="lbAccount" placeholder="ગ્રાહક"></div>
-        <div class="t-field"><label>૪. સાઇટનું નામ</label><select id="lbSite"></select></div>
-      </div>
-      <div class="table-wrap">
-        <table class="t-table" id="lbTable">
-          <thead><tr><th>#</th><th>વિગત</th><th>લંબાઈ (ફૂટ)</th><th>પહોળાઈ (ફૂટ)</th><th class="text-right">કુલ માપ</th><th>ભાવ (₹)</th><th class="text-right">રકમ (₹)</th></tr></thead>
-          <tbody id="lbItemRows"></tbody>
-        </table>
-      </div>
-      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
-        <button class="t-btn primary" onclick="addLabourRow()">+ નવી લાઇન</button>
-        <div style="font-size:15px;font-weight:900">કુલ બિલ: <span id="lbTotalAmt" style="color:#16a34a">₹ 0.00</span></div>
-      </div>
-    </div>
-
-    <!-- 6. WAGE SLIP PANEL -->
-    <div id="panelWageSlip" class="view-panel">
-      <div class="vp-head">
-        <div class="vp-title">કારીગર પગાર સ્લિપ</div>
-        <button class="vp-close" onclick="showDashboardHome()">Esc ✕</button>
-      </div>
-      <div class="t-grid">
-        <div class="t-field"><label>કારીગર પસંદ કરો</label><select id="salWorkerSelect"></select></div>
-        <div class="t-field"><label>તારીખથી</label><input type="date" id="salFromDate"></div>
-        <div class="t-field"><label>તારીખ સુધી</label><input type="date" id="salToDate"></div>
-        <div style="align-self:end"><button class="t-btn primary" onclick="generateWageSlip()">📊 હિસાબ બનાવો</button></div>
-      </div>
-      <div id="wageSlipCard" style="display:none;margin-top:14px;background:#f8fafc;padding:12px;border-radius:10px;border:1.5px solid var(--border-c)">
-        <div style="font-weight:900;font-size:15px;margin-bottom:6px" id="wsWorkerTitle"></div>
-        <div class="table-wrap">
-          <table class="t-table">
-            <thead><tr><th>તારીખ</th><th>સાઇટ</th><th>વિગત</th><th class="text-right">મજૂરી (Cr)</th><th class="text-right">ઉપાડ (Dr)</th></tr></thead>
-            <tbody id="wsRows"></tbody>
-            <tfoot>
-              <tr><td colspan="3" class="text-right font-bold">કુલ મજૂરી:</td><td class="text-right c-in font-bold" id="wsTotEarned">₹ 0.00</td><td></td></tr>
-              <tr><td colspan="3" class="text-right font-bold">કુલ ઉપાડ:</td><td></td><td class="text-right c-out font-bold" id="wsTotUpad">₹ 0.00</td></tr>
-              <tr><td colspan="3" class="text-right font-bold">ચોખ્ખી ચૂકવવાપાત્ર રકમ:</td><td colspan="2" class="text-right font-bold" id="wsNetPay" style="font-size:15px">₹ 0.00</td></tr>
-            </tfoot>
-          </table>
-        </div>
-        <div style="margin-top:12px">
-          <button class="t-btn primary" onclick="window.print()">🖨️ પ્રિન્ટ સ્લિપ</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. LEDGER PANEL -->
-    <div id="panelLedger" class="view-panel">
-      <div class="vp-head">
-        <div class="vp-title">ખાતાવહી (લેજર)</div>
-        <button class="vp-close" onclick="showDashboardHome()">Esc ✕</button>
-      </div>
-      <div class="t-field" style="max-width:320px;margin-bottom:12px">
-        <label>ખાતું પસંદ કરો</label>
-        <select id="ledgerName" onchange="renderLedger()"></select>
-      </div>
-      <div id="ledgerTitle" style="font-weight:800;font-size:14px;margin-bottom:8px"></div>
-      <div class="table-wrap">
-        <table class="t-table">
-          <thead><tr><th>તારીખ</th><th>સાઇટ</th><th>વિગત</th><th class="text-right">Credit (₹)</th><th class="text-right">Debit (₹)</th><th class="text-right">Balance (₹)</th></tr></thead>
-          <tbody id="ledgerRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 8. WORKERS SUMMARY PANEL -->
-    <div id="panelWorkers" class="view-panel">
-      <div class="vp-head"><div class="vp-title">કારીગર બાકી પત્રક</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
-      <div class="table-wrap">
-        <table class="t-table">
-          <thead><tr><th>નામ</th><th class="text-right">કુલ મજૂરી</th><th class="text-right">કુલ ઉપાડ</th><th class="text-right">બાકી સિલક (₹)</th></tr></thead>
-          <tbody id="workerSummaryRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 9. SITES P&L PANEL -->
-    <div id="panelSites" class="view-panel">
-      <div class="vp-head"><div class="vp-title">સાઇટ નફો-નુકસાન</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
-      <div class="t-field" style="max-width:300px"><label>સાઇટ પસંદ કરો:</label><select id="siteFilterSelect" onchange="renderSiteReport()"></select></div>
-      <div class="table-wrap">
-        <table class="t-table">
-          <thead><tr><th>તારીખ</th><th>પાર્ટી</th><th>વિગત</th><th class="text-right">આવક (₹)</th><th class="text-right">ખર્ચ (₹)</th></tr></thead>
-          <tbody id="siteReportRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 10. MASTERS PANEL -->
-    <div id="panelMasters" class="view-panel">
-      <div class="vp-head">
-        <div class="vp-title">માસ્ટર્સ (ખાતાં & સાઇટ મેનેજમેન્ટ)</div>
-        <button class="vp-close" onclick="showDashboardHome()">Esc ✕</button>
-      </div>
-      <div class="t-grid">
-        <div class="t-field">
-          <label>ખાતાનો પ્રકાર</label>
-          <select id="mCategory" onchange="onMCatChange()">
-            <option value="કારીગર">કારીગર</option>
-            <option value="મજૂર">મજૂર</option>
-            <option value="વેપારી / મટીરીયલ">વેપારી / મટીરીયલ</option>
-            <option value="ગ્રાહક">ગ્રાહક</option>
-            <option value="સગા-સંબંધી / લોન">લોન / ઉછીના</option>
-          </select>
-        </div>
-        <div class="t-field"><label>પાર્ટીનું પૂરું નામ *</label><input id="mName"></div>
-        <div class="t-field" id="mDailyWageField"><label>દૈનિક રોજ દર (₹)</label><input type="number" id="mDailyWage"></div>
-        <div class="t-field" id="mCustomerSiteField" style="display:none"><label>ગ્રાહકની સાઇટ (સ્થળ)</label><select id="mCustomerSite"></select></div>
-      </div>
-      <div style="margin-top:10px">
-        <button class="t-btn green" onclick="saveMasterAccount()">✓ ખાતું સેવ કરો</button>
-      </div>
-      <div class="table-wrap" style="margin-top:14px">
-        <table class="t-table">
-          <thead><tr><th>પ્રકાર</th><th>નામ</th><th>રોજ દર</th><th class="no-print">ક્રિયા</th></tr></thead>
-          <tbody id="masterAccountListRows"></tbody>
-        </table>
-      </div>
-
-      <hr style="margin:24px 0;border:0;border-top:1px solid var(--border-c)">
-      <div style="font-weight:900;margin-bottom:8px">નવી સાઇટ ઉમેરો:</div>
-      <div class="t-grid" style="max-width:500px">
-        <div class="t-field"><label>સાઇટનું નામ</label><input id="mSiteName" placeholder="દા.ત. પાલનપુર બંગલો"></div>
-        <div style="align-self:end"><button class="t-btn primary" onclick="saveMasterSite()">+ સાઇટ સેવ કરો</button></div>
-      </div>
-      <div class="table-wrap" style="margin-top:10px;max-width:500px">
-        <table class="t-table">
-          <thead><tr><th>સાઇટનું નામ</th><th class="no-print">ક્રિયા</th></tr></thead>
-          <tbody id="masterSiteListRows"></tbody>
-        </table>
-      </div>
-    </div>
-
   </div>
+
+  <!-- ૭. લેજર પેનલ -->
+  <div id="panelLedger" class="view-panel">
+    <div class="vp-head"><div class="vp-title">ખાતાવહી (લેજર)</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="t-field" style="max-width:320px;margin-bottom:12px">
+      <label>ખાતું પસંદ કરો</label>
+      <select id="ledgerName" onchange="renderLedger()"></select>
+    </div>
+    <div id="ledgerTitle" style="font-weight:800;font-size:14px;margin-bottom:8px"></div>
+    <div class="table-wrap">
+      <table class="t-table">
+        <thead><tr><th>તારીખ</th><th>સાઇટ</th><th>વિગત</th><th class="text-right">Credit (₹)</th><th class="text-right">Debit (₹)</th><th class="text-right">Balance (₹)</th></tr></thead>
+        <tbody id="ledgerRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ૮. કારીગર બાકી પેનલ -->
+  <div id="panelWorkers" class="view-panel">
+    <div class="vp-head"><div class="vp-title">કારીગર બાકી પત્રક</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="table-wrap">
+      <table class="t-table">
+        <thead><tr><th>નામ</th><th class="text-right">કુલ મજૂરી</th><th class="text-right">કુલ ઉપાડ</th><th class="text-right">બાકી સિલક (₹)</th></tr></thead>
+        <tbody id="workerSummaryRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ૯. સાઇટ P&L પેનલ -->
+  <div id="panelSites" class="view-panel">
+    <div class="vp-head"><div class="vp-title">સાઇટ નફો-નુકસાન</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="t-field" style="max-width:300px"><label>સાઇટ પસંદ કરો:</label><select id="siteFilterSelect" onchange="renderSiteReport()"></select></div>
+    <div class="table-wrap">
+      <table class="t-table">
+        <thead><tr><th>તારીખ</th><th>પાર્ટી</th><th>વિગત</th><th class="text-right">આવક (₹)</th><th class="text-right">ખર્ચ (₹)</th></tr></thead>
+        <tbody id="siteReportRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ૧૦. માસ્ટર્સ પેનલ -->
+  <div id="panelMasters" class="view-panel">
+    <div class="vp-head"><div class="vp-title">માસ્ટર્સ (ખાતાં & સાઇટ મેનેજમેન્ટ)</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="t-grid">
+      <div class="t-field">
+        <label>ખાતાનો પ્રકાર</label>
+        <select id="mCategory" onchange="onMCatChange()">
+          <option value="કારીગર">કારીગર</option>
+          <option value="મજૂર">મજૂર</option>
+          <option value="વેપારી / મટીરીયલ">વેપારી / મટીરીયલ</option>
+          <option value="ગ્રાહક">ગ્રાહક</option>
+          <option value="સગા-સંબંધી / લોન">લોન / ઉછીના</option>
+        </select>
+      </div>
+      <div class="t-field"><label>પાર્ટીનું પૂરું નામ *</label><input id="mName"></div>
+      <div class="t-field" id="mDailyWageField"><label>દૈનિક રોજ દર (₹)</label><input type="number" id="mDailyWage"></div>
+      <div class="t-field" id="mCustomerSiteField" style="display:none"><label>ગ્રાહકની સાઇટ (સ્થળ)</label><select id="mCustomerSite"></select></div>
+    </div>
+    <div style="margin-top:10px">
+      <button class="t-btn green" onclick="saveMasterAccount()">✓ ખાતું સેવ કરો</button>
+    </div>
+    <div class="table-wrap" style="margin-top:14px">
+      <table class="t-table">
+        <thead><tr><th>પ્રકાર</th><th>નામ</th><th>રોજ દર</th><th class="no-print">ક્રિયા</th></tr></thead>
+        <tbody id="masterAccountListRows"></tbody>
+      </table>
+    </div>
+
+    <hr style="margin:24px 0;border:0;border-top:1px solid var(--border-c)">
+    <div style="font-weight:900;margin-bottom:8px">નવી સાઇટ ઉમેરો:</div>
+    <div class="t-grid" style="max-width:500px">
+      <div class="t-field"><label>સાઇટનું નામ</label><input id="mSiteName" placeholder="દા.ત. પાલનપુર બંગલો"></div>
+      <div style="align-self:end"><button class="t-btn primary" onclick="saveMasterSite()">+ સાઇટ સેવ કરો</button></div>
+    </div>
+    <div class="table-wrap" style="margin-top:10px;max-width:500px">
+      <table class="t-table">
+        <thead><tr><th>સાઇટનું નામ</th><th class="no-print">ક્રિયા</th></tr></thead>
+        <tbody id="masterSiteListRows"></tbody>
+      </table>
+    </div>
+  </div>
+
 </div>
 
-<!-- BOTTOM QUICK NAVIGATION BAR (MOBILE) -->
+<!-- ૫. બોટમ મોબાઈલ બાર -->
 <div class="mobile-nav-bar no-print">
   <button class="mob-btn active" id="mobHome" onclick="showDashboardHome()"><span>🏠</span>હોમ</button>
   <button class="mob-btn" id="mobVoucher" onclick="openScreen('panelVouchers')"><span>➕</span>રોજમેળ</button>
@@ -602,6 +550,7 @@ var db = {
 };
 
 var clientSlipItems = [];
+var activeWageSlip = null;
 
 function $(id){ return document.getElementById(id); }
 function money(n){ return "₹ " + (Number(n)||0).toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2}); }
@@ -658,13 +607,6 @@ function syncNavTabs(panelId){
     var oc = btn.getAttribute("onclick") || "";
     btn.classList.toggle("active", oc.indexOf(panelId) > -1 || (panelId === "HOME" && oc.indexOf("Home") > -1));
   });
-}
-
-function applySoftwareLook(lookClass){
-  document.body.classList.remove("look-app", "look-royal", "look-apple", "look-darkpro");
-  document.body.classList.add(lookClass);
-  $("v16LookSelector").value = lookClass;
-  try { localStorage.setItem("nirman_look_pref", lookClass); } catch(e){}
 }
 
 function onEntryCategoryChange(){
@@ -801,7 +743,14 @@ function renderClientSlip(){
   $("csNetDue").textContent = money(tot);
 }
 
-// LABOUR BILL SIMPLE ROWS
+function shareClientSlipWhatsApp(){
+  var cl = $("csClientName").value.trim() || "ગ્રાહક";
+  var txt = "*" + db.company.name + "* - ગ્રાહક લેબર બિલ\n" +
+            "ગ્રાહક: *" + cl + "* | સાઇટ: *" + ($("csSiteSelect").value||"—") + "*\n" +
+            "કુલ બિલ રકમ: *" + $("csTotalBill").textContent + "*\nબાકી રકમ: *" + $("csNetDue").textContent + "*";
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+}
+
 function initLabourRows(){
   var tb = $("lbItemRows");
   if(tb.children.length === 0){
@@ -836,7 +785,6 @@ function calcLb(){
   $("lbTotalAmt").textContent = money(tot);
 }
 
-// WAGE SLIP
 function initWageSlip(){
   var workers = db.accounts.filter(function(a){ return a.category === "કારીગર" || a.category === "મજૂર"; });
   $("salWorkerSelect").innerHTML = '<option value="">-- પસંદ કરો --</option>' + workers.map(function(w){ return '<option value="' + w.name + '">' + w.name + '</option>'; }).join("");
@@ -853,6 +801,7 @@ function generateWageSlip(){
   var totEarn = att.reduce(function(s,a){ return s + Number(a.wageEarned||0); }, 0);
   var totUp = upads.reduce(function(s,e){ return s + Number(e.amount||0); }, 0);
 
+  activeWageSlip = { name: name, earned: totEarn, upad: totUp, net: totEarn - totUp };
   $("wsWorkerTitle").textContent = name + " નો હિસાબ (" + (f||"—") + " થી " + (t||"—") + ")";
   $("wsTotEarned").textContent = money(totEarn);
   $("wsTotUpad").textContent = money(totUp);
@@ -868,6 +817,16 @@ function generateWageSlip(){
   }).join("");
 
   $("wageSlipCard").style.display = "block";
+}
+
+function shareWageSlipWhatsApp(){
+  if(!activeWageSlip) return;
+  var txt = "*" + db.company.name + "* - કારીગર પગાર સ્લિપ\n" +
+            "કારીગર: *" + activeWageSlip.name + "*\n" +
+            "કુલ મજૂરી: *" + money(activeWageSlip.earned) + "*\n" +
+            "કુલ ઉપાડ: *" + money(activeWageSlip.upad) + "*\n" +
+            "ચોખ્ખી બાકી રકમ: *" + money(activeWageSlip.net) + "*";
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
 }
 
 function renderLedger(){
@@ -990,6 +949,19 @@ function updateStats(){
   $("kpiTotalBal").textContent = money((cIn - cOut) + (bIn - bOut));
 }
 
+function exportExcelAll(){
+  var rows = [["Date","Account","Category","Site","Debit","Credit","Payment","Note"]];
+  (db.entries || []).forEach(function(e){
+    rows.push([e.date, e.account, e.category, e.site||"", e.type==="out"?e.amount:0, e.type==="in"?e.amount:0, e.payment, e.note||""]);
+  });
+  var csv = "\ufeff" + rows.map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+  var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "NirmanPrime_DayBook_" + today() + ".csv";
+  a.click();
+}
+
 function backupData(){
   var blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
   var a = document.createElement("a");
@@ -1023,10 +995,6 @@ window.onload = function(){
   $("eDate").value = t; $("attDate").value = t;
   $("dspCoName").textContent = db.company.name || "Brahmvir Construction";
   
-  var savedLook = "look-royal";
-  try { savedLook = localStorage.getItem("nirman_look_pref") || "look-royal"; } catch(e){}
-  applySoftwareLook(savedLook);
-
   onEntryCategoryChange();
   refreshAllDropdowns();
   updateStats();
