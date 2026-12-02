@@ -11,10 +11,10 @@
 <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
 
 <script>
-// ૧૦૦% ઓફલાઇન સપોર્ટ (Offline Service Worker)
+// ૧૦૦% ઓફલાઇન સર્વિસ વર્કર
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
-    var swCode = "const CACHE_NAME = 'brahmvir-2027-v1';" +
+    var swCode = "const CACHE_NAME = 'brahmvir-2027-v2';" +
       "self.addEventListener('install', e => { self.skipWaiting(); });" +
       "self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });" +
       "self.addEventListener('fetch', e => {" +
@@ -27,7 +27,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// NM બ્રાન્ડ લોગો
+// NM Logo Generator
 (function(){
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 120 120">'
     + '<rect x="0" y="0" width="120" height="120" fill="#ffffff"/>'
@@ -63,6 +63,9 @@ if ('serviceWorker' in navigator) {
   --primary-glow: rgba(56, 189, 248, 0.2);
   --border-c: #1e293b;
   --header-bg: #030712;
+  --table-th-bg: #1e293b;
+  --input-bg: #1f2937;
+  --input-text: #ffffff;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -77,34 +80,37 @@ html, body {
   color: var(--text-main);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13.5px;
+  transition: background 0.2s, color 0.2s;
 }
 
-/* ટોપ હેડર */
+/* ૧. ટોપ હેડર */
 .t-titlebar {
   background: var(--header-bg);
   color: #fff; min-height: 44px; display: flex; justify-content: space-between; align-items: center;
   padding: 6px 14px; position: sticky; top: 0; z-index: 200; border-bottom: 1px solid var(--border-c);
 }
-.t-logo-group { display: flex; align-items: center; gap: 8px; }
+.t-logo-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .t-logo-text { font-size: 15px; font-weight: 900; color: var(--primary); letter-spacing: 0.5px; }
 .t-top-nav { display: flex; gap: 6px; align-items: center; }
-.t-theme-btn {
+.t-theme-btn, .v16-look-select {
   background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.2);
   border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
 }
+.v16-look-select option { background: #0f172a; color: #fff; }
 
-/* ટોપ ઇન્ફો પટ્ટી */
+/* ૨. ટોપ ઇન્ફો પટ્ટી (કંપની & ઓનર વિગત) */
 .top-info-strip {
   background: var(--bg-card); border-bottom: 1px solid var(--border-c);
   min-height: 42px; display: flex; justify-content: space-between; align-items: center;
   padding: 6px 14px; gap: 8px; flex-wrap: wrap;
 }
-.strip-left { display: flex; align-items: center; gap: 8px; }
+.strip-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .strip-co { font-weight: 900; font-size: 13.5px; color: var(--text-main); }
+.strip-owner { color: var(--text-muted); font-size: 11.5px; font-weight: 600; }
 .strip-right { display: flex; align-items: center; gap: 6px; }
 .strip-cash { background: #064e3b; color: #6ee7b7; border: 1px solid #059669; padding: 3px 9px; border-radius: 6px; font-weight: 800; font-size: 11px; }
 
-/* હોરિઝોન્ટલ ટેબ્સ (આઇફોન સ્ક્રોલિંગ ટેબ્સ) */
+/* ૩. હોરિઝોન્ટલ ટેબ્સ (આડી પટ્ટી) */
 #v16TopAppNav {
   display: flex; background: var(--bg-card); border-bottom: 1.5px solid var(--border-c);
   padding: 8px 10px; gap: 6px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;
@@ -119,7 +125,7 @@ html, body {
   box-shadow: 0 2px 6px var(--primary-glow);
 }
 
-/* કન્ટેન્ટ એરિયા - ૧૦૦% સાચું સ્ક્રોલિંગ */
+/* ૪. મુખ્ય કન્ટેન્ટ એરિયા */
 .np-content-area {
   padding: 12px; max-width: 950px; margin: 0 auto; padding-bottom: 80px;
 }
@@ -154,7 +160,7 @@ html, body {
 .t-field label { display: block; font-size: 11.5px; font-weight: 800; margin-bottom: 5px; color: var(--text-muted); }
 .t-field input, .t-field select, .t-field textarea {
   width: 100%; padding: 11px 12px; border: 1.5px solid var(--border-c); border-radius: 8px;
-  background: #1f2937; color: #ffffff; font-size: 13.5px; font-weight: 600; outline: none;
+  background: var(--input-bg); color: var(--input-text); font-size: 13.5px; font-weight: 600; outline: none;
 }
 .t-field input:focus, .t-field select:focus, .t-field textarea:focus {
   border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow);
@@ -170,7 +176,7 @@ html, body {
 /* ટેબલ્સ */
 .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; border: 1px solid var(--border-c); margin-top: 10px; }
 .t-table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
-.t-table th { background: #1e293b; color: var(--primary); padding: 9px 12px; border-bottom: 1.5px solid var(--border-c); text-align: left; font-weight: 800; }
+.t-table th { background: var(--table-th-bg); color: var(--primary); padding: 9px 12px; border-bottom: 1.5px solid var(--border-c); text-align: left; font-weight: 800; }
 .t-table td { padding: 9px 12px; border-bottom: 1px solid var(--border-c); background: var(--bg-card); }
 .text-right { text-align: right; }
 .c-in { color: #34d399; font-weight: 800; }
@@ -179,7 +185,7 @@ html, body {
 /* બોટમ નેવિગેશન બાર */
 .mobile-nav-bar {
   position: fixed; bottom: 0; left: 0; right: 0; height: 50px;
-  background: #0f172a; border-top: 1.5px solid var(--border-c);
+  background: var(--header-bg); border-top: 1.5px solid var(--border-c);
   display: flex; justify-content: space-around; align-items: center; z-index: 500;
 }
 .mob-btn {
@@ -190,6 +196,61 @@ html, body {
 .mob-btn span { font-size: 15px; margin-bottom: 2px; }
 .mob-btn.active { color: var(--primary); }
 
+/* કંપની ડોક્યુમેન્ટ્સ ટેબ્સ */
+.cdoc-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.cdoc-tab-btn { background:rgba(255,255,255,0.06); color:var(--text-main); border:1px solid var(--border-c); border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:pointer; }
+.cdoc-tab-btn.active { background:var(--primary); color:#000; border-color:var(--primary); }
+
+/* =========================================================================
+   ૬ આંખોને ગમે તેવી થીમ્સ (૬ કલર પેલેટ્સ)
+   ========================================================================= */
+/* ૧. એક્ઝિક્યુટિવ ડાર્ક પ્રો (Dark Pro) */
+body.theme-darkpro {
+  --bg-app: #090d16; --bg-card: #111827; --text-main: #f8fafc; --text-muted: #94a3b8;
+  --border-c: #1e293b; --header-bg: #030712; --primary: #38bdf8; --table-th-bg: #1e293b;
+  --input-bg: #1f2937; --input-text: #ffffff;
+}
+
+/* ૨. રોયલ કન્સ્ટ્રક્શન (Royal Navy & Gold) */
+body.theme-royal {
+  --bg-app: #fdfbf7; --bg-card: #ffffff; --text-main: #0b1f3a; --text-muted: #64748b;
+  --border-c: #e5d5b5; --header-bg: linear-gradient(90deg, #07162b, #0d274d); --primary: #b45309;
+  --table-th-bg: #f8f3e8; --input-bg: #ffffff; --input-text: #000000;
+}
+body.theme-royal .t-btn.primary { color: #fff; background: #b45309; }
+
+/* ૩. એપલ iOS લુક (Apple Clean Glass) */
+body.theme-apple {
+  --bg-app: #f2f2f7; --bg-card: #ffffff; --text-main: #1d1d1f; --text-muted: #86868b;
+  --border-c: #d1d1d6; --header-bg: #1c1c1e; --primary: #007aff;
+  --table-th-bg: #f5f5f7; --input-bg: #ffffff; --input-text: #000000;
+}
+body.theme-apple .t-btn.primary { color: #fff; background: #007aff; }
+
+/* ૪. મોર્ડન એપ (Teal Modern) */
+body.theme-teal {
+  --bg-app: #f0fdfa; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569;
+  --border-c: #ccfbf1; --header-bg: linear-gradient(90deg, #042f2e, #0f766e); --primary: #0d9488;
+  --table-th-bg: #e6fffa; --input-bg: #ffffff; --input-text: #000000;
+}
+body.theme-teal .t-btn.primary { color: #fff; background: #0d9488; }
+
+/* ૫. આઈ-કેર ગ્રીન (Eye-Care Green) */
+body.theme-eyecare {
+  --bg-app: #f0fdf4; --bg-card: #ffffff; --text-main: #14532d; --text-muted: #4b5563;
+  --border-c: #bbf7d0; --header-bg: linear-gradient(90deg, #14532d, #15803d); --primary: #16a34a;
+  --table-th-bg: #dcfce7; --input-bg: #ffffff; --input-text: #000000;
+}
+body.theme-eyecare .t-btn.primary { color: #fff; background: #16a34a; }
+
+/* ૬. વોર્મ ક્રીમ (Calm Cream) */
+body.theme-cream {
+  --bg-app: #fef9ef; --bg-card: #ffffff; --text-main: #451a03; --text-muted: #78350f;
+  --border-c: #fde68a; --header-bg: linear-gradient(90deg, #451a03, #78350f); --primary: #d97706;
+  --table-th-bg: #fef3c7; --input-bg: #ffffff; --input-text: #000000;
+}
+body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
+
 @media print {
   .t-titlebar, .top-info-strip, #v16TopAppNav, .mobile-nav-bar, .no-print { display: none !important; }
   .np-content-area { padding: 0; }
@@ -199,12 +260,21 @@ html, body {
 }
 </style>
 </head>
-<body>
+<body class="theme-darkpro">
 
 <!-- ૧. ટોપ હેડર -->
 <div class="t-titlebar">
   <div class="t-logo-group">
     <span class="t-logo-text">NirmanPrime 2027</span>
+    <!-- ૬ થીમ સિલેક્ટર -->
+    <select id="v16LookSelector" class="v16-look-select no-print" onchange="applySoftwareLook(this.value)">
+      <option value="theme-darkpro">🌙 ૧. એક્ઝિક્યુટિવ ડાર્ક પ્રો</option>
+      <option value="theme-royal">👑 ૨. રોયલ કન્સ્ટ્રક્શન</option>
+      <option value="theme-apple">🍎 ૩. એપલ iOS લુક</option>
+      <option value="theme-teal">✨ ૪. મોર્ડન એપ (ટીલ)</option>
+      <option value="theme-eyecare">🌿 ૫. આઈ-કેર ગ્રીન</option>
+      <option value="theme-cream">📜 ૬. વોર્મ ક્રીમ</option>
+    </select>
   </div>
   <div class="t-top-nav">
     <button type="button" class="t-theme-btn" onclick="backupData()">💾 બેકઅપ</button>
@@ -213,11 +283,12 @@ html, body {
   </div>
 </div>
 
-<!-- ૨. ટોપ પટ્ટી -->
+<!-- ૨. કંપની & ઓનર વિગત -->
 <div class="top-info-strip">
   <div class="strip-left">
     <div class="strip-co" id="dspCoName">Brahmvir Construction</div>
-    <button class="t-btn primary" style="padding:2px 7px;font-size:11px" onclick="openCompanyModal()">Edit</button>
+    <div class="strip-owner" id="dspCoOwner">Owner: Nilesh Mistry | Mo: 9427646437 | Loc: Palanpur</div>
+    <button class="t-btn primary" style="padding:2px 7px;font-size:10.5px" onclick="openCompanyModal()">Edit</button>
   </div>
   <div class="strip-right">
     <div class="strip-cash">રોકડ: <span id="dspNetCash">₹ 0.00</span></div>
@@ -225,7 +296,7 @@ html, body {
   </div>
 </div>
 
-<!-- ૩. સ્ક્રોલિંગ ટેબ્સ (આડી પટ્ટી) -->
+<!-- ૩. સ્ક્રોલિંગ ટેબ્સ -->
 <div id="v16TopAppNav" class="no-print">
   <button type="button" class="v16-top-tab active" onclick="showDashboardHome()">🏠 ડેશબોર્ડ</button>
   <button type="button" class="v16-top-tab" onclick="openScreen('panelVouchers')">➕ રોજમેળ</button>
@@ -234,6 +305,7 @@ html, body {
   <button type="button" class="v16-top-tab" onclick="openScreen('panelClientSlip')">🧾 ગ્રાહક બિલ</button>
   <button type="button" class="v16-top-tab" onclick="openScreen('panelLabourBill')">📐 લેબર બિલ</button>
   <button type="button" class="v16-top-tab" onclick="openScreen('panelWageSlip')">💵 પગાર સ્લિપ</button>
+  <button type="button" class="v16-top-tab" onclick="openScreen('panelLetterPad')">📄 ડોક્યુમેન્ટ્સ</button>
   <button type="button" class="v16-top-tab" onclick="openScreen('panelLedger')">📒 લેજર</button>
   <button type="button" class="v16-top-tab" onclick="openScreen('panelWorkers')">👥 કારીગરો</button>
   <button type="button" class="v16-top-tab" onclick="openScreen('panelSites')">🏗️ સાઇટ P&L</button>
@@ -273,7 +345,7 @@ html, body {
     </div>
   </div>
 
-  <!-- ૧. રોજમેળ પેનલ -->
+  <!-- ૧. રોજમેળ પેનલ (પેટા-વિભાગ અને જથ્થા સાથે) -->
   <div id="panelVouchers" class="view-panel">
     <div class="vp-head"><div class="vp-title">રોજમેળ વાઉચર એન્ટ્રી</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-grid">
@@ -297,7 +369,20 @@ html, body {
       </div>
     </div>
     <div class="t-grid">
-      <div class="t-field"><label>૪. સાઇટનું નામ</label><select id="eSite"></select></div>
+      <div class="t-field" id="siteField"><label>૪. સાઇટનું નામ</label><select id="eSite"></select></div>
+      <div class="t-field" id="matSubCatField" style="display:none">
+        <label>૪(A). મટીરીયલ પેટા વિભાગ</label>
+        <select id="eMatSubCat">
+          <option value="રેતી">રેતી</option><option value="ઈંટ">ઈંટ</option><option value="કપચી">કપચી</option>
+          <option value="સ્ટીલ / સળિયા">સ્ટીલ / સળિયા</option><option value="સિમેન્ટ">સિમેન્ટ</option>
+          <option value="ટાઇલ્સ / સિરામિક">ટાઇલ્સ / સિરામિક</option><option value="કલર / કેમિકલ">કલર / કેમિકલ</option>
+          <option value="પ્લમ્બિંગ / પાઇપ">પ્લમ્બિંગ / પાઇપ</option><option value="હાર્ડવેર / અન્ય">હાર્ડવેર / અન્ય</option>
+        </select>
+      </div>
+      <div class="t-field" id="matQtyField" style="display:none">
+        <label>જથ્થો / ક્વોન્ટિટી (દા.ત. ૫૦૦ થેલી, ૨ ગાડી)</label>
+        <input id="eMatQty" placeholder="દા.ત. ૫૦૦ થેલી, ૨ ગાડી, ૫ ટન">
+      </div>
       <div class="t-field"><label>૫. પ્રકાર (જમા / ઉધાર) *</label><select id="eType"></select></div>
       <div class="t-field"><label>૬. રકમ (₹) *</label><input type="number" id="eAmount" placeholder="0.00" step="0.01"></div>
     </div>
@@ -319,10 +404,10 @@ html, body {
     </div>
   </div>
 
-  <!-- ૨. ચોપડો પેનલ -->
+  <!-- ૨. ચોપડો પેનલ (Excel & પ્રિન્ટ) -->
   <div id="panelDayBook" class="view-panel">
     <div class="vp-head"><div class="vp-title">દૈનિક રોજમેળ ચોપડો</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
-    <div style="margin-bottom:8px;display:flex;gap:8px">
+    <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
       <button class="t-btn primary" onclick="window.print()">🖨️ પ્રિન્ટ</button>
       <button class="t-btn green" onclick="exportExcelAll()">📊 Excel ડાઉનલોડ</button>
     </div>
@@ -368,7 +453,7 @@ html, body {
     </div>
   </div>
 
-  <!-- ૪. ગ્રાહક બિલ પેનલ -->
+  <!-- ૪. ગ્રાહક બિલ પેનલ (WhatsApp & પ્રિન્ટ) -->
   <div id="panelClientSlip" class="view-panel">
     <div class="vp-head"><div class="vp-title">ગ્રાહક મજૂરી બિલ</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-grid">
@@ -378,7 +463,7 @@ html, body {
       <div class="t-field"><label>તારીખ સુધી</label><input type="date" id="csToDate" onchange="renderClientSlip()"></div>
     </div>
     <div class="t-grid" style="align-items:end">
-      <div class="t-field"><label>કામની વિગત</label><input id="csWorkDesc" placeholder="દા.ત. ચણતર, પ્લાસ્ટર"></div>
+      <div class="t-field"><label>કામની વિગત</label><input id="csWorkDesc" placeholder="દા.ત. ચણતર ૯&quot;, પ્લાસ્ટર"></div>
       <div class="t-field"><label>માપ (Qty)</label><input type="number" id="csQty" placeholder="0.00"></div>
       <div class="t-field"><label>ભાવ (₹)</label><input type="number" id="csRate" placeholder="ભાવ"></div>
       <div><button class="t-btn green" onclick="addClientSlipFoot()">+ ઉમેરો</button></div>
@@ -400,9 +485,9 @@ html, body {
     </div>
   </div>
 
-  <!-- ૫. લેબર બિલ પેનલ (માપ) -->
+  <!-- ૫. લેબર બિલ પેનલ (માપ, કટિંગ, ફુટ-ઇંચ) -->
   <div id="panelLabourBill" class="view-panel">
-    <div class="vp-head"><div class="vp-title">લેબર બિલ (માપ અને કટિંગ)</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    <div class="vp-head"><div class="vp-title">📐 લેબર બિલ (માપ અને કટિંગ)</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-grid">
       <div class="t-field"><label>૧. બિલ નં.</label><input id="lbBillNo" value="LB-001"></div>
       <div class="t-field"><label>૨. તારીખ</label><input type="date" id="lbDate"></div>
@@ -411,17 +496,17 @@ html, body {
     </div>
     <div class="table-wrap">
       <table class="t-table">
-        <thead><tr><th>#</th><th>વિગત</th><th>લંબાઈ (ફૂટ)</th><th>પહોળાઈ (ફૂટ)</th><th class="text-right">કુલ માપ</th><th>ભાવ (₹)</th><th class="text-right">રકમ (₹)</th></tr></thead>
+        <thead><tr><th>#</th><th>વિગત</th><th>ક્રિયા</th><th>લંબાઈ</th><th>પહોળાઈ</th><th class="text-right">કુલ માપ</th><th>ભાવ (₹)</th><th class="text-right">રકમ (₹)</th></tr></thead>
         <tbody id="lbItemRows"></tbody>
       </table>
     </div>
-    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
-      <button class="t-btn primary" onclick="addLabourRow()">+ નવી લાઇન</button>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <button class="t-btn primary" onclick="addLabourRow()">+ નવી લાઇન ઉમેરો</button>
       <div style="font-size:15px;font-weight:900">કુલ બિલ: <span id="lbTotalAmt" style="color:#10b981">₹ 0.00</span></div>
     </div>
   </div>
 
-  <!-- ૬. પગાર સ્લિપ પેનલ -->
+  <!-- ૬. કારીગર પગાર સ્લિપ (WhatsApp & પ્રિન્ટ) -->
   <div id="panelWageSlip" class="view-panel">
     <div class="vp-head"><div class="vp-title">કારીગર પગાર સ્લિપ</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-grid">
@@ -450,7 +535,37 @@ html, body {
     </div>
   </div>
 
-  <!-- ૭. લેજર પેનલ -->
+  <!-- ૭. કંપની ડોક્યુમેન્ટ્સ (૭ ટેબ્સ: લેટરપેડ, ક્વોટેશન, કરાર, પાવતી, વગેરે) -->
+  <div id="panelLetterPad" class="view-panel">
+    <div class="vp-head"><div class="vp-title">📄 કંપની ડોક્યુમેન્ટ્સ & લેટર પેડ</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
+    
+    <div class="cdoc-tabs no-print">
+      <button type="button" class="cdoc-tab-btn active" onclick="selectCompanyDoc('letter')">📄 લેટર પેડ</button>
+      <button type="button" class="cdoc-tab-btn" onclick="selectCompanyDoc('quotation')">📋 ક્વોટેશન</button>
+      <button type="button" class="cdoc-tab-btn" onclick="selectCompanyDoc('agreement')">🤝 બાંધકામ કરાર</button>
+      <button type="button" class="cdoc-tab-btn" onclick="selectCompanyDoc('receipt')">🧾 પૈસા મળ્યાની પાવતી</button>
+      <button type="button" class="cdoc-tab-btn" onclick="selectCompanyDoc('po')">🚚 મટીરીયલ ઓર્ડર</button>
+      <button type="button" class="cdoc-tab-btn" onclick="selectCompanyDoc('handover')">✅ પૂર્ણતા સ્લિપ</button>
+      <button type="button" class="cdoc-tab-btn" onclick="selectCompanyDoc('vcard')">🪪 વિઝિટિંગ કાર્ડ</button>
+    </div>
+
+    <div class="t-grid">
+      <div class="t-field"><label>સંદર્ભ નં. (Ref No)</label><input id="lpRefNo" value="BC/2027/01"></div>
+      <div class="t-field"><label>તારીખ</label><input type="date" id="lpDate"></div>
+      <div class="t-field"><label>પ્રતિ (To)</label><input id="lpTo" placeholder="નામ અને સરનામું"></div>
+      <div class="t-field"><label>વિષય</label><input id="lpSubject" value="સામાન્ય પત્ર / માહિતી બાબત"></div>
+    </div>
+    <div class="t-field">
+      <label>પત્રનું લખાણ / વિગત</label>
+      <textarea id="lpBody" rows="6" placeholder="અહીં તમારું લખાણ લખો..."></textarea>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px">
+      <button class="t-btn primary" onclick="window.print()">🖨️ પ્રિન્ટ / PDF</button>
+      <button class="t-btn green" onclick="shareLetterWhatsApp()">📲 WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- ૮. લેજર પેનલ (Excel & પ્રિન્ટ) -->
   <div id="panelLedger" class="view-panel">
     <div class="vp-head"><div class="vp-title">ખાતાવહી (લેજર)</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-field" style="max-width:320px;margin-bottom:12px">
@@ -458,6 +573,10 @@ html, body {
       <select id="ledgerName" onchange="renderLedger()"></select>
     </div>
     <div id="ledgerTitle" style="font-weight:800;font-size:14px;margin-bottom:8px"></div>
+    <div style="margin-bottom:10px;display:flex;gap:8px">
+      <button class="t-btn primary" onclick="window.print()">🖨️ પ્રિન્ટ લેજર</button>
+      <button class="t-btn green" onclick="exportLedgerExcel()">📊 Excel ડાઉનલોડ</button>
+    </div>
     <div class="table-wrap">
       <table class="t-table">
         <thead><tr><th>તારીખ</th><th>સાઇટ</th><th>વિગત</th><th class="text-right">Credit (₹)</th><th class="text-right">Debit (₹)</th><th class="text-right">Balance (₹)</th></tr></thead>
@@ -466,7 +585,7 @@ html, body {
     </div>
   </div>
 
-  <!-- ૮. કારીગર બાકી પેનલ -->
+  <!-- ૯. કારીગર બાકી પેનલ -->
   <div id="panelWorkers" class="view-panel">
     <div class="vp-head"><div class="vp-title">કારીગર બાકી પત્રક</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="table-wrap">
@@ -477,7 +596,7 @@ html, body {
     </div>
   </div>
 
-  <!-- ૯. સાઇટ P&L પેનલ -->
+  <!-- ૧૦. સાઇટ P&L પેનલ -->
   <div id="panelSites" class="view-panel">
     <div class="vp-head"><div class="vp-title">સાઇટ નફો-નુકસાન</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-field" style="max-width:300px"><label>સાઇટ પસંદ કરો:</label><select id="siteFilterSelect" onchange="renderSiteReport()"></select></div>
@@ -489,7 +608,7 @@ html, body {
     </div>
   </div>
 
-  <!-- ૧૦. માસ્ટર્સ પેનલ -->
+  <!-- ૧૧. માસ્ટર્સ પેનલ -->
   <div id="panelMasters" class="view-panel">
     <div class="vp-head"><div class="vp-title">માસ્ટર્સ (ખાતાં & સાઇટ મેનેજમેન્ટ)</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-grid">
@@ -535,17 +654,17 @@ html, body {
 
 <!-- ૫. બોટમ મોબાઈલ બાર -->
 <div class="mobile-nav-bar no-print">
-  <button class="mob-btn active" id="mobHome" onclick="showDashboardHome()"><span>🏠</span>હોમ</button>
-  <button class="mob-btn" id="mobVoucher" onclick="openScreen('panelVouchers')"><span>➕</span>રોજમેળ</button>
-  <button class="mob-btn" id="mobHajari" onclick="openScreen('panelHajari')"><span>👷</span>હાજરી</button>
-  <button class="mob-btn" id="mobClient" onclick="openScreen('panelClientSlip')"><span>🧾</span>બિલ</button>
-  <button class="mob-btn" id="mobLedger" onclick="openScreen('panelLedger')"><span>📒</span>લેજર</button>
+  <button class="mob-btn active" onclick="showDashboardHome()"><span>🏠</span>હોમ</button>
+  <button class="mob-btn" onclick="openScreen('panelVouchers')"><span>➕</span>રોજમેળ</button>
+  <button class="mob-btn" onclick="openScreen('panelHajari')"><span>👷</span>હાજરી</button>
+  <button class="mob-btn" onclick="openScreen('panelClientSlip')"><span>🧾</span>બિલ</button>
+  <button class="mob-btn" onclick="openScreen('panelLedger')"><span>📒</span>લેજર</button>
 </div>
 
 <script>
 var DB_KEY = "brahmvir_main_v33";
 var db = {
-  company: { name:"Brahmvir Construction", owner:"Nilesh Mistry", phone:"9427646437", address:"Palanpur" },
+  company: { name:"Brahmvir Construction", owner:"Nilesh Mistry", phone:"9427646437", address:"B/18 Gokulnagar Society, Dhaniyana chokadi, Palanpur 385001" },
   accounts: [], sites: [], entries: [], attendance: [], clientLabourSlips: [], labourBills: []
 };
 
@@ -566,6 +685,9 @@ function loadData(){
     db.attendance = db.attendance || [];
     db.clientLabourSlips = db.clientLabourSlips || [];
     db.labourBills = db.labourBills || [];
+    if(!db.company || !db.company.name) {
+      db.company = { name:"Brahmvir Construction", owner:"Nilesh Mistry", phone:"9427646437", address:"Palanpur" };
+    }
   } catch(e){}
 }
 
@@ -609,10 +731,24 @@ function syncNavTabs(panelId){
   });
 }
 
+// ૬ થીમ્સ સ્વિચર
+function applySoftwareLook(lookClass){
+  var looks = ["theme-darkpro", "theme-royal", "theme-apple", "theme-teal", "theme-eyecare", "theme-cream"];
+  looks.forEach(function(c){ document.body.classList.remove(c); });
+  document.body.classList.add(lookClass);
+  $("v16LookSelector").value = lookClass;
+  try { localStorage.setItem("nirman_theme_2027", lookClass); } catch(e){}
+}
+
 function onEntryCategoryChange(){
   var cat = $("eCategory").value;
   var isCust = (cat === "ગ્રાહક");
   var isWorker = (cat === "કારીગર" || cat === "મજૂર");
+  var isMat = (cat === "વેપારી / મટીરીયલ");
+
+  $("matSubCatField").style.display = isMat ? "block" : "none";
+  $("matQtyField").style.display = isMat ? "block" : "none";
+
   var typeSel = $("eType");
   typeSel.innerHTML = "";
   if(isCust){
@@ -648,12 +784,14 @@ function saveEntryAction(){
   var site = $("eSite").value;
   var pay = $("ePayment").value;
   var note = $("eNote").value.trim();
+  var qty = (cat === "વેપારી / મટીરીયલ") ? $("eMatQty").value.trim() : "";
+  var subCat = (cat === "વેપારી / મટીરીયલ") ? $("eMatSubCat").value : "";
 
   if(!acc || amt <= 0){ alert("ખાતાનું નામ અને રકમ લખવી જરૂરી છે."); return; }
 
-  db.entries.push({ id: Date.now().toString(), date: dt, category: cat, account: acc, site: site, type: type, amount: amt, payment: pay, note: note });
+  db.entries.push({ id: Date.now().toString(), date: dt, category: cat, account: acc, site: site, subCat: subCat, quantity: qty, type: type, amount: amt, payment: pay, note: note });
   saveData();
-  $("eAmount").value = ""; $("eNote").value = "";
+  $("eAmount").value = ""; $("eNote").value = ""; if($("eMatQty")) $("eMatQty").value = "";
   alert("✓ એન્ટ્રી સેવ થઈ ગઈ!");
   showDashboardHome();
 }
@@ -661,7 +799,11 @@ function saveEntryAction(){
 function renderEntries(){
   var rows = db.entries.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
   $("entryRows").innerHTML = rows.map(function(e){
-    return '<tr><td>' + e.date + '</td><td>' + (e.site||"—") + '</td><td>' + e.account + '</td><td>' + (e.note||"—") + '</td><td>' + e.payment + '</td>'
+    var det = [];
+    if(e.subCat) det.push('[' + e.subCat + ']');
+    if(e.quantity) det.push('(' + e.quantity + ')');
+    if(e.note) det.push(e.note);
+    return '<tr><td>' + e.date + '</td><td>' + (e.site||"—") + '</td><td>' + e.account + '</td><td>' + (det.join(' ')||"—") + '</td><td>' + e.payment + '</td>'
       + '<td class="text-right c-out">' + (e.type==="out"?money(e.amount):"—") + '</td>'
       + '<td class="text-right c-in">' + (e.type==="in"?money(e.amount):"—") + '</td>'
       + '<td class="no-print"><button class="t-btn danger" style="padding:2px 6px" onclick="deleteEntry(\'' + e.id + '\')">✕</button></td></tr>';
@@ -751,6 +893,7 @@ function shareClientSlipWhatsApp(){
   window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
 }
 
+// ૫. લેબર બિલ (માપ અને કટિંગ)
 function initLabourRows(){
   var tb = $("lbItemRows");
   if(tb.children.length === 0){
@@ -762,29 +905,38 @@ function addLabourRow(){
   var idx = tb.children.length + 1;
   var tr = document.createElement("tr");
   tr.innerHTML = '<td>' + idx + '</td>'
-    + '<td><input type="text" placeholder="કામ" style="padding:4px"></td>'
-    + '<td><input type="number" class="l-len" placeholder="0" oninput="calcLb()" style="padding:4px;width:70px"></td>'
-    + '<td><input type="number" class="l-wid" placeholder="0" oninput="calcLb()" style="padding:4px;width:70px"></td>'
+    + '<td><input type="text" placeholder="વિગત" style="padding:4px"></td>'
+    + '<td><select class="l-act" onchange="calcLb()" style="padding:3px"><option value="add">+ ઉમેરો</option><option value="cut">- કટિંગ</option></select></td>'
+    + '<td><input type="number" class="l-len" placeholder="0" oninput="calcLb()" style="padding:4px;width:65px"></td>'
+    + '<td><input type="number" class="l-wid" placeholder="0" oninput="calcLb()" style="padding:4px;width:65px"></td>'
     + '<td class="text-right l-qty">0.00</td>'
-    + '<td><input type="number" class="l-rate" placeholder="0" oninput="calcLb()" style="padding:4px;width:70px"></td>'
+    + '<td><input type="number" class="l-rate" placeholder="0" oninput="calcLb()" style="padding:4px;width:65px"></td>'
     + '<td class="text-right font-bold l-amt">₹ 0.00</td>';
   tb.appendChild(tr);
 }
 function calcLb(){
   var tot = 0;
   document.querySelectorAll("#lbItemRows tr").forEach(function(tr){
+    var act = tr.querySelector(".l-act").value;
     var l = Number(tr.querySelector(".l-len").value)||0;
     var w = Number(tr.querySelector(".l-wid").value)||0;
     var r = Number(tr.querySelector(".l-rate").value)||0;
     var q = l * w;
     var a = q * r;
-    tr.querySelector(".l-qty").textContent = q.toFixed(2);
-    tr.querySelector(".l-amt").textContent = money(a);
-    tot += a;
+    if(act === "cut"){
+      tr.querySelector(".l-qty").textContent = "-" + q.toFixed(2);
+      tr.querySelector(".l-amt").textContent = "-" + money(a);
+      tot -= a;
+    } else {
+      tr.querySelector(".l-qty").textContent = q.toFixed(2);
+      tr.querySelector(".l-amt").textContent = money(a);
+      tot += a;
+    }
   });
   $("lbTotalAmt").textContent = money(tot);
 }
 
+// ૬. પગાર સ્લિપ
 function initWageSlip(){
   var workers = db.accounts.filter(function(a){ return a.category === "કારીગર" || a.category === "મજૂર"; });
   $("salWorkerSelect").innerHTML = '<option value="">-- પસંદ કરો --</option>' + workers.map(function(w){ return '<option value="' + w.name + '">' + w.name + '</option>'; }).join("");
@@ -829,6 +981,35 @@ function shareWageSlipWhatsApp(){
   window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
 }
 
+// ૭. કંપની ડોક્યુમેન્ટ્સ (૭ ટેબ્સ)
+var DOCS = {
+  letter: { ref: "BC/LP/2027/01", sub: "સામાન્ય પત્ર / માહિતી બાબત", body: "શ્રીમાન,\n\nસવિનય જણાવવાનું કે...\n\nઆપની વિશ્વાસુ સેવામાં હંમેશા તત્પર." },
+  quotation: { ref: "BC/QT/2027/01", sub: "બાંધકામ મજૂરી / કામના ભાવનું અંદાજપત્ર", body: "૧. ચણતર કામ (૯\" / ૪\"): ₹ ____ પ્રતિ ચો.ફૂટ\n૨. અંદરનું / બહારનું પ્લાસ્ટર: ₹ ____ પ્રતિ ચો.ફૂટ\n૩. RCC સ્લેબ કામ: ₹ ____ પ્રતિ ચો.ફૂટ\n૪. ફ્લોરિંગ / ટાઇલ્સ: ₹ ____ પ્રતિ ચો.ફૂટ" },
+  agreement: { ref: "BC/AG/2027/01", sub: "રહેણાંક / કોમર્શિયલ બાંધકામ કરારનામું", body: "આ કરાર આજ રોજ માલિક અને Brahmvir Construction વચ્ચે નક્કી કરવામાં આવે છે:\n૧. કામની વિગત: પાયાથી ધાબા સુધીનું સંપૂર્ણ બાંધકામ.\n૨. નક્કી કરેલ દર: ₹ ______ પ્રતિ ચો.ફૂટ." },
+  receipt: { ref: "BC/RC/2027/01", sub: "રકમ જમા મળ્યા બદલ પાક્કી પાવતી", body: "આથી પ્રમાણિત કરવામાં આવે છે કે શ્રી __________________ પાસેથી બાંધકામ એડવાન્સ પેટે રકમ ₹ ___________ પૂરા જમા મળેલ છે." },
+  po: { ref: "BC/PO/2027/01", sub: "સાઇટ માટે મટીરીયલ મોકલવા બાબત", body: "સાઇટનું સરનામું: __________________\n૧. સિમેન્ટ: ____ થેલી\n૨. રેતી / કપચી: ____ ગાડી\n૩. ઈંટ: ____ નંગ\n૪. સ્ટીલ / સળિયા: ____ કિલો" },
+  handover: { ref: "BC/HO/2027/01", sub: "બાંધકામ પૂર્ણ થયા અંગેનું સંતોષ પ્રમાણપત્ર", body: "Brahmvir Construction દ્વારા અમારી સાઇટ પરનું કામ સંતોષકારક રીતે પૂર્ણ કરી સોંપવામાં આવ્યું છે." },
+  vcard: { ref: "BC/VC/2027/01", sub: "કંપની ડિજિટલ વિઝિટિંગ કાર્ડ", body: "Brahmvir Construction\nOwner: Nilesh Mistry\nMo: 9427646437\nસરનામું: Palanpur, Gujarat\nસેવાઓ: ચણતર, પ્લાસ્ટર, RCC, ફ્લોરિંગ અને કોન્ટ્રાક્ટ." }
+};
+function selectCompanyDoc(type){
+  document.querySelectorAll(".cdoc-tab-btn").forEach(function(b){
+    b.classList.toggle("active", (b.getAttribute("onclick")||"").indexOf(type) > -1);
+  });
+  var d = DOCS[type] || DOCS.letter;
+  $("lpRefNo").value = d.ref;
+  $("lpSubject").value = d.sub;
+  $("lpBody").value = d.body;
+}
+function shareLetterWhatsApp(){
+  var txt = "*" + db.company.name + "*\n" +
+            "Ref: " + $("lpRefNo").value + "\n" +
+            "To: " + $("lpTo").value + "\n" +
+            "Sub: " + $("lpSubject").value + "\n\n" +
+            $("lpBody").value;
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+}
+
+// ૮. લેજર
 function renderLedger(){
   var name = $("ledgerName").value;
   if(!name){ $("ledgerRows").innerHTML = ""; $("ledgerTitle").textContent = ""; return; }
@@ -845,6 +1026,18 @@ function renderLedger(){
     return '<tr><td>' + r.date + '</td><td>' + r.site + '</td><td>' + r.note + '</td><td class="text-right c-in">' + (r.inAmt>0?money(r.inAmt):"—") + '</td><td class="text-right c-out">' + (r.outAmt>0?money(r.outAmt):"—") + '</td><td class="text-right font-bold">' + money(bal) + '</td></tr>';
   }).join("");
   $("ledgerTitle").textContent = name + " | બાકી બેલેન્સ: " + money(bal);
+}
+
+function exportLedgerExcel(){
+  var name = $("ledgerName").value;
+  if(!name){ alert("પહેલા ખાતું પસંદ કરો."); return; }
+  var rows = [["Date","Site","Particulars","Credit","Debit"]];
+  db.entries.forEach(function(e){
+    if(e.account === name){
+      rows.push([e.date, e.site||"", e.note||e.category, e.type==="in"?e.amount:0, e.type==="out"?e.amount:0]);
+    }
+  });
+  downloadCsv(name + "_Ledger_" + today() + ".csv", rows);
 }
 
 function renderWorkers(){
@@ -949,17 +1142,21 @@ function updateStats(){
   $("kpiTotalBal").textContent = money((cIn - cOut) + (bIn - bOut));
 }
 
+function downloadCsv(filename, rows){
+  var csv = "\ufeff" + rows.map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+  var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
 function exportExcelAll(){
   var rows = [["Date","Account","Category","Site","Debit","Credit","Payment","Note"]];
   (db.entries || []).forEach(function(e){
     rows.push([e.date, e.account, e.category, e.site||"", e.type==="out"?e.amount:0, e.type==="in"?e.amount:0, e.payment, e.note||""]);
   });
-  var csv = "\ufeff" + rows.map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
-  var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "NirmanPrime_DayBook_" + today() + ".csv";
-  a.click();
+  downloadCsv("NirmanPrime_DayBook_" + today() + ".csv", rows);
 }
 
 function backupData(){
@@ -986,15 +1183,28 @@ function restoreData(ev){
 
 function openCompanyModal(){
   var nm = prompt("કંપનીનું નામ:", db.company.name);
-  if(nm) { db.company.name = nm.trim(); $("dspCoName").textContent = nm; saveData(); }
+  var own = prompt("માલિકનું નામ:", db.company.owner || "Nilesh Mistry");
+  var ph = prompt("મોબાઇલ નંબર:", db.company.phone || "9427646437");
+  var loc = prompt("સ્થળ / સરનામું:", db.company.address || "Palanpur");
+  if(nm) {
+    db.company = { name: nm.trim(), owner: (own||"").trim(), phone: (ph||"").trim(), address: (loc||"").trim() };
+    $("dspCoName").textContent = db.company.name;
+    $("dspCoOwner").textContent = "Owner: " + db.company.owner + " | Mo: " + db.company.phone + " | Loc: " + db.company.address;
+    saveData();
+  }
 }
 
 window.onload = function(){
   loadData();
   var t = today();
-  $("eDate").value = t; $("attDate").value = t;
+  $("eDate").value = t; $("attDate").value = t; $("lpDate").value = t;
   $("dspCoName").textContent = db.company.name || "Brahmvir Construction";
+  $("dspCoOwner").textContent = "Owner: " + (db.company.owner||"Nilesh Mistry") + " | Mo: " + (db.company.phone||"9427646437") + " | Loc: " + (db.company.address||"Palanpur");
   
+  var savedTheme = "theme-darkpro";
+  try { savedTheme = localStorage.getItem("nirman_theme_2027") || "theme-darkpro"; } catch(e){}
+  applySoftwareLook(savedTheme);
+
   onEntryCategoryChange();
   refreshAllDropdowns();
   updateStats();
