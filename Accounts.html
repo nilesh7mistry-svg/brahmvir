@@ -339,7 +339,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
 
     <div class="no-print" style="background:rgba(255,255,255,0.03);border:1.5px solid var(--border-c);border-radius:10px;padding:12px;margin-bottom:14px">
       <div class="t-grid" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))">
-        <div class="t-field"><label>૧. ગ્રાહકનું નામ *</label><input id="csClientName" list="clientListDL" placeholder="ગ્રાહક પસંદ કરો અથવા લખો..." oninput="onClientFilterChange()"><datalist id="clientListDL"></datalist></div>
+        <div class="t-field"><label>૧. ગ્રાહકનું નામ *</label><input id="csClientName" placeholder="ગ્રાહકનું નામ લખો..." oninput="onClientFilterChange()"></div>
         <div class="t-field"><label>૨. સાઇટનું નામ *</label><select id="csSiteSelect" onchange="onClientFilterChange()"></select></div>
         <div class="t-field"><label>૩. તારીખથી</label><input type="date" id="csFromDate" onchange="onClientFilterChange()"></div>
         <div class="t-field"><label>૪. તારીખ સુધી</label><input type="date" id="csToDate" onchange="onClientFilterChange()"></div>
@@ -516,7 +516,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
   <div id="panelHajari" class="view-panel">
     <div class="vp-head"><div class="vp-title">કારીગર દૈનિક હાજરી & ઉપાડ</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-grid">
-      <div class="t-field"><label>૧. તારીખ *</label><input type="date" id="attDate" onchange="onAttDateChanged()"></div>
+      <div class="t-field"><label>૧. તારીખ *</label><input type="date" id="attDate"></div>
       <div class="t-field"><label>૨. કારીગર / મજૂરનું નામ *</label><select id="attWorkerSelect" onchange="onWorkerPick()"></select></div>
       <div class="t-field"><label>૩. સાઇટનું નામ</label><select id="attSite"></select></div>
     </div>
@@ -538,7 +538,6 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
       <button class="t-btn green" onclick="saveAttendance()">✓ સેવ કરો</button>
       <button class="t-btn danger" onclick="showDashboardHome()">Cancel</button>
     </div>
-    <div id="attEditNotice" style="display:none;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:700;margin-top:8px"></div>
     <div class="table-wrap" style="margin-top:14px">
       <table class="t-table">
         <thead><tr><th>તારીખ</th><th>નામ</th><th>સાઇટ</th><th>હાજરી</th><th>દર</th><th class="text-right">મજૂરી (₹)</th><th class="text-right">ઉપાડ (₹)</th><th class="no-print">ક્રિયા</th></tr></thead>
@@ -553,7 +552,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
     <div class="t-grid">
       <div class="t-field"><label>૧. બિલ નં.</label><input id="lbBillNo" value="LB-001"></div>
       <div class="t-field"><label>૨. તારીખ</label><input type="date" id="lbDate"></div>
-      <div class="t-field"><label>૩. ગ્રાહક / ખાતું *</label><select id="lbAccount" onchange="onLbAccountChange()"></select></div>
+      <div class="t-field"><label>૩. ગ્રાહક / ખાતું</label><input id="lbAccount" placeholder="ગ્રાહક"></div>
       <div class="t-field"><label>૪. સાઇટનું નામ</label><select id="lbSite"></select></div>
     </div>
     <div class="table-wrap">
@@ -1058,40 +1057,9 @@ function calcCleanWage(){
 }
 
 function onWorkerPick(){
-  var dt = $("attDate").value || today();
   var name = $("attWorkerSelect").value;
-  if(!name){
-    $("attDailyWage").value = "";
-    $("attUpadAmount").value = "";
-    $("attStatusSelect").value = "1";
-    calcCleanWage();
-    if($("attEditNotice")) $("attEditNotice").style.display = "none";
-    return;
-  }
-  var existing = db.attendance.find(function(a){ return a.date === dt && a.workerName === name; });
-  if(existing){
-    $("attStatusSelect").value = existing.status;
-    $("attDailyWage").value = existing.dailyWage || 0;
-    $("attUpadAmount").value = existing.upadAmount > 0 ? existing.upadAmount : "";
-    if(existing.site && $("attSite")) $("attSite").value = existing.site;
-    calcCleanWage();
-    if($("attEditNotice")){
-      $("attEditNotice").textContent = "ℹ️ આ તારીખે આ કારીગરની હાજરી પહેલેથી ભરેલી છે (" + existing.status + " હાજરી, ઉપાડ: " + money(existing.upadAmount||0) + "). સુધારીને સેવ કરો.";
-      $("attEditNotice").style.display = "block";
-    }
-  } else {
-    var w = db.accounts.find(function(a){ return a.name === name; });
-    $("attDailyWage").value = (w && w.dailyWage) ? w.dailyWage : "";
-    $("attStatusSelect").value = "1";
-    $("attUpadAmount").value = "";
-    calcCleanWage();
-    if($("attEditNotice")) $("attEditNotice").style.display = "none";
-  }
-}
-
-function onAttDateChanged(){
-  onWorkerPick();
-  renderAttendance();
+  var w = db.accounts.find(function(a){ return a.name === name; });
+  if(w && w.dailyWage) { $("attDailyWage").value = w.dailyWage; calcCleanWage(); }
 }
 
 function saveAttendance(){
@@ -1104,37 +1072,13 @@ function saveAttendance(){
 
   if(!name){ alert("કારીગર પસંદ કરો."); return; }
 
-  var existing = db.attendance.find(function(a){ return a.date === dt && a.workerName === name; });
-  if(existing){
-    existing.site = site;
-    existing.status = st;
-    existing.dailyWage = wg;
-    existing.wageEarned = st * wg;
-    existing.upadAmount = upad;
-    var upadEntry = db.entries.find(function(e){ return e.date === dt && e.account === name && String(e.note||"").indexOf("હાજરી ઉપાડ") >= 0; });
-    if(upad > 0){
-      if(upadEntry){ upadEntry.amount = upad; upadEntry.site = site; }
-      else { db.entries.push({ id: Date.now().toString()+"_upad", date: dt, category: "કારીગર", account: name, site: site, type: "out", amount: upad, payment: "Cash (રોકડ)", note: "હાજરી ઉપાડ" }); }
-    } else if(upadEntry){
-      db.entries = db.entries.filter(function(e){ return e.id !== upadEntry.id; });
-    }
-  } else {
-    var entryId = null;
-    if(upad > 0){
-      entryId = Date.now().toString() + "_upad";
-      db.entries.push({ id: entryId, date: dt, category: "કારીગર", account: name, site: site, type: "out", amount: upad, payment: "Cash (રોકડ)", note: "હાજરી ઉપાડ" });
-    }
-    db.attendance.push({ id: Date.now().toString(), date: dt, workerName: name, site: site, status: st, dailyWage: wg, wageEarned: st*wg, upadAmount: upad, entryId: entryId });
+  db.attendance.push({ id: Date.now().toString(), date: dt, workerName: name, site: site, status: st, dailyWage: wg, wageEarned: st*wg, upadAmount: upad });
+  if(upad > 0){
+    db.entries.push({ id: Date.now().toString()+"_upad", date: dt, category: "કારીગર", account: name, site: site, type: "out", amount: upad, payment: "Cash (રોકડ)", note: "હાજરી ઉપાડ" });
   }
-
   saveData();
-  $("attWorkerSelect").value = "";
-  $("attDailyWage").value = "";
   $("attUpadAmount").value = "";
-  $("attStatusSelect").value = "1";
-  calcCleanWage();
-  if($("attEditNotice")) $("attEditNotice").style.display = "none";
-  alert("✓ " + name + " ની હાજરી સેવ થઈ ગઈ!");
+  alert("✓ હાજરી સેવ થઈ ગઈ!");
   renderAttendance();
 }
 
@@ -1154,11 +1098,6 @@ function deleteAttendance(id){
   }
 }
 
-function onLbAccountChange(){
-  var val = $("lbAccount").value;
-  var ac = db.accounts.find(function(a){ return a.name === val; });
-  if(ac && ac.site && $("lbSite")) $("lbSite").value = ac.site;
-}
 function initLabourRows(){
   var tb = $("lbItemRows");
   if(tb.children.length === 0){
@@ -1383,16 +1322,8 @@ function refreshAllDropdowns(){
   $("mCustomerSite").innerHTML = sOpts;
   if($("lbSite")) $("lbSite").innerHTML = sOpts;
 
-  var customers = db.accounts.filter(function(a){ return a.category === "ગ્રાહક"; });
-  if($("clientListDL")){
-    $("clientListDL").innerHTML = customers.map(function(c){ return '<option value="' + c.name + '">'; }).join("");
-  }
-  if($("lbAccount")){
-    $("lbAccount").innerHTML = '<option value="">-- ગ્રાહક પસંદ કરો --</option>' + customers.map(function(c){ return '<option value="' + c.name + '">' + c.name + '</option>'; }).join("");
-  }
-
   var workers = db.accounts.filter(function(a){ return a.category === "કારીગર" || a.category === "મજૂર"; });
-  $("attWorkerSelect").innerHTML = '<option value="">-- કારીગર/મજૂર પસંદ કરો --</option>' + workers.map(function(w){ return '<option value="' + w.name + '">' + w.name + ' (' + (w.category||"") + ')</option>'; }).join("");
+  $("attWorkerSelect").innerHTML = '<option value="">-- કારીગર પસંદ કરો --</option>' + workers.map(function(w){ return '<option value="' + w.name + '">' + w.name + '</option>'; }).join("");
 
   $("ledgerName").innerHTML = '<option value="">-- ખાતું પસંદ કરો --</option>' + db.accounts.map(function(a){ return '<option value="' + a.name + '">' + a.name + ' (' + a.category + ')</option>'; }).join("");
   refreshAccountOptions();
