@@ -11,10 +11,9 @@
 <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
 
 <script>
-// ૧૦૦% ઓફલાઇન સપોર્ટ (Service Worker Cache)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
-    var swCode = "const CACHE_NAME = 'brahmvir-2027-v5';" +
+    var swCode = "const CACHE_NAME = 'brahmvir-2027-v4';" +
       "self.addEventListener('install', e => { self.skipWaiting(); });" +
       "self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });" +
       "self.addEventListener('fetch', e => {" +
@@ -27,7 +26,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// NM Logo Generator
 (function(){
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 120 120">'
     + '<rect x="0" y="0" width="120" height="120" fill="#ffffff"/>'
@@ -70,7 +68,6 @@ if ('serviceWorker' in navigator) {
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-/* iPhone સાચું સ્ક્રોલિંગ - ક્યારેય પેજ કપાશે નહીં */
 html, body {
   margin: 0; padding: 0;
   min-height: 100vh;
@@ -189,7 +186,6 @@ html, body {
 .mob-btn span { font-size: 15px; margin-bottom: 2px; }
 .mob-btn.active { color: var(--primary); }
 
-/* પ્રિન્ટ & ડોક્યુમેન્ટ શીટ */
 .doc-sheet {
   background: #ffffff; color: #0f172a; border-radius: 8px; padding: 18px; margin-top: 14px;
   border: 1px solid #cbd5e1; box-shadow: 0 4px 14px rgba(0,0,0,0.15);
@@ -204,11 +200,7 @@ html, body {
 .doc-sign-row { display: flex; justify-content: space-between; margin-top: 32px; font-size: 11.5px; font-weight: bold; color: #0f172a; }
 .doc-sign-box { width: 200px; text-align: center; border-top: 1px dashed #64748b; padding-top: 6px; }
 
-.cdoc-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-.cdoc-tab-btn { background:rgba(255,255,255,0.06); color:var(--text-main); border:1px solid var(--border-c); border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:pointer; }
-.cdoc-tab-btn.active { background:var(--primary); color:#000; border-color:var(--primary); }
-
-/* ૬ થીમ્સ */
+/* 6 THEMES */
 body.theme-darkpro {
   --bg-app: #090d16; --bg-card: #111827; --text-main: #f8fafc; --text-muted: #94a3b8;
   --border-c: #1e293b; --header-bg: #030712; --primary: #38bdf8; --table-th-bg: #1e293b;
@@ -338,7 +330,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
     </div>
   </div>
 
-  <!-- ૧. ગ્રાહક મજૂરી બિલ (સંપૂર્ણ વિગતવાર મોડ્યુલ) -->
+  <!-- ૧. ગ્રાહક મજૂરી બિલ -->
   <div id="panelClientSlip" class="view-panel">
     <div class="vp-head">
       <div class="vp-title">🧾 ગ્રાહક મજૂરી બિલ (Labour Work Bill)</div>
@@ -347,13 +339,12 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
 
     <div class="no-print" style="background:rgba(255,255,255,0.03);border:1.5px solid var(--border-c);border-radius:10px;padding:12px;margin-bottom:14px">
       <div class="t-grid" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))">
-        <div class="t-field"><label>૧. ગ્રાહકનું નામ *</label><input id="csClientName" placeholder="ગ્રાહકનું નામ લખો..." oninput="onClientFilterChange()"></div>
+        <div class="t-field"><label>૧. ગ્રાહકનું નામ *</label><input id="csClientName" list="clientListDL" placeholder="ગ્રાહક પસંદ કરો અથવા લખો..." oninput="onClientFilterChange()"><datalist id="clientListDL"></datalist></div>
         <div class="t-field"><label>૨. સાઇટનું નામ *</label><select id="csSiteSelect" onchange="onClientFilterChange()"></select></div>
         <div class="t-field"><label>૩. તારીખથી</label><input type="date" id="csFromDate" onchange="onClientFilterChange()"></div>
         <div class="t-field"><label>૪. તારીખ સુધી</label><input type="date" id="csToDate" onchange="onClientFilterChange()"></div>
       </div>
 
-      <!-- માપ આધારિત કામ ઉમેરો -->
       <div style="border-top:1px dashed var(--border-c);padding-top:10px;margin-top:8px">
         <div style="font-weight:800;margin-bottom:6px;color:var(--primary)">📐 ચોરસ ફૂટ / ઘનફૂટ માપ પ્રમાણે કામ ઉમેરો:</div>
         <div class="t-grid" style="grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr 1fr auto; align-items:end">
@@ -367,7 +358,6 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
         </div>
       </div>
 
-      <!-- હાજરી પત્રકમાંથી મજૂરી લાવો -->
       <div style="border-top:1px dashed var(--border-c);padding-top:10px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div>
           <span style="font-weight:700">👷 હાજરી પત્રકમાંથી આ સાઇટની મજૂરી સીધી બિલમાં લાવો:</span>
@@ -376,7 +366,6 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
         <button class="t-btn primary" onclick="importAttendanceToClientBill()">📥 હાજરીમાંથી બિલમાં લાવો</button>
       </div>
 
-      <!-- એડવાન્સ અને રોજમેળ જમા -->
       <div style="border-top:1px dashed var(--border-c);padding-top:10px;margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <div class="t-field" style="margin:0"><label>અગાઉ મળેલ એડવાન્સ / ઉપાડ (₹):</label><input type="number" id="csAdvanceAmt" value="0" oninput="renderClientSlip()" style="width:140px"></div>
         <button class="t-btn yellow" style="align-self:flex-end" onclick="fetchClientAdvanceFromRojmel()">📥 રોજમેળમાંથી જમા રકમ લાવો</button>
@@ -391,7 +380,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
       </div>
     </div>
 
-    <!-- પ્રિન્ટ & ડિસ્પ્લે શીટ (લેટરપેડ સ્ટાઇલ) -->
+    <!-- પ્રિન્ટ & ડિસ્પ્લે શીટ -->
     <div class="doc-sheet">
       <div class="doc-top">
         <div>
@@ -449,7 +438,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
     </div>
   </div>
 
-  <!-- ૨. રોજમેળ વાઉચર પેનલ -->
+  <!-- ૨. રોજમેળ પેનલ -->
   <div id="panelVouchers" class="view-panel">
     <div class="vp-head"><div class="vp-title">રોજમેળ વાઉચર એન્ટ્રી</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-grid">
@@ -527,7 +516,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
   <div id="panelHajari" class="view-panel">
     <div class="vp-head"><div class="vp-title">કારીગર દૈનિક હાજરી & ઉપાડ</div><button class="vp-close" onclick="showDashboardHome()">Esc ✕</button></div>
     <div class="t-grid">
-      <div class="t-field"><label>૧. તારીખ *</label><input type="date" id="attDate"></div>
+      <div class="t-field"><label>૧. તારીખ *</label><input type="date" id="attDate" onchange="onAttDateChanged()"></div>
       <div class="t-field"><label>૨. કારીગર / મજૂરનું નામ *</label><select id="attWorkerSelect" onchange="onWorkerPick()"></select></div>
       <div class="t-field"><label>૩. સાઇટનું નામ</label><select id="attSite"></select></div>
     </div>
@@ -549,6 +538,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
       <button class="t-btn green" onclick="saveAttendance()">✓ સેવ કરો</button>
       <button class="t-btn danger" onclick="showDashboardHome()">Cancel</button>
     </div>
+    <div id="attEditNotice" style="display:none;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:700;margin-top:8px"></div>
     <div class="table-wrap" style="margin-top:14px">
       <table class="t-table">
         <thead><tr><th>તારીખ</th><th>નામ</th><th>સાઇટ</th><th>હાજરી</th><th>દર</th><th class="text-right">મજૂરી (₹)</th><th class="text-right">ઉપાડ (₹)</th><th class="no-print">ક્રિયા</th></tr></thead>
@@ -563,7 +553,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
     <div class="t-grid">
       <div class="t-field"><label>૧. બિલ નં.</label><input id="lbBillNo" value="LB-001"></div>
       <div class="t-field"><label>૨. તારીખ</label><input type="date" id="lbDate"></div>
-      <div class="t-field"><label>૩. ગ્રાહક / ખાતું</label><input id="lbAccount" placeholder="ગ્રાહક"></div>
+      <div class="t-field"><label>૩. ગ્રાહક / ખાતું *</label><select id="lbAccount" onchange="onLbAccountChange()"></select></div>
       <div class="t-field"><label>૪. સાઇટનું નામ</label><select id="lbSite"></select></div>
     </div>
     <div class="table-wrap">
@@ -1068,9 +1058,40 @@ function calcCleanWage(){
 }
 
 function onWorkerPick(){
+  var dt = $("attDate").value || today();
   var name = $("attWorkerSelect").value;
-  var w = db.accounts.find(function(a){ return a.name === name; });
-  if(w && w.dailyWage) { $("attDailyWage").value = w.dailyWage; calcCleanWage(); }
+  if(!name){
+    $("attDailyWage").value = "";
+    $("attUpadAmount").value = "";
+    $("attStatusSelect").value = "1";
+    calcCleanWage();
+    if($("attEditNotice")) $("attEditNotice").style.display = "none";
+    return;
+  }
+  var existing = db.attendance.find(function(a){ return a.date === dt && a.workerName === name; });
+  if(existing){
+    $("attStatusSelect").value = existing.status;
+    $("attDailyWage").value = existing.dailyWage || 0;
+    $("attUpadAmount").value = existing.upadAmount > 0 ? existing.upadAmount : "";
+    if(existing.site && $("attSite")) $("attSite").value = existing.site;
+    calcCleanWage();
+    if($("attEditNotice")){
+      $("attEditNotice").textContent = "ℹ️ આ તારીખે આ કારીગરની હાજરી પહેલેથી ભરેલી છે (" + existing.status + " હાજરી, ઉપાડ: " + money(existing.upadAmount||0) + "). સુધારીને સેવ કરો.";
+      $("attEditNotice").style.display = "block";
+    }
+  } else {
+    var w = db.accounts.find(function(a){ return a.name === name; });
+    $("attDailyWage").value = (w && w.dailyWage) ? w.dailyWage : "";
+    $("attStatusSelect").value = "1";
+    $("attUpadAmount").value = "";
+    calcCleanWage();
+    if($("attEditNotice")) $("attEditNotice").style.display = "none";
+  }
+}
+
+function onAttDateChanged(){
+  onWorkerPick();
+  renderAttendance();
 }
 
 function saveAttendance(){
@@ -1083,13 +1104,37 @@ function saveAttendance(){
 
   if(!name){ alert("કારીગર પસંદ કરો."); return; }
 
-  db.attendance.push({ id: Date.now().toString(), date: dt, workerName: name, site: site, status: st, dailyWage: wg, wageEarned: st*wg, upadAmount: upad });
-  if(upad > 0){
-    db.entries.push({ id: Date.now().toString()+"_upad", date: dt, category: "કારીગર", account: name, site: site, type: "out", amount: upad, payment: "Cash (રોકડ)", note: "હાજરી ઉપાડ" });
+  var existing = db.attendance.find(function(a){ return a.date === dt && a.workerName === name; });
+  if(existing){
+    existing.site = site;
+    existing.status = st;
+    existing.dailyWage = wg;
+    existing.wageEarned = st * wg;
+    existing.upadAmount = upad;
+    var upadEntry = db.entries.find(function(e){ return e.date === dt && e.account === name && String(e.note||"").indexOf("હાજરી ઉપાડ") >= 0; });
+    if(upad > 0){
+      if(upadEntry){ upadEntry.amount = upad; upadEntry.site = site; }
+      else { db.entries.push({ id: Date.now().toString()+"_upad", date: dt, category: "કારીગર", account: name, site: site, type: "out", amount: upad, payment: "Cash (રોકડ)", note: "હાજરી ઉપાડ" }); }
+    } else if(upadEntry){
+      db.entries = db.entries.filter(function(e){ return e.id !== upadEntry.id; });
+    }
+  } else {
+    var entryId = null;
+    if(upad > 0){
+      entryId = Date.now().toString() + "_upad";
+      db.entries.push({ id: entryId, date: dt, category: "કારીગર", account: name, site: site, type: "out", amount: upad, payment: "Cash (રોકડ)", note: "હાજરી ઉપાડ" });
+    }
+    db.attendance.push({ id: Date.now().toString(), date: dt, workerName: name, site: site, status: st, dailyWage: wg, wageEarned: st*wg, upadAmount: upad, entryId: entryId });
   }
+
   saveData();
+  $("attWorkerSelect").value = "";
+  $("attDailyWage").value = "";
   $("attUpadAmount").value = "";
-  alert("✓ હાજરી સેવ થઈ ગઈ!");
+  $("attStatusSelect").value = "1";
+  calcCleanWage();
+  if($("attEditNotice")) $("attEditNotice").style.display = "none";
+  alert("✓ " + name + " ની હાજરી સેવ થઈ ગઈ!");
   renderAttendance();
 }
 
@@ -1109,6 +1154,11 @@ function deleteAttendance(id){
   }
 }
 
+function onLbAccountChange(){
+  var val = $("lbAccount").value;
+  var ac = db.accounts.find(function(a){ return a.name === val; });
+  if(ac && ac.site && $("lbSite")) $("lbSite").value = ac.site;
+}
 function initLabourRows(){
   var tb = $("lbItemRows");
   if(tb.children.length === 0){
@@ -1333,8 +1383,16 @@ function refreshAllDropdowns(){
   $("mCustomerSite").innerHTML = sOpts;
   if($("lbSite")) $("lbSite").innerHTML = sOpts;
 
+  var customers = db.accounts.filter(function(a){ return a.category === "ગ્રાહક"; });
+  if($("clientListDL")){
+    $("clientListDL").innerHTML = customers.map(function(c){ return '<option value="' + c.name + '">'; }).join("");
+  }
+  if($("lbAccount")){
+    $("lbAccount").innerHTML = '<option value="">-- ગ્રાહક પસંદ કરો --</option>' + customers.map(function(c){ return '<option value="' + c.name + '">' + c.name + '</option>'; }).join("");
+  }
+
   var workers = db.accounts.filter(function(a){ return a.category === "કારીગર" || a.category === "મજૂર"; });
-  $("attWorkerSelect").innerHTML = '<option value="">-- કારીગર પસંદ કરો --</option>' + workers.map(function(w){ return '<option value="' + w.name + '">' + w.name + '</option>'; }).join("");
+  $("attWorkerSelect").innerHTML = '<option value="">-- કારીગર/મજૂર પસંદ કરો --</option>' + workers.map(function(w){ return '<option value="' + w.name + '">' + w.name + ' (' + (w.category||"") + ')</option>'; }).join("");
 
   $("ledgerName").innerHTML = '<option value="">-- ખાતું પસંદ કરો --</option>' + db.accounts.map(function(a){ return '<option value="' + a.name + '">' + a.name + ' (' + a.category + ')</option>'; }).join("");
   refreshAccountOptions();
