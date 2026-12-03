@@ -1725,4 +1725,140 @@ function refreshAllDropdowns(){
   if($("expSiteFilter")) $("expSiteFilter").innerHTML = '<option value="ALL">-- તમામ સાઇટ --</option>' + sOpts;
 
   var customers = db.accounts.filter(function(a){ return a.category === "ગ્રાહક"; });
-  var cOpts = '<option value="">-- ગ્રાહક પસંદ કરો --</option>' + customers.map(function(c){ return '<option value="' + c.name + '">' + c.
+  var cOpts = '<option value="">-- ગ્રાહક પસંદ કરો --</option>' + customers.map(function(c){ return '<option value="' + c.name + '">' + c.name + '</option>'; }).join("");
+  if($("csClientSelect")) $("csClientSelect").innerHTML = cOpts;
+  if($("lbAccount")) $("lbAccount").innerHTML = cOpts;
+
+  var traders = db.accounts.filter(function(a){ return a.category === "વેપારી / મટીરીયલ"; });
+  if($("matTraderFilter")){
+    $("matTraderFilter").innerHTML = '<option value="ALL">-- તમામ વેપારીઓ --</option>' + traders.map(function(t){ return '<option value="' + t.name + '">' + t.name + '</option>'; }).join("");
+  }
+
+  filterAttendanceWorkers();
+
+  var lOpts = '<option value="">-- ખાતું પસંદ કરો --</option>';
+  ["ગ્રાહક", "વેપારી / મટીરીયલ", "કારીગર", "મજૂર", "સગા-સંબંધી / લોન"].forEach(function(grp){
+    var grpAccs = db.accounts.filter(function(a){ return a.category === grp; });
+    if(grpAccs.length){
+      lOpts += '<optgroup label="--- ' + grp + ' ---">';
+      grpAccs.forEach(function(a){ lOpts += '<option value="' + a.name + '">' + a.name + '</option>'; });
+      lOpts += '</optgroup>';
+    }
+  });
+  lOpts += '<optgroup label="--- ધંધાકીય / ઘર ખર્ચ ---"><option value="ધંધાકીય ખર્ચ">ધંધાકીય ખર્ચ (પેટ્રોલ/ટેમ્પો)</option><option value="ઘર ખર્ચ">ઘર ખર્ચ</option></optgroup>';
+  $("ledgerName").innerHTML = lOpts;
+
+  refreshVoucherAccountDropdown();
+}
+
+function updateStats(){
+  var cIn = 0, cOut = 0, bIn = 0, bOut = 0;
+  var matTotal = 0, expTotal = 0;
+
+  (db.entries || []).forEach(function(e){
+    var amt = Number(e.amount)||0;
+    var p = String(e.payment||"").toLowerCase();
+    var isBank = p.includes("bank") || p.includes("upi") || p.includes("cheque");
+    if(isBank){ if(e.type === "in") bIn += amt; else bOut += amt; }
+    else { if(e.type === "in") cIn += amt; else cOut += amt; }
+
+    if(e.category === "વેપારી / મટીરીયલ") matTotal += amt;
+    if(e.category === "ધંધાકીય ખર્ચ") expTotal += amt;
+  });
+
+  var netCash = cIn - cOut;
+  var netBank = bIn - bOut;
+  $("dspNetCash").textContent = money(netCash);
+  $("dspNetBank").textContent = money(netBank);
+  if($("kpiCashBal")) $("kpiCashBal").textContent = money(netCash);
+  if($("kpiBankBal")) $("kpiBankBal").textContent = money(netBank);
+  if($("kpiTotalBal")) $("kpiTotalBal").textContent = money(netCash + netBank);
+  if($("kpiMaterialTotal")) $("kpiMaterialTotal").textContent = money(matTotal);
+  if($("kpiBusinessExpTotal")) $("kpiBusinessExpTotal").textContent = money(expTotal);
+
+  var cDue = (db.clientLabourSlips || []).reduce(function(s, b){ return s + Number(b.netDue||0); }, 0);
+  if($("kpiClientDue")) $("kpiClientDue").textContent = money(cDue);
+
+  var wEarned = (db.attendance || []).reduce(function(s, a){ return s + Number(a.wageEarned||0); }, 0);
+  var wUpad = (db.entries || []).filter(function(e){ return e.type === "out" && (e.category === "કારીગર" || e.category === "મજૂર"); }).reduce(function(s, e){ return s + Number(e.amount||0); }, 0);
+  if($("kpiWorkerDue")) $("kpiWorkerDue").textContent = money(wEarned - wUpad);
+}
+
+function downloadCsv(filename, rows){
+  var csv = "\ufeff" + rows.map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+  var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function exportExcelAll(){
+  var rows = [["Date","Account","Category","SubCategory","Site","Debit","Credit","Payment","Details"]];
+  (db.entries || []).forEach(function(e){
+    rows.push([e.date, e.account, e.category, e.subCat||"", e.site||"", e.type==="out"?e.amount:0, e.type==="in"?e.amount:0, e.payment, (e.quantity ? e.quantity + " " : "") + (e.note||"")]);
+  });
+  downloadCsv("NirmanPrime_DayBook_" + today() + ".csv", rows);
+}
+
+function backupData(){
+  var blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "NirmanPrime_Full_Backup_" + today() + ".json";
+  a.click();
+}
+
+function restoreData(ev){
+  var f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try {
+      db = JSON.parse(r.result);
+      saveData(); refreshAllDropdowns(); showDashboardHome();
+      alert("✓ બેકઅપ સફળતાપૂર્વક રીસ્ટોર થયું!");
+    } catch(e){ alert("અમાન્ય બેકઅપ ફાઈલ."); }
+  };
+  r.readAsText(f);
+}
+
+function openCompanyModal(){
+  var nm = prompt("કંપનીનું નામ:", db.company.name);
+  var own = prompt("માલિકનું નામ:", db.company.owner || "Nilesh Mistry");
+  var ph = prompt("મોબાઇલ નંબર:", db.company.phone || "9427646437");
+  var loc = prompt("સ્થળ / સરનામું:", db.company.address || "Palanpur");
+  if(nm) {
+    db.company = { name: nm.trim(), owner: (own||"").trim(), phone: (ph||"").trim(), address: (loc||"").trim() };
+    $("dspCoName").textContent = db.company.name;
+    $("dspCoOwner").textContent = "Owner: " + db.company.owner + " | Mo: " + db.company.phone + " | Loc: " + db.company.address;
+    $("csPrCoName").textContent = db.company.name.toUpperCase();
+    $("csPrCoSub").textContent = "Owner: " + db.company.owner + " | Mo: " + db.company.phone + " | Loc: " + db.company.address;
+    $("csDspSignCompany").textContent = "For, " + db.company.name;
+    saveData();
+  }
+}
+
+window.onload = function(){
+  loadData();
+  var t = today();
+  $("eDate").value = t; $("attDate").value = t; $("lpDate").value = t;
+  $("frontDateBadge").textContent = "તારીખ: " + t;
+  $("dspCoName").textContent = db.company.name || "Brahmvir Construction";
+  $("dspCoOwner").textContent = "Owner: " + (db.company.owner||"Nilesh Mistry") + " | Mo: " + (db.company.phone||"9427646437") + " | Loc: " + (db.company.address||"Palanpur");
+  $("csPrCoName").textContent = (db.company.name || "Brahmvir Construction").toUpperCase();
+  $("csPrCoSub").textContent = "Owner: " + (db.company.owner||"Nilesh Mistry") + " | Mo: " + (db.company.phone||"9427646437") + " | Loc: " + (db.company.address||"Palanpur");
+  $("csDspSignCompany").textContent = "For, " + (db.company.name || "Brahmvir Construction");
+
+  var savedTheme = "theme-darkpro";
+  try { savedTheme = localStorage.getItem("nirman_theme_2027") || "theme-darkpro"; } catch(e){}
+  applySoftwareLook(savedTheme);
+
+  onEntryCategoryChange();
+  refreshAllDropdowns();
+  updateStats();
+  showDashboardHome();
+};
+</script>
+</body>
+</html>
