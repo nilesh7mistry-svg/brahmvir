@@ -11,20 +11,24 @@
 <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
 
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    var swCode = "const CACHE_NAME = 'brahmvir-2027-v6';" +
-      "self.addEventListener('install', e => { self.skipWaiting(); });" +
-      "self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });" +
-      "self.addEventListener('fetch', e => {" +
-      "  e.respondWith(caches.open(CACHE_NAME).then(c => {" +
-      "    return fetch(e.request).then(res => { c.put(e.request, res.clone()); return res; }).catch(() => c.match(e.request));" +
-      "  }));" +
-      "});";
-    var blob = new Blob([swCode], { type: 'application/javascript' });
-    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function(){});
-  });
-}
+try {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      try {
+        var swCode = "const CACHE_NAME = 'brahmvir-2027-v7';" +
+          "self.addEventListener('install', e => { self.skipWaiting(); });" +
+          "self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });" +
+          "self.addEventListener('fetch', e => {" +
+          "  e.respondWith(caches.open(CACHE_NAME).then(c => {" +
+          "    return fetch(e.request).then(res => { c.put(e.request, res.clone()); return res; }).catch(() => c.match(e.request));" +
+          "  }));" +
+          "});";
+        var blob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function(){});
+      } catch(err){}
+    });
+  }
+} catch(e){}
 
 (function(){
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 120 120">'
@@ -474,7 +478,7 @@ body.theme-cream .t-btn.primary { color: #fff; background: #d97706; }
       </div>
     </div>
 
-    <!-- પ્રિન્ટ & ડિસ્પ્લે શીટ (લેટરપેડ સ્ટાઇલ) -->
+    <!-- પ્રિન્ટ & ડિસ્પ્લે શીટ -->
     <div class="doc-sheet">
       <div class="doc-top">
         <div>
@@ -1535,4 +1539,190 @@ function initWageSlip(){
 }
 function generateWageSlip(){
   var name = $("salWorkerSelect").value;
-  var f = $("sal
+  var f = $("salFromDate").value;
+  var t = $("salToDate").value;
+  if(!name){ alert("કારીગર પસંદ કરો."); return; }
+
+  var att = db.attendance.filter(function(a){ return a.workerName === name && (!f || a.date >= f) && (!t || a.date <= t); });
+  var upads = db.entries.filter(function(e){ return e.account === name && e.type === "out" && (!f || e.date >= f) && (!t || e.date <= t); });
+
+  var totEarn = att.reduce(function(s,a){ return s + Number(a.wageEarned||0); }, 0);
+  var totUp = upads.reduce(function(s,e){ return s + Number(e.amount||0); }, 0);
+
+  activeWageSlip = { name: name, earned: totEarn, upad: totUp, net: totEarn - totUp };
+  $("wsWorkerTitle").textContent = name + " નો હિસાબ (" + (f||"—") + " થી " + (t||"—") + ")";
+  $("wsTotEarned").textContent = money(totEarn);
+  $("wsTotUpad").textContent = money(totUp);
+  $("wsNetPay").textContent = money(totEarn - totUp);
+
+  var rows = [];
+  att.forEach(function(a){ rows.push({ date: a.date, site: a.site||"—", desc: "હાજરી (" + a.status + ")", cr: a.wageEarned, dr: 0 }); });
+  upads.forEach(function(u){ rows.push({ date: u.date, site: u.site||"—", desc: "ઉપાડ", cr: 0, dr: u.amount }); });
+  rows.sort(function(a,b){ return a.date.localeCompare(b.date); });
+
+  $("wsRows").innerHTML = rows.map(function(r){
+    return '<tr><td>' + r.date + '</td><td>' + r.site + '</td><td>' + r.desc + '</td><td class="text-right c-in">' + (r.cr>0?money(r.cr):"—") + '</td><td class="text-right c-out">' + (r.dr>0?money(r.dr):"—") + '</td></tr>';
+  }).join("");
+
+  $("wageSlipCard").style.display = "block";
+}
+
+function shareWageSlipWhatsApp(){
+  if(!activeWageSlip) return;
+  var txt = "*" + db.company.name + "* - કારીગર પગાર સ્લિપ\n" +
+            "કારીગર: *" + activeWageSlip.name + "*\n" +
+            "કુલ મજૂરી: *" + money(activeWageSlip.earned) + "*\n" +
+            "કુલ ઉપાડ: *" + money(activeWageSlip.upad) + "*\n" +
+            "ચોખ્ખી બાકી રકમ: *" + money(activeWageSlip.net) + "*";
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+}
+
+var DOCS = {
+  letter: { ref: "BC/LP/2027/01", sub: "સામાન્ય પત્ર / માહિતી બાબત", body: "શ્રીમાન,\n\nસવિનય જણાવવાનું કે...\n\nઆપની વિશ્વાસુ સેવામાં હંમેશા તત્પર." },
+  quotation: { ref: "BC/QT/2027/01", sub: "બાંધકામ મજૂરી / કામના ભાવનું અંદાજપત્ર", body: "૧. ચણતર કામ (૯\" / ૪\"): ₹ ____ પ્રતિ ચો.ફૂટ\n૨. અંદરનું / બહારનું પ્લાસ્ટર: ₹ ____ પ્રતિ ચો.ફૂટ\n૩. RCC સ્લેબ કામ: ₹ ____ પ્રતિ ચો.ફૂટ\n૪. ફ્લોરિંગ / ટાઇલ્સ: ₹ ____ પ્રતિ ચો.ફૂટ" },
+  agreement: { ref: "BC/AG/2027/01", sub: "રહેણાંક / કોમર્શિયલ બાંધકામ કરારનામું", body: "આ કરાર આજ રોજ માલિક અને Brahmvir Construction વચ્ચે નક્કી કરવામાં આવે છે:\n૧. કામની વિગત: પાયાથી ધાબા સુધીનું સંપૂર્ણ બાંધકામ.\n૨. નક્કી કરેલ દર: ₹ ______ પ્રતિ ચો.ફૂટ." },
+  receipt: { ref: "BC/RC/2027/01", sub: "રકમ જમા મળ્યા બદલ પાક્કી પાવતી", body: "આથી પ્રમાણિત કરવામાં આવે છે કે શ્રી __________________ પાસેથી બાંધકામ એડવાન્સ પેટે રકમ ₹ ___________ પૂરા જમા મળેલ છે." },
+  po: { ref: "BC/PO/2027/01", sub: "સાઇટ માટે મટીરીયલ મોકલવા બાબત", body: "સાઇટનું સરનામું: __________________\n૧. સિમેન્ટ: ____ થેલી\n૨. રેતી / કપચી: ____ ગાડી\n૩. ઈંટ: ____ નંગ\n૪. સ્ટીલ / સળિયા: ____ કિલો" },
+  handover: { ref: "BC/HO/2027/01", sub: "બાંધકામ પૂર્ણ થયા અંગેનું સંતોષ પ્રમાણપત્ર", body: "Brahmvir Construction દ્વારા અમારી સાઇટ પરનું કામ સંતોષકારક રીતે પૂર્ણ કરી સોંપવામાં આવ્યું છે." },
+  vcard: { ref: "BC/VC/2027/01", sub: "કંપની ડિજિટલ વિઝિટિંગ કાર્ડ", body: "Brahmvir Construction\nOwner: Nilesh Mistry\nMo: 9427646437\nસરનામું: B/18 Gokulnagar Society, Dhaniyana chokadi, Palanpur 385001\nસેવાઓ: ચણતર, પ્લાસ્ટર, RCC, ફ્લોરિંગ અને કોન્ટ્રાક્ટ." }
+};
+function selectCompanyDoc(type){
+  document.querySelectorAll(".cdoc-tab-btn").forEach(function(b){
+    b.classList.toggle("active", (b.getAttribute("onclick")||"").indexOf(type) > -1);
+  });
+  var d = DOCS[type] || DOCS.letter;
+  $("lpRefNo").value = d.ref;
+  $("lpSubject").value = d.sub;
+  $("lpBody").value = d.body;
+}
+function shareLetterWhatsApp(){
+  var txt = "*" + db.company.name + "*\n" +
+            "Ref: " + $("lpRefNo").value + "\n" +
+            "To: " + $("lpTo").value + "\n" +
+            "Sub: " + $("lpSubject").value + "\n\n" +
+            $("lpBody").value;
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+}
+
+function renderLedger(){
+  var name = $("ledgerName").value;
+  if(!name){ $("ledgerRows").innerHTML = ""; $("ledgerTitle").textContent = ""; return; }
+  var rows = [];
+  db.entries.forEach(function(e){
+    if(e.account === name){
+      rows.push({ date: e.date, site: e.site||"—", note: e.note||e.category, inAmt: (e.type==="in"?e.amount:0), outAmt: (e.type==="out"?e.amount:0) });
+    }
+  });
+  rows.sort(function(a,b){ return a.date.localeCompare(b.date); });
+  var bal = 0;
+  $("ledgerRows").innerHTML = rows.map(function(r){
+    bal += (r.inAmt - r.outAmt);
+    return '<tr><td>' + r.date + '</td><td>' + r.site + '</td><td>' + r.note + '</td><td class="text-right c-in">' + (r.inAmt>0?money(r.inAmt):"—") + '</td><td class="text-right c-out">' + (r.outAmt>0?money(r.outAmt):"—") + '</td><td class="text-right font-bold">' + money(bal) + '</td></tr>';
+  }).join("");
+  $("ledgerTitle").textContent = name + " | બાકી બેલેન્સ: " + money(bal);
+}
+
+function exportLedgerExcel(){
+  var name = $("ledgerName").value;
+  if(!name){ alert("પહેલા ખાતું પસંદ કરો."); return; }
+  var rows = [["Date","Site","Particulars","Credit","Debit"]];
+  db.entries.forEach(function(e){
+    if(e.account === name){
+      rows.push([e.date, e.site||"", e.note||e.category, e.type==="in"?e.amount:0, e.type==="out"?e.amount:0]);
+    }
+  });
+  downloadCsv(name + "_Ledger_" + today() + ".csv", rows);
+}
+
+function renderWorkers(){
+  var workers = db.accounts.filter(function(a){ return a.category === "કારીગર" || a.category === "મજૂર"; });
+  $("workerSummaryRows").innerHTML = workers.map(function(w){
+    var earned = db.attendance.filter(function(a){ return a.workerName === w.name; }).reduce(function(s,a){ return s + Number(a.wageEarned||0); }, 0);
+    var upad = db.entries.filter(function(e){ return e.account === w.name && e.type === "out"; }).reduce(function(s,e){ return s + Number(e.amount||0); }, 0);
+    return '<tr><td><b>' + w.name + '</b></td><td>' + w.category + '</td><td class="text-right c-in">' + money(earned) + '</td><td class="text-right c-out">' + money(upad) + '</td><td class="text-right font-bold">' + money(earned - upad) + '</td></tr>';
+  }).join("");
+}
+
+function renderSiteReport(){
+  var st = $("siteFilterSelect").value;
+  var list = db.entries.filter(function(e){ return e.site === st; });
+  $("siteReportRows").innerHTML = list.map(function(e){
+    return '<tr><td>' + e.date + '</td><td>' + e.account + '</td><td>' + (e.note||"—") + '</td><td class="text-right c-in">' + (e.type==="in"?money(e.amount):"—") + '</td><td class="text-right c-out">' + (e.type==="out"?money(e.amount):"—") + '</td></tr>';
+  }).join("");
+}
+
+function onMCatChange(){
+  var cat = $("mCategory").value;
+  var isWorker = (cat === "કારીગર" || cat === "મજૂર");
+  var isClient = (cat === "ગ્રાહક");
+  $("mDailyWageField").style.display = isWorker ? "block" : "none";
+  $("mCustomerSiteField").style.display = isClient ? "block" : "none";
+}
+
+function saveMasterAccount(){
+  var cat = $("mCategory").value;
+  var name = $("mName").value.trim();
+  var wg = Number($("mDailyWage").value) || 0;
+  var st = (cat === "ગ્રાહક") ? $("mCustomerSite").value : "";
+  if(!name){ alert("નામ લખવું જરૂરી છે."); return; }
+  
+  var dup = db.accounts.find(function(a){ return a.name.toLowerCase() === name.toLowerCase() && a.category === cat; });
+  if(dup){ alert("આ કેટેગરીમાં આ નામનું ખાતું પહેલેથી છે."); return; }
+
+  db.accounts.push({ id: Date.now().toString(), name: name, category: cat, dailyWage: wg, site: st });
+  saveData();
+  $("mName").value = ""; $("mDailyWage").value = "";
+  refreshAllDropdowns();
+  renderMasterAccounts();
+  alert("✓ " + name + " નું ખાતું સેવ થઈ ગયું!");
+}
+
+function renderMasterAccounts(){
+  $("masterAccountListRows").innerHTML = db.accounts.map(function(a){
+    var det = a.dailyWage ? ("રોજ: " + money(a.dailyWage)) : (a.site ? ("સાઇટ: " + a.site) : "—");
+    return '<tr><td>' + a.category + '</td><td><b>' + a.name + '</b></td><td>' + det + '</td><td class="no-print"><button class="t-btn danger" style="padding:2px 6px" onclick="deleteAccount(\'' + a.id + '\')">✕</button></td></tr>';
+  }).join("");
+}
+
+function deleteAccount(id){
+  if(confirm("આ ખાતું કાઢવું છે?")){
+    db.accounts = db.accounts.filter(function(a){ return a.id !== id; });
+    saveData(); refreshAllDropdowns(); renderMasterAccounts();
+  }
+}
+
+function saveMasterSite(){
+  var nm = $("mSiteName").value.trim();
+  if(!nm){ alert("સાઇટનું નામ લખો."); return; }
+  db.sites.push({ id: Date.now().toString(), name: nm });
+  saveData();
+  $("mSiteName").value = "";
+  refreshAllDropdowns();
+  renderMasterSites();
+}
+
+function renderMasterSites(){
+  $("masterSiteListRows").innerHTML = db.sites.map(function(s){
+    return '<tr><td><b>' + s.name + '</b></td><td class="no-print"><button class="t-btn danger" style="padding:2px 6px" onclick="deleteSite(\'' + s.id + '\')">✕</button></td></tr>';
+  }).join("");
+}
+
+function deleteSite(id){
+  if(confirm("સાઇટ કાઢી નાખવી છે?")){
+    db.sites = db.sites.filter(function(s){ return s.id !== id; });
+    saveData(); refreshAllDropdowns(); renderMasterSites();
+  }
+}
+
+function refreshAllDropdowns(){
+  var sOpts = '<option value="">-- સાઇટ પસંદ કરો --</option>' + db.sites.map(function(s){ return '<option value="' + s.name + '">' + s.name + '</option>'; }).join("");
+  $("eSite").innerHTML = sOpts;
+  $("attSite").innerHTML = sOpts;
+  $("csSiteSelect").innerHTML = sOpts;
+  $("siteFilterSelect").innerHTML = sOpts;
+  $("mCustomerSite").innerHTML = sOpts;
+  if($("lbSite")) $("lbSite").innerHTML = sOpts;
+  if($("expSiteFilter")) $("expSiteFilter").innerHTML = '<option value="ALL">-- તમામ સાઇટ --</option>' + sOpts;
+
+  var customers = db.accounts.filter(function(a){ return a.category === "ગ્રાહક"; });
+  var cOpts = '<option value="">-- ગ્રાહક પસંદ કરો --</option>' + customers.map(function(c){ return '<option value="' + c.name + '">' + c.
