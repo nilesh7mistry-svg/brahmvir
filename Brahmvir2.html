@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c28">
+<title>Brahmvir Construction Premium</title>
+<style>
+:root{
+ --navy:#102c28;--navy2:#1c4940;--blue:#087f70;--cyan:#c6e8d9;--gold:#e6a34a;
+ --bg:#f4f3ed;--card:#fffefa;--text:#172d29;--muted:#7a8983;--line:#e4e8df;
+ --red:#c75c4c;--green:#138466;--shadow:0 14px 38px rgba(24,55,45,.075)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Noto Sans Gujarati",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+
+.splash{position:fixed;inset:0;background:linear-gradient(135deg,#0d2521 0%,#163f36 55%,#1f5c4e 100%);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;transition:opacity .45s ease,visibility .45s ease}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-logo{width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,#e6a34a,#f5cb86);color:#102c28;display:grid;place-items:center;font-size:44px;font-weight:900;box-shadow:0 18px 45px rgba(0,0,0,.3);overflow:hidden;margin-bottom:20px}
+.splash-logo img{width:100%;height:100%;object-fit:cover}
+.splash h1{margin:0 0 8px;font-size:28px;letter-spacing:.3px}
+.splash p{margin:0 0 24px;color:#c6ded4;font-size:14px}
+.splash-btn{border:0;background:#e6a34a;color:#102c28;font-weight:800;padding:12px 26px;border-radius:12px;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+
+.app{min-height:100vh;display:flex}
+.sidebar{width:238px;background:#102c28;color:#fff;padding:24px 14px 18px;position:fixed;inset:0 auto 0 0;z-index:5;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:5px 9px 22px;border-bottom:1px solid #ffffff20}
+.brandmark{width:46px;height:46px;border-radius:14px;background:#e6a34a;color:#102c28;display:grid;place-items:center;font-weight:900;font-size:21px;box-shadow:0 7px 18px #0003;overflow:hidden;flex-shrink:0}
+.brandmark img{width:100%;height:100%;object-fit:cover}
+.brand strong{display:block;font-size:14px;letter-spacing:.8px}
+.brand small{color:#9db7ad;font-size:9px;letter-spacing:1.6px}
+.navlabel{color:#6f9587;font-size:10px;font-weight:800;letter-spacing:1.8px;padding:22px 13px 8px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#b7cbc2;padding:11px 13px;border-radius:9px;text-align:left;margin:3px 0;font-size:12px}
+.nav button:hover,.nav button.active{background:#21463e;color:#fff}
+.nav button.active{box-shadow:inset 3px 0 #e6a34a}
+.nav .ico{width:22px;text-align:center;font-size:16px}
+.sidebar-foot{margin:24px 8px 10px;color:#78968a;font-size:10px;line-height:1.7}
+
+.main{margin-left:238px;width:calc(100% - 238px);min-width:0}
+.topbar{height:72px;background:#fbfaf5;border-bottom:1px solid #e6e7df;display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:4}
+.top-left{display:flex;align-items:center;gap:12px}
+.top-logo{width:38px;height:38px;border-radius:11px;background:#e6a34a;color:#102c28;display:grid;place-items:center;font-weight:900;font-size:17px;overflow:hidden;flex-shrink:0}
+.top-logo img{width:100%;height:100%;object-fit:cover}
+.crumb{font-size:11px;color:#8a9992}
+.crumb b{color:#18352e;font-size:16px;display:block}
+.top-actions{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid #e2e7df;background:#fffefa;border-radius:9px;padding:8px 11px;font-size:12px;color:var(--text)}
+.avatar{width:36px;height:36px;border-radius:50%;background:#dceee5;color:#176c58;display:grid;place-items:center;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+.content{padding:26px 32px 55px;max-width:1580px;margin:auto}
+.welcome{min-height:165px;padding:28px 34px;border-radius:22px;background:linear-gradient(112deg,#12352e 0%,#1d5144 62%,#277967 100%);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:0 16px 34px #153e321c;margin-bottom:22px;position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;width:300px;height:300px;right:5%;top:-150px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 42px #ffffff08,0 0 0 84px #ffffff06}
+.welcome h1{font-size:24px;margin:0 0 7px;letter-spacing:-.5px}
+.welcome p{margin:0;color:#c6ded4;font-size:13px}
+.welcome .date{z-index:1;text-align:right;color:#c5d9d0;font-size:11px}
+.welcome .date strong{display:block;font-size:17px;color:#fff;margin-bottom:4px}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat{background:#fffefa;border:1px solid #e7e9e1;border-radius:17px;padding:18px;box-shadow:0 7px 22px #1c453408;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:3px;background:#c6e8d9;border-radius:0 4px 4px 0}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:#778780;font-size:11px}
+.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#eaf3ed;color:#176c58;font-size:16px}
+.stat strong{display:block;font-size:24px;color:#173a31;letter-spacing:-.7px;margin-top:14px}
+.stat small{color:#8a9992;font-size:10px}
+
+.panel{background:#fffefa;border:1px solid #e7e9e1;border-radius:17px;padding:20px;box-shadow:0 7px 22px #1c453406;margin-bottom:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.panel h3{margin:0;font-size:14px;color:#1d3931}
+.sub{color:#8b9992;font-size:10px;margin-top:3px}
+.two{display:grid;grid-template-columns:1.25fr .95fr;gap:15px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.quick button{background:#f8f8f2;border:1px solid #e9ece4;border-radius:13px;padding:16px 8px;text-align:center;color:var(--text);transition:.18s}
+.quick button:hover{background:#edf5ef;border-color:#b9d8c7;transform:translateY(-2px)}
+.quick span{display:block;color:#16755f;font-size:22px;margin-bottom:7px}
+.quick b{font-size:10px;color:#28453b}
+
+.btn{border:0;border-radius:9px;padding:10px 14px;background:#087f70;color:#fff;font-weight:650;font-size:11px}
+.btn:hover{filter:brightness(.95)}
+.btn.secondary{background:#edf2ed;color:#38554a}
+.btn.green{background:#138466}.btn.red{background:#fff0ec;color:#b64e3d}
+.btn.gold{background:#e6a34a;color:#19362d}
+.btn.wa{background:#25D366;color:#fff}
+.btn.small{padding:6px 9px;font-size:10px}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}
+th{text-align:left;background:#f4f6ef;color:#71847a;font-size:10px;text-transform:uppercase;letter-spacing:.35px;font-weight:700;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #edf0e9}
+tr:last-child td{border-bottom:0}
+.amount{font-variant-numeric:tabular-nums;font-weight:700}
+.positive{color:var(--green)}.negative{color:var(--red)}
+.tag{display:inline-block;border-radius:20px;padding:3px 8px;background:#eaf3ed;color:#27745e;font-size:10px}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.field label{display:block;font-size:11px;font-weight:700;color:#4c665a;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #e0e7df;border-radius:9px;padding:9px 11px;background:#fffefa;color:var(--text);outline:none;font-size:12px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#61a88d;box-shadow:0 0 0 3px #13846614}
+.field textarea{min-height:68px;resize:vertical}
+.field.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.section-title h2{font-size:20px;color:#193b31;margin:0;letter-spacing:-.4px}
+.section-title p{font-size:11px;color:#84938c;margin:4px 0 0}
+.hidden{display:none!important}
+.balancebox{background:#edf5ef;border:1px solid #dbece0;border-radius:12px;padding:13px}
+.balancebox span{font-size:11px;color:var(--muted)}
+.balancebox b{display:block;font-size:19px;margin-top:4px;color:#126c55}
+.notice{padding:11px 14px;border-radius:10px;background:#fff5e7;color:#8a622b;border:1px solid #f2e3c9;font-size:11px;line-height:1.6;margin-bottom:14px}
+.toast{position:fixed;right:20px;bottom:20px;background:#12352e;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:30;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.modalback{position:fixed;inset:0;background:#0b1729a8;z-index:25;display:none;align-items:center;justify-content:center;padding:15px}
+.modalback.show{display:flex}
+.modal{background:#fffefa;border-radius:18px;padding:22px;width:min(660px,100%);max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 15px;color:#173a31}
+.logo-preview{width:64px;height:64px;border-radius:14px;border:1px solid #dce4dc;background:#f4f6ef;display:grid;place-items:center;overflow:hidden;font-weight:900;color:#102c28;font-size:24px}
+.logo-preview img{width:100%;height:100%;object-fit:cover}
+
+.slip-box{border:1px solid #dce4dc;border-radius:14px;padding:20px;background:#fff}
+.slip-head{display:flex;align-items:center;gap:14px;border-bottom:2px solid #102c28;padding-bottom:12px;margin-bottom:14px}
+.slip-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e4e8df;font-size:12px}
+.slip-total{display:flex;justify-content:space-between;padding:11px 0 4px;font-size:15px;font-weight:800;color:#102c28}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{position:fixed;inset:auto 0 0;width:100%;height:68px;padding:5px 6px calc(5px + env(safe-area-inset-bottom));overflow:hidden;z-index:10;box-shadow:0 -8px 24px #102c2822}
+ .brand,.navlabel,.sidebar-foot{display:none}
+ .nav{height:100%;display:flex;align-items:center;justify-content:space-around;gap:2px}
+ .nav button{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:3px;margin:0;padding:6px 1px;font-size:9px}
+ .nav button .navtext{display:block!important;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .nav .ico{font-size:16px;width:auto}
+ .nav button.active{box-shadow:inset 0 2px #e6a34a}
+ .main{margin-left:0;width:100%;padding-bottom:75px}
+ .topbar{height:62px;padding:0 14px}
+ .content{padding:15px 12px 28px}
+ .quick{grid-template-columns:repeat(2,1fr)}
+ .formgrid{grid-template-columns:1fr 1fr}
+ .pill.hide-mobile{display:none}
+}
+@media print{
+ .splash,.sidebar,.topbar,.toolbar,.btn,.quick,.no-print{display:none!important}
+ body.print-modal .app{display:none!important}
+ body.print-modal .modalback{position:static;display:block!important;background:#fff;padding:0}
+ body.print-modal .modal{box-shadow:none;width:100%;max-height:none;padding:0;border-radius:0;overflow:visible}
+ .main{margin:0;width:100%;padding:0}
+ .content{padding:0}
+}
+</style>
+</head>
+<body>
+
+<div class="splash" id="splashScreen" onclick="closeSplash()">
+ <div class="splash-logo" id="splashLogo">B</div>
+ <h1 id="splashTitle">Welcome to Brahmvir Construction</h1>
+ <p id="splashSub">Smart Accounts • Clear Decisions</p>
+ <button class="splash-btn" onclick="closeSplash()">Enter Workspace →</button>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">
+  <div class="brandmark" id="sideLogo">B</div>
+  <div class="brandtext"><strong id="sideName">BRAHMVIR</strong><small>CONSTRUCTION PREMIUM</small></div>
+ </div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="navtext">Dashboard / ડેશબોર્ડ</span></button>
+  <button data-page="daybook"><span class="ico">⇄</span><span class="navtext">Day Book / રોજમેળ</span></button>
+  <button data-page="ledger"><span class="ico">▤</span><span class="navtext">Ledgers / ખાતાવહી</span></button>
+  <button data-page="sites"><span class="ico">⌂</span><span class="navtext">Sites / સાઇટ</span></button>
+  <button data-page="labour"><span class="ico">♟</span><span class="navtext">Labour / મજૂર હિસાબ</span></button>
+  <button data-page="loans"><span class="ico">₹</span><span class="navtext">Loans / લોન</span></button>
+  <div class="navlabel">INSIGHTS</div>
+  <button data-page="reports"><span class="ico">▥</span><span class="navtext">Reports / રિપોર્ટ</span></button>
+  <button data-page="profile"><span class="ico">⚙</span><span class="navtext">Company Profile / પ્રોફાઇલ</span></button>
+  <button data-page="backup"><span class="ico">⇧</span><span class="navtext">Backup & Data / બેકઅપ</span></button>
+ </nav>
+ <div class="sidebar-foot">Smart accounts. Clear decisions.<br>Version 2.7 • Computer & Offline</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div class="top-left">
+  <div class="top-logo" id="topLogo">B</div>
+  <div class="crumb"><b id="pageTitle">Dashboard / ડેશબોર્ડ</b><span id="companyCrumb">Brahmvir Construction</span></div>
+ </div>
+ <div class="top-actions">
+  <button class="pill hide-mobile" onclick="openEntry()">＋ New Entry</button>
+  <button class="pill" onclick="go('profile')">⚙ Profile</button>
+  <div class="avatar" id="avatar">B</div>
+ </div>
+</header>
+
+<div class="content">
+<!-- DASHBOARD -->
+<section id="page-dashboard" class="page">
+ <div class="welcome">
+  <div><h1 id="welcomeName">Welcome to Brahmvir Construction</h1><p>તમારો રોજિંદો હિસાબ હવે વધુ સરળ, ઝડપી અને automatic.</p></div>
+  <div class="date"><strong id="todayText"></strong><span>PREMIUM ACCOUNTING WORKSPACE</span></div>
+ </div>
+ <div class="grid">
+  <div class="stat"><div class="stat-top">Cash in Hand / રોકડ <span class="stat-icon">💵</span></div><strong id="cashStat">₹0</strong><small>Current cash balance</small></div>
+  <div class="stat"><div class="stat-top">Bank & UPI / બેંક <span class="stat-icon">🏦</span></div><strong id="bankStat">₹0</strong><small>Current bank/UPI balance</small></div>
+  <div class="stat"><div class="stat-top">Total Received / આવક <span class="stat-icon">↙</span></div><strong id="incomeStat">₹0</strong><small>All-time receipts</small></div>
+  <div class="stat"><div class="stat-top">Total Paid / ચુકવણી <span class="stat-icon">↗</span></div><strong id="expenseStat">₹0</strong><small>All-time payments</small></div>
+ </div>
+ <div class="two">
+  <div class="panel">
+   <div class="panel-head"><div><h3>Quick Actions / ઝડપી એન્ટ્રી</h3><div class="sub">તમારા સામાન્ય કામ એક ક્લિકમાં</div></div></div>
+   <div class="quick">
+    <button onclick="openEntry('Income')"><span>↙</span><b>જમા / Receipt</b></button>
+    <button onclick="openEntry('Expense')"><span>↗</span><b>ઉધાર / Payment</b></button>
+    <button onclick="go('labour')"><span>♟</span><b>મજૂર હાજરી</b></button>
+    <button onclick="openParty()"><span>▤</span><b>નવું ખાતું / Party</b></button>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>Business Snapshot / વ્યવસાય સ્થિતિ</h3><div class="sub">Automatic summary</div></div></div>
+   <div class="balancebox" style="margin-bottom:9px"><span>Net Cash Flow / ચોખ્ખો પ્રવાહ</span><b id="netStat">₹0</b></div>
+   <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 2px"><span>Active Sites / ચાલુ સાઇટ</span><b id="siteCount">0</b></div>
+   <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 2px"><span>Saved Parties / ખાતા</span><b id="partyCount">0</b></div>
+   <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 2px"><span>Workers / મજૂર</span><b id="workerCount">0</b></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><div><h3>Recent Transactions / તાજેતરના વ્યવહારો</h3><div class="sub">દરેક રોજમેળ એન્ટ્રી સંબંધિત લેજરમાં આપમેળે દેખાશે.</div></div><button class="btn secondary small" onclick="go('daybook')">View All →</button></div>
+  <div id="recentTable"></div>
+ </div>
+</section>
+
+<!-- DAYBOOK -->
+<section id="page-daybook" class="page hidden">
+ <div class="section-title">
+  <div><h2>Day Book / રોજમેળ</h2><p>જે તારીખ પસંદ કરશો તે જ તારીખનો હિસાબ દેખાશે.</p></div>
+  <button class="btn" onclick="openEntry()">＋ Add Transaction</button>
+ </div>
+ <div class="panel">
+  <div class="toolbar">
+   <input class="pill" type="date" id="dayFrom" title="From Date" onchange="syncDayTo();renderDaybook()">
+   <input class="pill" type="date" id="dayTo" title="To Date" onchange="renderDaybook()">
+   <button class="btn secondary small" onclick="showAllDaybook()">All Dates</button>
+   <select class="pill" id="typeFilter" onchange="renderDaybook()"><option value="">All Types</option><option>Income</option><option>Expense</option></select>
+   <input class="pill" id="daySearch" placeholder="Search name / details..." oninput="renderDaybook()">
+   <button class="btn secondary small" onclick="exportCSV(true)">⬇ Excel / CSV</button>
+   <button class="btn secondary small" onclick="print()">🖨 Print</button>
+  </div>
+  <div id="dayTable" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<!-- LEDGERS & HIERARCHICAL MAIN CATEGORY -> SUB-CATEGORIES -->
+<section id="page-ledger" class="page hidden">
+ <div class="section-title">
+  <div><h2>Ledgers & Categories / ખાતાવહી અને પેટા વિભાગ</h2><p>મુખ્ય કેટેગરી બનાવો અને તેની નીચે તેના જ પેટા વિભાગો રાખો.</p></div>
+  <div class="toolbar">
+   <button class="btn gold" onclick="addMainCategory()">＋ Main Category</button>
+   <button class="btn secondary" onclick="addSubCategoryForSelected()">＋ પેટા વિભાગ</button>
+   <button class="btn" onclick="openParty()">＋ Add Party / નવું ખાતું</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="toolbar">
+   <select class="pill" id="ledgerCatFilter" onchange="onMainCatChange()"></select>
+   <select class="pill" id="ledgerSubFilter" onchange="renderLedger()"><option value="">All Sub-Categories / બધા પેટા વિભાગ</option></select>
+   <select class="pill" id="ledgerSelect" onchange="renderLedger()"><option value="">All Accounts</option></select>
+   <input class="pill" type="date" id="ledgerFrom" title="From Date / તારીખ થી" onchange="renderLedger()">
+   <input class="pill" type="date" id="ledgerTo" title="To Date / તારીખ સુધી" onchange="renderLedger()">
+   <button class="btn secondary small" onclick="clearLedgerDates()">All Dates</button>
+   <button class="btn wa small" onclick="openSelectedPartyHisab()">🧾 હિસાબ (Print / WA)</button>
+  </div>
+  <div id="partyListWrap" style="margin-top:12px"></div>
+  <div id="ledgerTable" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<!-- SITES -->
+<section id="page-sites" class="page hidden">
+ <div class="section-title">
+  <div><h2>Site Management / સાઇટ વ્યવસ્થા</h2><p>દરેક સાઇટની આવક અને ખર્ચ અલગથી જુઓ.</p></div>
+  <button class="btn" onclick="openSite()">＋ Add Site</button>
+ </div>
+ <div id="siteCards" class="grid"></div>
+ <div class="panel"><div class="panel-head"><h3>Site Transactions / સાઇટ વ્યવહારો</h3></div><div id="siteTable"></div></div>
+</section>
+
+<!-- LABOUR -->
+<section id="page-labour" class="page hidden">
+ <div class="section-title">
+  <div><h2>Labour & Attendance / મજૂર હાજરી</h2><p>હાજરી ભર્યા બાદ તે મજૂર ઉપરથી નીકળી નીચેના હિસાબમાં આવી જશે.</p></div>
+  <div class="toolbar">
+   <button class="btn gold" onclick="addWorkerCategory()">＋ Add Category</button>
+   <button class="btn" onclick="openWorker()">＋ Add Worker</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Pending Attendance / બાકી હાજરી</h3>
+   <div class="toolbar">
+    <select class="pill" id="attSite"><option value="">Site: General / સામાન્ય</option></select>
+    <input type="date" class="pill" id="attDate">
+   </div>
+  </div>
+  <div id="attendanceTable"></div>
+  <div class="actions" id="saveAttWrap"><button class="btn green" onclick="saveAttendance()">Save Attendance & Post Hisab</button></div>
+ </div>
+ <div class="panel">
+  <div class="panel-head">
+   <h3 id="workerSummaryTitle">Selected Date Hisab / આ તારીખનો હિસાબ</h3>
+   <div class="toolbar">
+    <button class="btn small" id="btnDayMode" onclick="setLabourMode('day')">Selected Date</button>
+    <button class="btn secondary small" id="btnMonthMode" onclick="setLabourMode('month')">Full Month</button>
+   </div>
+  </div>
+  <div id="workerTable"></div>
+ </div>
+</section>
+
+<!-- LOANS -->
+<section id="page-loans" class="page hidden">
+ <div class="section-title">
+  <div><h2>Loans / લોન ખાતું</h2><p>લીધેલી અને આપેલી લોન તથા પેટા વિભાગ પ્રમાણે રેકોર્ડ.</p></div>
+  <div class="toolbar">
+   <button class="btn gold" onclick="addSubCategoryForCat('Loans')">＋ પેટા વિભાગ</button>
+   <button class="btn" onclick="openLoan()">＋ Add Loan</button>
+  </div>
+ </div>
+ <div class="grid" id="loanStats"></div>
+ <div class="panel">
+  <div class="toolbar" style="margin-bottom:14px">
+   <select class="pill" id="loanCatFilter" onchange="renderLoans()"></select>
+   <select class="pill" id="loanTypeFilter" onchange="renderLoans()">
+    <option value="">All Types / બધા પ્રકાર</option>
+    <option value="Loan Taken">લીધેલી લોન (Taken)</option>
+    <option value="Loan Given">આપેલી લોન (Given)</option>
+   </select>
+  </div>
+  <div id="loanTable"></div>
+ </div>
+</section>
+
+<!-- REPORTS -->
+<section id="page-reports" class="page hidden">
+ <div class="section-title">
+  <div><h2>Reports & Profit / રિપોર્ટ અને નફો-નુકસાન</h2><p>તારીખ પ્રમાણે આવક, ખર્ચ અને ચોખ્ખું પરિણામ.</p></div>
+  <button class="btn secondary" onclick="print()">🖨 Print Report</button>
+ </div>
+ <div class="panel">
+  <div class="toolbar">
+   <label class="field">From <input type="date" id="reportFrom"></label>
+   <label class="field">To <input type="date" id="reportTo"></label>
+   <button class="btn" onclick="renderReports()">Generate Report</button>
+  </div>
+ </div>
+ <div class="grid" id="reportStats"></div>
+ <div class="panel"><div class="panel-head"><h3>Monthly Summary / માસિક સારાંશ</h3></div><div id="monthlyTable"></div></div>
+</section>
+
+<!-- PROFILE -->
+<section id="page-profile" class="page hidden">
+ <div class="section-title"><div><h2>Company Profile / કંપની પ્રોફાઇલ</h2><p>કંપનીનો લોગો અને માલિકની વિગતો અહીંથી સેટ કરો.</p></div></div>
+ <div class="panel">
+  <form id="profileForm">
+   <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap">
+    <div class="logo-preview" id="profileLogoPreview">B</div>
+    <div>
+     <label class="btn secondary small" for="logoInput">⬆ Upload Company Logo</label>
+     <input id="logoInput" type="file" accept="image/*" class="hidden" onchange="uploadLogo(event)">
+     <button type="button" class="btn red small" onclick="removeLogo()">Remove Logo</button>
+     <div class="sub">PNG / JPG logo upload karo — dabi baju ane slip ma dekhashe.</div>
+    </div>
+   </div>
+   <div class="formgrid">
+    <div class="field"><label>Company Name / કંપનીનું નામ</label><input id="pName" value="Brahmvir Construction" required></div>
+    <div class="field"><label>Owner Name / માલિકનું નામ</label><input id="pOwner" placeholder="Nilesh Mistry"></div>
+    <div class="field"><label>Mobile / મોબાઇલ</label><input id="pMobile" inputmode="tel" placeholder="Mobile number"></div>
+    <div class="field"><label>Address / સરનામું</label><input id="pAddress" placeholder="Business address"></div>
+    <div class="field"><label>Email / ઇમેઇલ</label><input id="pEmail" type="email" placeholder="Email address"></div>
+    <div class="field"><label>Opening Cash / શરૂઆતની રોકડ</label><input id="pCash" type="number" min="0" step="any" value="0"></div>
+    <div class="field"><label>Opening Bank / શરૂઆતની બેંક</label><input id="pBank" type="number" min="0" step="any" value="0"></div>
+   </div>
+   <div class="actions"><button class="btn" type="submit">Save Company Profile</button></div>
+  </form>
+ </div>
+</section>
+
+<!-- BACKUP -->
+<section id="page-backup" class="page hidden">
+ <div class="section-title"><div><h2>Backup & Data / બેકઅપ અને ડેટા</h2><p>તમારો ડેટા આ કમ્પ્યુટરના બ્રાઉઝરમાં જ સુરક્ષિત સાચવાય છે.</p></div></div>
+ <div class="notice">મહત્વપૂર્ણ: નિયમિત JSON Backup ડાઉનલોડ કરીને રાખવો, જેથી બ્રાઉઝર ડેટા ક્લિયર થાય તો પણ હિસાબ પાછો લાવી શકાય.</div>
+ <div class="panel"><h3>Backup / બેકઅપ</h3><p class="sub">તમામ એન્ટ્રી, ખાતા, સાઇટ, મજૂર અને લોગો એક ફાઇલમાં.</p><div class="toolbar" style="margin-top:14px"><button class="btn" onclick="exportBackup()">⬇ Download Backup</button><label class="btn secondary" for="importFile">⬆ Restore Backup</label><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)"></div></div>
+ <div class="panel"><h3>Excel / CSV Export</h3><p class="sub">સંપૂર્ણ રોજમેળની CSV ફાઇલ Excel માં ખોલવા માટે.</p><button class="btn secondary" style="margin-top:12px" onclick="exportCSV(false)">Export Full Day Book CSV</button></div>
+ <div class="panel"><h3>Danger Zone / સાવચેતી</h3><p class="sub">બધો local data કાયમ માટે કાઢી નાખશે.</p><button class="btn red" style="margin-top:12px" onclick="resetData()">Reset All Data</button></div>
+</section>
+</div>
+</main>
+</div>
+
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='brahmvir_premium_v1';
+const DEFAULT_HIERARCHY={
+ 'Grahak / Client':['મકાન / ફ્લેટ','કોન્ટ્રાક્ટ કામ','અન્ય ગ્રાહક'],
+ 'Vepari / Supplier':['સિમેન્ટ','રેતી / કપચી','લોખંડ / સ્ટીલ','ઈંટો / બ્લોક','પ્લમ્બિંગ / ઇલેક્ટ્રિક'],
+ 'Karigar / Majur':['કડિયો','મજૂર','પ્લમ્બર','ઇલેક્ટ્રિશિયન'],
+ 'Site Kharch':['માલ ભાડું','સાઇટ પરચૂરણ','મશીન / સેન્ટિંગ'],
+ 'Ghar Kharch':['કરિયાણું','દૂધ / શાકભાજી','વીજળી / બિલ','ઘર પરચૂરણ'],
+ 'Loans':['બેંક લોન','પર્સનલ લોન','મિત્ર / સગા','વાહન / મશીનરી']
+};
+const DEFAULT_WORKER_CATS=['કડિયો (Mason)','મજૂર (Helper)','પ્લમ્બર (Plumber)','ઇલેક્ટ્રિશિયન','કલર કામ','સુથાર (Carpenter)'];
+let db={
+ profile:{name:'Brahmvir Construction',owner:'',mobile:'',address:'',email:'',cash:0,bank:0,logo:''},
+ categoryTree:JSON.parse(JSON.stringify(DEFAULT_HIERARCHY)),
+ workerCategories:[...DEFAULT_WORKER_CATS],
+ parties:[],entries:[],sites:[],workers:[],loans:[],attendance:[]
+};
+let labourViewMode='day';
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function printModal(){
+ document.body.classList.add('print-modal');
+ window.print();
+ setTimeout(()=>document.body.classList.remove('print-modal'),500);
+}
+
+function load(){
+ try{
+  let x=JSON.parse(localStorage.getItem(KEY));
+  if(x){
+   let tree=x.categoryTree||JSON.parse(JSON.stringify(DEFAULT_HIERARCHY));
+   if(Array.isArray(x.ledgerCategories)){
+    x.ledgerCategories.forEach(c=>{if(!tree[c])tree[c]=[];});
+   }
+   if(Array.isArray(x.loanCategories)){
+    tree['Loans']=tree['Loans']||[];
+    x.loanCategories.forEach(c=>{if(!tree['Loans'].includes(c))tree['Loans'].push(c);});
+   }
+   db={
+    ...db,...x,
+    profile:{...db.profile,...(x.profile||{})},
+    categoryTree:tree,
+    workerCategories:x.workerCategories?.length?x.workerCategories:[...DEFAULT_WORKER_CATS],
+    parties:x.parties||[]
+   };
+   let changed=false;
+   db.entries.forEach(e=>{
+    if(e.party&&e.party.startsWith('Upad - ')){e.party=e.party.replace(/^Upad - /,'');if(!e.details?.includes('Upad'))e.details='Upad: '+(e.details||'');changed=true;}
+    if(e.party&&e.party.startsWith('Loan Repayment - ')){e.party=e.party.replace(/^Loan Repayment - /,'');changed=true;}
+   });
+   db.loans.forEach(l=>{
+    let lid='loan-init-'+l.id;
+    if(!db.entries.some(e=>e.id===lid)){
+     db.entries.push({id:lid,date:l.date||today(),type:l.type.startsWith('Loan Taken')?'Income':'Expense',party:l.party,details:l.type+(l.category?' ('+l.category+')':'')+(l.notes?' - '+l.notes:''),site:'',accountType:'Bank',amount:Number(l.amount||0)});
+     changed=true;
+    }
+   });
+   if(changed)localStorage.setItem(KEY,JSON.stringify(db));
+  }
+ }catch(e){}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));refreshAll()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function closeSplash(){document.getElementById('splashScreen').classList.add('hide')}
+setTimeout(closeSplash,2000);
+
+function renderBrandLogos(){
+ let name=db.profile.name||'Brahmvir Construction';
+ let letter=name[0].toUpperCase();
+ let imgHtml=db.profile.logo?`<img src="${db.profile.logo}" alt="Logo">`:letter;
+ ['splashLogo','sideLogo','topLogo','avatar','profileLogoPreview'].forEach(id=>{
+  let el=document.getElementById(id);if(el)el.innerHTML=imgHtml;
+ });
+ document.getElementById('sideName').textContent=name.toUpperCase();
+ document.getElementById('companyCrumb').textContent=name;
+ document.getElementById('welcomeName').textContent='Welcome to '+name;
+ document.getElementById('splashTitle').textContent='Welcome to '+name;
+ document.getElementById('splashSub').textContent=db.profile.owner?('Proprietor: '+db.profile.owner):'Smart Accounts • Clear Decisions';
+}
+
+function uploadLogo(ev){
+ let f=ev.target.files[0];if(!f)return;
+ let r=new FileReader();
+ r.onload=()=>{db.profile.logo=r.result;save();toast('Logo updated / લોગો સેટ થઈ ગયો')};
+ r.readAsDataURL(f);ev.target.value='';
+}
+function removeLogo(){db.profile.logo='';save();toast('Logo removed')}
+
+function go(page){
+ document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+ document.getElementById('page-'+page).classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ let b=document.querySelector(`[data-page="${page}"]`);
+ document.getElementById('pageTitle').textContent=b?b.innerText.trim():'Dashboard';
+ if(page==='daybook')renderDaybook();
+ if(page==='ledger')renderLedger();
+ if(page==='sites')renderSites();
+ if(page==='labour')renderLabour();
+ if(page==='loans')renderLoans();
+ if(page==='reports')renderReports();
+ if(page==='profile')fillProfile();
+ if(page==='dashboard')renderDashboard();
+}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+
+function refreshAll(){
+ renderBrandLogos();
+ renderDashboard();
+ if(!document.getElementById('page-daybook').classList.contains('hidden'))renderDaybook();
+ if(!document.getElementById('page-ledger').classList.contains('hidden'))renderLedger();
+ if(!document.getElementById('page-sites').classList.contains('hidden'))renderSites();
+ if(!document.getElementById('page-labour').classList.contains('hidden'))renderLabour();
+ if(!document.getElementById('page-loans').classList.contains('hidden'))renderLoans();
+ if(!document.getElementById('page-reports').classList.contains('hidden'))renderReports();
+}
+
+function renderDashboard(){
+ let income=db.entries.filter(e=>e.type==='Income').reduce((s,e)=>s+e.amount,0);
+ let expense=db.entries.filter(e=>e.type==='Expense').reduce((s,e)=>s+e.amount,0);
+ let cash=Number(db.profile.cash||0),bank=Number(db.profile.bank||0);
+ db.entries.forEach(e=>{let d=e.type==='Income'?1:-1;if(e.accountType==='Bank'||e.accountType==='UPI')bank+=d*e.amount;else cash+=d*e.amount});
+ document.getElementById('cashStat').textContent=money(cash);
+ document.getElementById('bankStat').textContent=money(bank);
+ document.getElementById('incomeStat').textContent=money(income);
+ document.getElementById('expenseStat').textContent=money(expense);
+ let net=income-expense,ns=document.getElementById('netStat');
+ ns.textContent=money(net);ns.className=net>=0?'positive':'negative';
+ document.getElementById('siteCount').textContent=db.sites.length;
+ document.getElementById('partyCount').textContent=db.parties.length;
+ document.getElementById('workerCount').textContent=db.workers.length;
+ document.getElementById('todayText').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ let recent=[...db.entries].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).slice(0,6);
+ document.getElementById('recentTable').innerHTML=tableEntries(recent);
+}
+
+function tableEntries(rows){
+ if(!rows.length)return '<div class="empty">No transactions yet / હજી કોઈ એન્ટ્રી નથી</div>';
+ return `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Account / Particular</th><th>Site</th><th>Mode</th><th>Amount</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${esc(e.date)}</td><td><span class="tag">${e.type}</span></td><td><b>${esc(e.party)}</b><div class="sub">${esc(e.details)}</div></td><td>${esc(siteName(e.site))}</td><td>${esc(e.accountType)}</td><td class="amount ${e.type==='Income'?'positive':'negative'}">${e.type==='Income'?'+':'−'}${money(e.amount)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function siteName(id){return db.sites.find(s=>s.id===id)?.name||'—'}
+
+function openEntry(type='Income',entry=null){
+ let e=entry||{};
+ let defaultDate=e.date||document.getElementById('dayFrom')?.value||today();
+ let partyOpts=[...new Set([...db.parties.map(p=>p.name),...db.workers.map(w=>w.name),...db.loans.map(l=>l.party),...db.entries.map(x=>x.party)])].sort();
+ document.getElementById('modal').innerHTML=`<h3>${entry?'Edit':'New'} Transaction / નવી એન્ટ્રી</h3><form id="entryForm"><div class="formgrid">
+ <div class="field"><label>Date / તારીખ</label><input name="date" type="date" value="${defaultDate}" required></div>
+ <div class="field"><label>Type / પ્રકાર</label><select name="type"><option ${((e.type||type)==='Income')?'selected':''} value="Income">Income / જમા</option><option ${((e.type||type)==='Expense')?'selected':''} value="Expense">Expense / ઉધાર</option></select></div>
+ <div class="field"><label>Amount / રકમ</label><input name="amount" type="number" min="0" step="any" value="${e.amount||''}" required></div>
+ <div class="field"><label>Party / Account Name</label><input name="party" list="partyDatalist" value="${esc(e.party||'')}" placeholder="Select or type name" required><datalist id="partyDatalist">${partyOpts.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+ <div class="field"><label>Site / સાઇટ</label><select name="site"><option value="">General / સામાન્ય</option>${db.sites.map(s=>`<option value="${s.id}" ${e.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+ <div class="field"><label>Payment Mode / માધ્યમ</label><select name="accountType"><option ${e.accountType==='Cash'||!e.accountType?'selected':''}>Cash</option><option ${e.accountType==='Bank'?'selected':''}>Bank</option><option ${e.accountType==='UPI'?'selected':''}>UPI</option></select></div>
+ <div class="field full"><label>Details / વિગત</label><textarea name="details" placeholder="Work details, bill no, notes...">${esc(e.details||'')}</textarea></div>
+ </div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn">Save Transaction</button></div></form>`;
+ document.getElementById('entryForm').onsubmit=ev=>{
+  ev.preventDefault();let x=Object.fromEntries(new FormData(ev.target));x.amount=Number(x.amount);x.id=e.id||String(Date.now());
+  if(entry){let i=db.entries.findIndex(z=>z.id===entry.id);if(i>=0)db.entries[i]=x}else db.entries.push(x);
+  closeModal();save();toast('Transaction saved / એન્ટ્રી સાચવાઈ');
+ };showModal();
+}
+function showModal(){document.getElementById('modalBack').classList.add('show')}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+
+function syncDayTo(){
+ let f=document.getElementById('dayFrom').value;
+ document.getElementById('dayTo').value=f;
+}
+function showAllDaybook(){
+ document.getElementById('dayFrom').value='';
+ document.getElementById('dayTo').value='';
+ renderDaybook();
+}
+function getFilteredDaybook(){
+ let rows=[...db.entries].sort((a,b)=>b.date.localeCompare(a.date));
+ let f=document.getElementById('dayFrom')?.value,t=document.getElementById('dayTo')?.value;
+ let ty=document.getElementById('typeFilter')?.value,q=(document.getElementById('daySearch')?.value||'').toLowerCase();
+ if(f)rows=rows.filter(e=>e.date>=f);
+ if(t)rows=rows.filter(e=>e.date<=t);
+ if(ty)rows=rows.filter(e=>e.type===ty);
+ if(q)rows=rows.filter(e=>(e.party+e.details+siteName(e.site)).toLowerCase().includes(q));
+ return rows;
+}
+function renderDaybook(){
+ let rows=getFilteredDaybook();
+ document.getElementById('dayTable').innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Account</th><th>Details</th><th>Site</th><th>Mode</th><th>Amount</th><th class="no-print">Action</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${e.date}</td><td><span class="tag">${e.type}</span></td><td><b>${esc(e.party)}</b></td><td>${esc(e.details)}</td><td>${esc(siteName(e.site))}</td><td>${e.accountType}</td><td class="amount ${e.type==='Income'?'positive':'negative'}">${money(e.amount)}</td><td class="no-print"><button class="btn secondary small" onclick="openReceipt('${e.id}')" title="Receipt">🧾</button> <button class="btn secondary small" onclick="editEntry('${e.id}')">Edit</button> <button class="btn red small" onclick="deleteEntry('${e.id}')">×</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">આ તારીખમાં કોઈ એન્ટ્રી નથી (બધી એન્ટ્રી જોવા "All Dates" દબાવો)</div>';
+}
+function editEntry(id){let e=db.entries.find(x=>x.id===id);if(e)openEntry(e.type,e)}
+function deleteEntry(id){if(confirm('Delete this transaction?')){db.entries=db.entries.filter(e=>e.id!==id);save();toast('Deleted')}}
+
+function openReceipt(id){
+ let e=db.entries.find(x=>x.id===id);if(!e)return;
+ let p=db.parties.find(x=>x.name===e.party)||db.workers.find(x=>x.name===e.party);
+ let logoHtml=db.profile.logo?`<img src="${db.profile.logo}" style="width:48px;height:48px;border-radius:10px;object-fit:cover">`:`<div class="top-logo">${(db.profile.name||'B')[0].toUpperCase()}</div>`;
+ let msg=`*${db.profile.name}*
+Payment Receipt
+Date: ${e.date}
+Party: ${e.party}
+Type: ${e.type}
+Mode: ${e.accountType}
+Site: ${siteName(e.site)}
+Amount: ${money(e.amount)}
+Details: ${e.details||'-'}`;
+ let waUrl=`https://wa.me/${(p?.mobile||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
+ document.getElementById('modal').innerHTML=`<div class="slip-box">
+  <div class="slip-head">${logoHtml}<div><h3 style="margin:0">${esc(db.profile.name)}</h3><div class="sub">${esc(db.profile.address||'')} ${db.profile.mobile?'• '+esc(db.profile.mobile):''}</div></div></div>
+  <div class="slip-row"><span>Date / તારીખ</span><b>${e.date}</b></div>
+  <div class="slip-row"><span>Party / નામ</span><b>${esc(e.party)}</b></div>
+  <div class="slip-row"><span>Type / પ્રકાર</span><b>${e.type} (${e.accountType})</b></div>
+  <div class="slip-row"><span>Site / સાઇટ</span><b>${esc(siteName(e.site))}</b></div>
+  <div class="slip-row"><span>Details / વિગત</span><b>${esc(e.details||'—')}</b></div>
+  <div class="slip-total"><span>Total Amount / કુલ રકમ</span><span>${money(e.amount)}</span></div>
+ </div>
+ <div class="actions no-print">
+  <button class="btn secondary" onclick="closeModal()">Close</button>
+  <button class="btn secondary" onclick="printModal()">🖨 Print Receipt</button>
+  <a class="btn wa" href="${waUrl}" target="_blank" style="text-decoration:none">WhatsApp Share</a>
+ </div>`;showModal();
+}
+
+/* HIERARCHICAL MAIN CATEGORY & SUB-CATEGORY MANAGEMENT */
+function addMainCategory(){
+ let name=prompt('તમારી મુખ્ય કેટેગરી (Main Category) લખો:');
+ if(!name||!name.trim())return;
+ name=name.trim();
+ if(!db.categoryTree[name])db.categoryTree[name]=[];
+ let sub=prompt(`"${name}" કેટેગરી નીચે કોઈ પેટા વિભાગ ઉમેરવો હોય તો લખો (ન હોય તો ખાલી છોડી OK દબાવો):`);
+ if(sub&&sub.trim()&&!db.categoryTree[name].includes(sub.trim()))db.categoryTree[name].push(sub.trim());
+ save();
+ document.getElementById('ledgerCatFilter').value=name;
+ renderLedger();
+ toast('Main Category saved: '+name);
+}
+
+function addSubCategoryForSelected(){
+ let cat=document.getElementById('ledgerCatFilter').value;
+ if(!cat){toast('પહેલાં મુખ્ય કેટેગરી (Main Category) પસંદ કરો');return;}
+ addSubCategoryForCat(cat);
+}
+
+function addSubCategoryForCat(cat){
+ let sub=prompt(`"${cat}" નીચે નવો પેટા વિભાગ (Sub-Category) લખો:`);
+ if(!sub||!sub.trim())return;
+ sub=sub.trim();
+ db.categoryTree[cat]=db.categoryTree[cat]||[];
+ if(!db.categoryTree[cat].includes(sub)){
+  db.categoryTree[cat].push(sub);
+  save();
+  if(document.getElementById('ledgerSubFilter'))document.getElementById('ledgerSubFilter').value=sub;
+  if(document.getElementById('loanCatFilter'))document.getElementById('loanCatFilter').value=sub;
+  renderLedger();renderLoans();
+  toast('પેટા વિભાગ ઉમેરાયો: '+sub);
+ }else toast('આ પેટા વિભાગ પહેલેથી જ છે');
+}
+
+function onMainCatChange(){
+ document.getElementById('ledgerSubFilter').value='';
+ document.getElementById('ledgerSelect').value='';
+ renderLedger();
+}
+
+function clearLedgerDates(){
+ document.getElementById('ledgerFrom').value='';
+ document.getElementById('ledgerTo').value='';
+ renderLedger();
+}
+
+function openParty(party=null){
+ let p=party||{};
+ let mains=Object.keys(db.categoryTree);
+ let selMain=p.category||(document.getElementById('ledgerCatFilter')?.value||mains[0]||'');
+ let subs=db.categoryTree[selMain]||[];
+ document.getElementById('modal').innerHTML=`<h3>${party?'Edit':'Add'} Party / નવું ખાતું</h3><form id="partyForm"><div class="formgrid">
+ <div class="field"><label>Account / Party Name</label><input name="name" value="${esc(p.name||'')}" required></div>
+ <div class="field"><label>Main Category / મુખ્ય કેટેગરી</label><select name="category" id="pfCat" onchange="syncPartySubOptions()">${mains.map(c=>`<option ${selMain===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+ <div class="field"><label>Sub-Category / પેટા વિભાગ</label><select name="sub" id="pfSub"><option value="">— સામાન્ય / General —</option>${subs.map(s=>`<option value="${esc(s)}" ${p.sub===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+ <div class="field"><label>Mobile / મોબાઇલ</label><input name="mobile" value="${esc(p.mobile||'')}"></div>
+ <div class="field full"><label>Address / સરનામું</label><input name="address" value="${esc(p.address||'')}"></div>
+ </div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn">Save Account</button></div></form>`;
+ document.getElementById('partyForm').onsubmit=ev=>{
+  ev.preventDefault();let x=Object.fromEntries(new FormData(ev.target));x.id=p.id||String(Date.now());
+  if(x.sub&&!db.categoryTree[x.category]?.includes(x.sub)){
+   db.categoryTree[x.category]=db.categoryTree[x.category]||[];
+   db.categoryTree[x.category].push(x.sub);
+  }
+  if(party){let i=db.parties.findIndex(z=>z.id===party.id);if(i>=0)db.parties[i]=x}else db.parties.push(x);
+  closeModal();save();toast('Account saved / ખાતું ઉમેરાયું');
+ };showModal();
+}
+function syncPartySubOptions(){
+ let c=document.getElementById('pfCat').value;
+ let subs=db.categoryTree[c]||[];
+ document.getElementById('pfSub').innerHTML='<option value="">— સામાન્ય / General —</option>'+subs.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+}
+function deleteParty(id){if(confirm('Delete this party?')){db.parties=db.parties.filter(p=>p.id!==id);save();toast('Party deleted')}}
+
+function openSelectedPartyHisab(){
+ let chosen=document.getElementById('ledgerSelect').value;
+ if(!chosen){toast('પહેલાં ખાતા (Account) માંથી કોઈ એક નામ પસંદ કરો');return;}
+ openPartyHisab(chosen);
+}
+
+function openPartyHisab(partyName){
+ let p=db.parties.find(x=>x.name===partyName)||db.workers.find(x=>x.name===partyName)||{name:partyName};
+ let lfrom=document.getElementById('ledgerFrom')?.value||'';
+ let lto=document.getElementById('ledgerTo')?.value||'';
+ let rows=db.entries.filter(e=>e.party===partyName&&(!lfrom||e.date>=lfrom)&&(!lto||e.date<=lto)).sort((a,b)=>a.date.localeCompare(b.date));
+ let periodText=(lfrom||lto)?`${lfrom||'Start'} થી ${lto||'Today'}`:'All Dates / બધી તારીખ';
+ let totalIn=rows.filter(e=>e.type==='Income').reduce((s,e)=>s+e.amount,0);
+ let totalOut=rows.filter(e=>e.type==='Expense').reduce((s,e)=>s+e.amount,0);
+ let net=totalIn-totalOut;
+ let logoHtml=db.profile.logo?`<img src="${db.profile.logo}" style="width:48px;height:48px;border-radius:10px;object-fit:cover">`:`<div class="top-logo">${(db.profile.name||'B')[0].toUpperCase()}</div>`;
+ let msg=`*${db.profile.name}*
+ખાતાનો હિસાબ (${periodText})
+નામ: ${partyName}
+કુલ જમા (Credit): ${money(totalIn)}
+કુલ ઉધાર (Debit): ${money(totalOut)}
+*ચોખ્ખી બાકી (Balance): ${money(net)}*`;
+ let waUrl=`https://wa.me/${(p.mobile||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
+ document.getElementById('modal').innerHTML=`<div class="slip-box">
+  <div class="slip-head">${logoHtml}<div><h3 style="margin:0">${esc(db.profile.name)}</h3><div class="sub">Account Statement • ${esc(partyName)} • ${periodText}</div></div></div>
+  ${rows.length?`<table style="margin-bottom:12px"><thead><tr><th>Date</th><th>Details</th><th>Debit / ઉધાર</th><th>Credit / જમા</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${e.date}</td><td>${esc(e.details||'—')}</td><td>${e.type==='Expense'?money(e.amount):'—'}</td><td>${e.type==='Income'?money(e.amount):'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">આ તારીખમાં કોઈ એન્ટ્રી નથી</div>'}
+  <div class="slip-row"><span>Total Credit / કુલ જમા</span><b class="positive">${money(totalIn)}</b></div>
+  <div class="slip-row"><span>Total Debit / કુલ ઉધાર</span><b class="negative">${money(totalOut)}</b></div>
+  <div class="slip-total"><span>Net Balance / બાકી રકમ</span><span>${money(net)}</span></div>
+ </div>
+ <div class="actions no-print">
+  <button class="btn secondary" onclick="closeModal()">Close</button>
+  <button class="btn secondary" onclick="printModal()">🖨 Print Hisab</button>
+  <a class="btn wa" href="${waUrl}" target="_blank" style="text-decoration:none">WhatsApp મોકલો</a>
+ </div>`;showModal();
+}
+
+function renderLedger(){
+ let mains=Object.keys(db.categoryTree);
+ let catSel=document.getElementById('ledgerCatFilter'),oldCat=catSel.value;
+ catSel.innerHTML='<option value="">All Main Categories / બધી કેટેગરી</option>'+mains.map(c=>`<option ${c===oldCat?'selected':''}>${esc(c)}</option>`).join('');
+ let cat=catSel.value;
+
+ let subSel=document.getElementById('ledgerSubFilter'),oldSub=subSel.value;
+ let subs=cat?(db.categoryTree[cat]||[]):[...new Set(Object.values(db.categoryTree).flat())];
+ subSel.innerHTML='<option value="">All Sub-Categories / બધા પેટા વિભાગ</option>'+subs.map(s=>`<option ${s===oldSub?'selected':''}>${esc(s)}</option>`).join('');
+ let sub=subSel.value;
+
+ let filteredParties=db.parties.filter(p=>(!cat||p.category===cat)&&(!sub||(p.sub||'')===sub));
+ let sel=document.getElementById('ledgerSelect'),old=sel.value;
+ let allNames=(cat||sub)?filteredParties.map(p=>p.name):[...db.parties.map(p=>p.name),...db.workers.map(w=>w.name),...db.loans.map(l=>l.party),...db.entries.map(e=>e.party)];
+ let names=[...new Set(allNames.filter(Boolean))].sort();
+ sel.innerHTML='<option value="">All Accounts</option>'+names.map(n=>`<option ${n===old?'selected':''}>${esc(n)}</option>`).join('');
+ let chosen=sel.value;
+
+ let lfrom=document.getElementById('ledgerFrom').value,lto=document.getElementById('ledgerTo').value;
+ document.getElementById('partyListWrap').innerHTML=filteredParties.length?`<div style="display:flex;gap:7px;flex-wrap:wrap">${filteredParties.map(p=>`<span class="tag" style="padding:5px 10px"><b>${esc(p.name)}</b> (${esc(p.category)}${p.sub?' → '+esc(p.sub):''}) <a href="#" onclick="openPartyHisab('${esc(p.name)}');return false" title="Print / WA Hisab" style="margin-left:5px;text-decoration:none">🧾</a> <a href="#" onclick="openParty(db.parties.find(z=>z.id==='${p.id}'));return false" style="margin-left:4px;color:#087f70">✎</a> <a href="#" onclick="deleteParty('${p.id}');return false" style="margin-left:3px;color:#c75c4c">×</a></span>`).join('')}</div>`:'';
+
+ let rows=db.entries.filter(e=>{
+  if(lfrom&&e.date<lfrom)return false;
+  if(lto&&e.date>lto)return false;
+  if(chosen&&e.party!==chosen)return false;
+  if((cat||sub)&&!filteredParties.some(p=>p.name===e.party))return false;
+  return true;
+ }).sort((a,b)=>a.date.localeCompare(b.date));
+
+ let bal=0;
+ document.getElementById('ledgerTable').innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Account</th><th>Details</th><th>Debit / ખર્ચ</th><th>Credit / આવક</th><th>Running Balance</th></tr></thead><tbody>${rows.map(e=>{let cr=e.type==='Income'?e.amount:0,dr=e.type==='Expense'?e.amount:0;bal+=cr-dr;return `<tr><td>${e.date}</td><td><b>${esc(e.party)}</b></td><td>${esc(e.details)}</td><td>${dr?money(dr):'—'}</td><td>${cr?money(cr):'—'}</td><td class="amount">${money(bal)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">પસંદ કરેલ કેટેગરી, પેટા વિભાગ કે તારીખમાં કોઈ એન્ટ્રી નથી.</div>';
+}
+
+/* SITES */
+function openSite(site=null){
+ let s=site||{};
+ document.getElementById('modal').innerHTML=`<h3>${site?'Edit':'Add'} Site / સાઇટ</h3><form id="siteForm"><div class="formgrid"><div class="field"><label>Site Name</label><input name="name" value="${esc(s.name||'')}" required></div><div class="field"><label>Client / માલિક</label><input name="client" value="${esc(s.client||'')}"></div><div class="field"><label>Location / સ્થળ</label><input name="location" value="${esc(s.location||'')}"></div><div class="field full"><label>Notes</label><textarea name="notes">${esc(s.notes||'')}</textarea></div></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn">Save Site</button></div></form>`;
+ document.getElementById('siteForm').onsubmit=e=>{
+  e.preventDefault();let x=Object.fromEntries(new FormData(e.target));x.id=s.id||String(Date.now());
+  if(site){let i=db.sites.findIndex(z=>z.id===site.id);if(i>=0)db.sites[i]=x}else db.sites.push(x);
+  closeModal();save();toast('Site saved');
+ };showModal();
+}
+function deleteSite(id){if(confirm('Delete this site?')){db.sites=db.sites.filter(s=>s.id!==id);save();toast('Site deleted')}}
+function renderSites(){
+ document.getElementById('siteCards').innerHTML=db.sites.map(s=>{
+  let es=db.entries.filter(e=>e.site===s.id),inc=es.filter(e=>e.type==='Income').reduce((a,e)=>a+e.amount,0),exp=es.filter(e=>e.type==='Expense').reduce((a,e)=>a+e.amount,0);
+  return `<div class="stat"><div class="stat-top">${esc(s.location||'Site')} <span><button class="btn secondary small" onclick="openSite(db.sites.find(z=>z.id==='${s.id}'))">✎</button> <button class="btn red small" onclick="deleteSite('${s.id}')">×</button></span></div><strong style="font-size:16px">${esc(s.name)}</strong><small>${esc(s.client||'')}</small><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:11px"><span class="positive">In ${money(inc)}</span><span class="negative">Out ${money(exp)}</span></div><div class="sub">Net: ${money(inc-exp)}</div></div>`;
+ }).join('')||'<div class="empty">Add your first construction site.</div>';
+ document.getElementById('siteTable').innerHTML=tableEntries(db.entries.filter(e=>e.site));
+}
+
+/* LABOUR */
+function addWorkerCategory(){
+ let name=prompt('નવી કારીગર / મજૂર કેટેગરી લખો:');
+ if(!name||!name.trim())return;
+ name=name.trim();
+ if(!db.workerCategories.includes(name)){db.workerCategories.push(name);save();toast('Worker Category added: '+name)}
+}
+function openWorker(worker=null){
+ let w=worker||{};
+ document.getElementById('modal').innerHTML=`<h3>${worker?'Edit':'Add'} Worker / મજૂર</h3><form id="workerForm"><div class="formgrid">
+ <div class="field"><label>Worker Name</label><input name="name" value="${esc(w.name||'')}" required></div>
+ <div class="field"><label>Category / કેટેગરી</label><select name="role">${db.workerCategories.map(c=>`<option ${w.role===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+ <div class="field"><label>Daily Wage / દૈનિક મજૂરી</label><input name="wage" type="number" min="0" step="any" value="${w.wage||''}" required></div>
+ <div class="field"><label>Mobile / મોબાઇલ</label><input name="mobile" value="${esc(w.mobile||'')}"></div>
+ </div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn">Save Worker</button></div></form>`;
+ document.getElementById('workerForm').onsubmit=e=>{
+  e.preventDefault();let x=Object.fromEntries(new FormData(e.target));x.wage=Number(x.wage);x.id=w.id||String(Date.now());
+  if(worker){let i=db.workers.findIndex(z=>z.id===worker.id);if(i>=0)db.workers[i]=x}else db.workers.push(x);
+  closeModal();save();toast('Worker saved');
+ };showModal();
+}
+function deleteWorker(id){if(confirm('શું તમે આ મજૂરને કાયમ માટે ડિલીટ કરવા માંગો છો?')){db.workers=db.workers.filter(w=>w.id!==id);save();toast('Worker deleted')}}
+function setLabourMode(mode){
+ labourViewMode=mode;
+ document.getElementById('btnDayMode').className=mode==='day'?'btn small':'btn secondary small';
+ document.getElementById('btnMonthMode').className=mode==='month'?'btn small':'btn secondary small';
+ renderLabour();
+}
+function syncLabourDaybook(d){
+ let rec=db.attendance.find(a=>a.date===d);
+ let wageId='labour-wage-'+d,advId='labour-advance-'+d;
+ db.entries=db.entries.filter(e=>e.id!==wageId&&e.id!==advId);
+ if(!rec)return;
+ let wages=0,adv=0;
+ db.workers.forEach(w=>{let it=rec.items?.[w.id];if(it){wages+=w.wage*Number(it.status||0);adv+=Number(it.advance||0);}});
+ if(wages>0)db.entries.push({id:wageId,date:d,type:'Expense',party:'Labour Wages',details:'Attendance wages ('+d+')',site:rec.site||'',accountType:'Cash',amount:wages});
+ if(adv>0)db.entries.push({id:advId,date:d,type:'Expense',party:'Labour Advance',details:'Worker advances ('+d+')',site:rec.site||'',accountType:'Cash',amount:adv});
+}
+function renderLabour(){
+ let d=document.getElementById('attDate').value||today();document.getElementById('attDate').value=d;
+ let rec=db.attendance.find(a=>a.date===d);
+ let siteSel=document.getElementById('attSite');
+ siteSel.innerHTML='<option value="">Site: General / સામાન્ય</option>'+db.sites.map(s=>`<option value="${s.id}" ${rec?.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('');
+ let pendingWorkers=db.workers.filter(w=>!rec?.items?.[w.id]);
+ document.getElementById('saveAttWrap').classList.toggle('hidden',!pendingWorkers.length);
+ document.getElementById('attendanceTable').innerHTML=db.workers.length?(pendingWorkers.length?`<div class="tablewrap"><table><thead><tr><th>Worker / Category</th><th>Daily Wage</th><th>Attendance</th><th>Wage Today</th><th>Upad / Advance</th><th>Vigat / Details</th></tr></thead><tbody>${pendingWorkers.map(w=>`<tr><td><b>${esc(w.name)}</b> <span class="tag">${esc(w.role||'Worker')}</span></td><td>${money(w.wage)}</td><td><select class="pill att-status" data-id="${w.id}"><option value="1">Full / 1</option><option value="0.5">Half / 0.5</option><option value="0" selected>Absent / 0</option></select></td><td class="wagecalc">${money(0)}</td><td><input class="pill att-advance" data-id="${w.id}" type="number" min="0" step="any" value="0" style="width:90px"></td><td><input class="pill att-note" data-id="${w.id}" placeholder="Vigat..." style="width:130px"></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">✅ ${d} ની બધા મજૂરોની હાજરી ભરાઈ ગઈ છે!</div>`):'<div class="empty">Add workers to start attendance.</div>';
+ document.querySelectorAll('.att-status').forEach(s=>s.onchange=()=>{let w=db.workers.find(x=>x.id===s.dataset.id);s.closest('tr').querySelector('.wagecalc').textContent=money(w.wage*Number(s.value))});
+ let month=d.slice(0,7);
+ document.getElementById('workerSummaryTitle').textContent=labourViewMode==='day'?`Selected Date Hisab (${d}) / આ તારીખનો હિસાબ`:`Monthly Summary (${month}) / માસિક હિસાબ`;
+ let showWorkers=labourViewMode==='day'?db.workers.filter(w=>rec?.items?.[w.id]):db.workers;
+ document.getElementById('workerTable').innerHTML=showWorkers.length?`<div class="tablewrap"><table><thead><tr><th>Worker</th><th>Category</th><th>Days</th><th>Gross Wage</th><th>Advance</th><th>Net Payable</th><th class="no-print">Action</th></tr></thead><tbody>${showWorkers.map(w=>{
+  let aa=labourViewMode==='day'?db.attendance.filter(a=>a.date===d&&a.items?.[w.id]):db.attendance.filter(a=>a.date.startsWith(month)&&a.items?.[w.id]);
+  let days=aa.reduce((s,a)=>s+Number(a.items[w.id].status||0),0),gross=aa.reduce((s,a)=>s+w.wage*Number(a.items[w.id].status||0),0),adv=aa.reduce((s,a)=>s+Number(a.items[w.id].advance||0),0);
+  let note=labourViewMode==='day'?(rec?.items?.[w.id]?.note||''):'',periodLabel=labourViewMode==='day'?d:month;
+  return `<tr><td><b>${esc(w.name)}</b>${note?`<div class="sub">${esc(note)}</div>`:''}</td><td><span class="tag">${esc(w.role||'Worker')}</span></td><td>${days}</td><td>${money(gross)}</td><td>${money(adv)}</td><td class="amount">${money(gross-adv)}</td><td class="no-print"><button class="btn gold small" onclick="openWorkerUpad('${w.id}','${d}')">₹ ઉપાડ</button> <button class="btn wa small" onclick="openSalarySlip('${w.id}','${periodLabel}',${days},${gross},${adv})">Slip</button> <button class="btn secondary small" onclick="editWorkerAttendance('${w.id}','${d}')" title="Edit Hajari">✎</button> <button class="btn red small" onclick="deleteWorker('${w.id}')" title="Delete Worker">×</button></td></tr>`;
+ }).join('')}</tbody></table></div>`:'<div class="empty">આ તારીખમાં હજી કોઈ હાજરી સેવ નથી થઈ.</div>';
+}
+function saveAttendance(){
+ let d=document.getElementById('attDate').value||today(),site=document.getElementById('attSite').value;
+ let existing=db.attendance.find(a=>a.date===d);
+ if(!existing){existing={date:d,site,items:{}};db.attendance.push(existing);}else{existing.site=site;}
+ document.querySelectorAll('.att-status').forEach(s=>{
+  let id=s.dataset.id,adv=Number(document.querySelector(`.att-advance[data-id="${id}"]`)?.value||0),note=document.querySelector(`.att-note[data-id="${id}"]`)?.value||'';
+  existing.items[id]={status:s.value,advance:adv,note};
+ });
+ syncLabourDaybook(d);save();toast('Attendance & Hisab saved for '+d);
+}
+function editWorkerAttendance(wid,d){
+ let w=db.workers.find(x=>x.id===wid);if(!w)return;
+ let rec=db.attendance.find(a=>a.date===d),it=rec?.items?.[wid]||{status:'0',advance:0,note:''};
+ document.getElementById('modal').innerHTML=`<h3>Edit Hajari / હાજરી સુધારો (${esc(w.name)} - ${d})</h3><form id="editAttForm"><div class="formgrid">
+ <div class="field"><label>Attendance / હાજરી</label><select name="status"><option value="1" ${it.status==='1'?'selected':''}>Full / 1</option><option value="0.5" ${it.status==='0.5'?'selected':''}>Half / 0.5</option><option value="0" ${it.status==='0'?'selected':''}>Absent / 0</option></select></div>
+ <div class="field"><label>Upad / Advance (₹)</label><input name="advance" type="number" min="0" step="any" value="${it.advance||0}"></div>
+ <div class="field"><label>Vigat / Details</label><input name="note" value="${esc(it.note||'')}" placeholder="ઉપાડ કે કામની વિગત..."></div>
+ </div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn">Update Hajari</button></div></form>`;
+ document.getElementById('editAttForm').onsubmit=ev=>{
+  ev.preventDefault();let x=Object.fromEntries(new FormData(ev.target));
+  if(!rec){rec={date:d,site:document.getElementById('attSite').value||'',items:{}};db.attendance.push(rec);}
+  rec.items[wid]={status:x.status,advance:Number(x.advance||0),note:x.note||''};
+  syncLabourDaybook(d);closeModal();save();toast('Hajari updated');
+ };showModal();
+}
+function openWorkerUpad(wid,d){
+ let w=db.workers.find(x=>x.id===wid);if(!w)return;
+ document.getElementById('modal').innerHTML=`<h3>₹ ઉપાડ નોંધો — ${esc(w.name)}</h3><form id="upadForm"><div class="formgrid">
+ <div class="field"><label>Date / તારીખ</label><input name="date" type="date" value="${d||today()}" required></div>
+ <div class="field"><label>Upad Amount / ઉપાડ રકમ (₹)</label><input name="amount" type="number" min="1" step="any" required></div>
+ <div class="field"><label>Mode / માધ્યમ</label><select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option></select></div>
+ <div class="field full"><label>Vigat / Details</label><input name="note" placeholder="ઉપાડની વિગત લખો..."></div>
+ </div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn gold">Save Upad</button></div></form>`;
+ document.getElementById('upadForm').onsubmit=ev=>{
+  ev.preventDefault();let x=Object.fromEntries(new FormData(ev.target));let amt=Number(x.amount||0);
+  let rec=db.attendance.find(a=>a.date===x.date);
+  if(!rec){rec={date:x.date,site:document.getElementById('attSite').value||'',items:{}};db.attendance.push(rec);}
+  let prev=rec.items[wid]||{status:'0',advance:0,note:''};
+  rec.items[wid]={status:prev.status,advance:Number(prev.advance||0)+amt,note:x.note?(prev.note?prev.note+', '+x.note:x.note):prev.note};
+  db.entries.push({id:'upad-'+Date.now(),date:x.date,type:'Expense',party:w.name,details:'Upad: '+(x.note||'Worker Upad'),site:rec.site||'',accountType:x.mode,amount:amt});
+  closeModal();save();toast('Upad saved');
+ };showModal();
+}
+function openSalarySlip(id,period,days,gross,adv){
+ let w=db.workers.find(x=>x.id===id);if(!w)return;
+ let net=gross-adv;
+ let logoHtml=db.profile.logo?`<img src="${db.profile.logo}" style="width:48px;height:48px;border-radius:10px;object-fit:cover">`:`<div class="top-logo">${(db.profile.name||'B')[0].toUpperCase()}</div>`;
+ let msg=`*${db.profile.name}*
+પગાર સ્લિપ (${period})
+નામ: ${w.name} (${w.role||'Worker'})
+હાજરી દિવસ: ${days}
+દૈનિક મજૂરી: ${money(w.wage)}
+કુલ પગાર: ${money(gross)}
+ઉપાડ (Advance): ${money(adv)}
+*બાકી ચુકવવાપાત્ર: ${money(net)}*`;
+ let waUrl=`https://wa.me/${(w.mobile||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
+ document.getElementById('modal').innerHTML=`<div class="slip-box">
+  <div class="slip-head">${logoHtml}<div><h3 style="margin:0">${esc(db.profile.name)}</h3><div class="sub">Salary Slip • ${period}</div></div></div>
+  <div class="slip-row"><span>Worker Name / નામ</span><b>${esc(w.name)} (${esc(w.role||'Worker')})</b></div>
+  <div class="slip-row"><span>Total Days / કુલ હાજરી</span><b>${days} Days</b></div>
+  <div class="slip-row"><span>Daily Wage / દૈનિક મજૂરી</span><b>${money(w.wage)}</b></div>
+  <div class="slip-row"><span>Gross Salary / કુલ પગાર</span><b>${money(gross)}</b></div>
+  <div class="slip-row"><span>Advance / ઉપાડ</span><b class="negative">−${money(adv)}</b></div>
+  <div class="slip-total"><span>Net Payable / બાકી રકમ</span><span class="positive">${money(net)}</span></div>
+ </div>
+ <div class="actions no-print">
+  <button class="btn secondary" onclick="closeModal()">Close</button>
+  <button class="btn secondary" onclick="printModal()">🖨 Print Slip</button>
+  <a class="btn wa" href="${waUrl}" target="_blank" style="text-decoration:none">WhatsApp મોકલો</a>
+ </div>`;showModal();
+}
+
+/* LOANS */
+function openLoan(loan=null){
+ let l=loan||{};
+ let loanSubs=db.categoryTree['Loans']||[];
+ document.getElementById('modal').innerHTML=`<h3>${loan?'Edit':'Add'} Loan / લોન</h3><form id="loanForm"><div class="formgrid">
+ <div class="field"><label>Loan Type / પ્રકાર</label><select name="type"><option ${l.type==='Loan Taken / લીધેલી'||!l.type?'selected':''}>Loan Taken / લીધેલી</option><option ${l.type==='Loan Given / આપેલી'?'selected':''}>Loan Given / આપેલી</option></select></div>
+ <div class="field"><label>પેટા વિભાગ (Sub-Category)</label><select name="category">${loanSubs.map(c=>`<option ${l.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+ <div class="field"><label>Person / Bank</label><input name="party" value="${esc(l.party||'')}" required></div>
+ <div class="field"><label>Principal Amount</label><input name="amount" type="number" min="0" step="any" value="${l.amount||''}" required></div>
+ <div class="field"><label>Date / તારીખ</label><input name="date" type="date" value="${l.date||today()}"></div>
+ <div class="field"><label>Interest %</label><input name="interest" type="number" min="0" step="any" value="${l.interest||''}"></div>
+ <div class="field full"><label>Notes / વિગત</label><input name="notes" value="${esc(l.notes||'')}"></div>
+ </div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn">Save Loan</button></div></form>`;
+ document.getElementById('loanForm').onsubmit=e=>{
+  e.preventDefault();let x=Object.fromEntries(new FormData(e.target));x.amount=Number(x.amount);x.id=l.id||String(Date.now());x.repaid=l.repaid||0;
+  if(loan){let i=db.loans.findIndex(z=>z.id===loan.id);if(i>=0)db.loans[i]=x}else db.loans.push(x);
+  let lid='loan-init-'+x.id;
+  db.entries=db.entries.filter(z=>z.id!==lid);
+  db.entries.push({id:lid,date:x.date||today(),type:x.type.startsWith('Loan Taken')?'Income':'Expense',party:x.party,details:x.type+(x.category?' ('+x.category+')':'')+(x.notes?' - '+x.notes:''),site:'',accountType:'Bank',amount:x.amount});
+  closeModal();save();toast('Loan saved');
+ };showModal();
+}
+function deleteLoan(id){if(confirm('Delete this loan record?')){db.loans=db.loans.filter(l=>l.id!==id);db.entries=db.entries.filter(e=>e.id!=='loan-init-'+id);save();toast('Loan deleted')}}
+function renderLoans(){
+ let loanSubs=db.categoryTree['Loans']||[];
+ let catSel=document.getElementById('loanCatFilter'),oldCat=catSel.value;
+ catSel.innerHTML='<option value="">All Sub-Categories / બધા પેટા વિભાગ</option>'+loanSubs.map(c=>`<option ${c===oldCat?'selected':''}>${esc(c)}</option>`).join('');
+ let cat=catSel.value,ty=document.getElementById('loanTypeFilter').value;
+ let rows=db.loans.filter(l=>(!cat||(l.category||'')===cat)&&(!ty||l.type.startsWith(ty)));
+ let taken=rows.filter(x=>x.type.startsWith('Loan Taken')).reduce((s,x)=>s+x.amount-x.repaid,0);
+ let given=rows.filter(x=>x.type.startsWith('Loan Given')).reduce((s,x)=>s+x.amount-x.repaid,0);
+ document.getElementById('loanStats').innerHTML=`<div class="stat"><div class="stat-top">Outstanding Taken / લીધેલી બાકી</div><strong>${money(taken)}</strong></div><div class="stat"><div class="stat-top">Outstanding Given / આપેલી બાકી</div><strong>${money(given)}</strong></div>`;
+ document.getElementById('loanTable').innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Type & પેટા વિભાગ</th><th>Party</th><th>Principal</th><th>Repaid</th><th>Balance</th><th>Action</th></tr></thead><tbody>${rows.map(l=>`<tr><td>${l.date}</td><td>${esc(l.type)}${l.category?`<div class="sub"><span class="tag">${esc(l.category)}</span></div>`:''}</td><td><b>${esc(l.party)}</b><div class="sub">${esc(l.notes||'')}</div></td><td>${money(l.amount)}</td><td>${money(l.repaid)}</td><td class="amount">${money(l.amount-l.repaid)}</td><td><button class="btn secondary small" onclick="repayLoan('${l.id}')">Repay</button> <button class="btn secondary small" onclick="openLoan(db.loans.find(z=>z.id==='${l.id}'))">✎</button> <button class="btn red small" onclick="deleteLoan('${l.id}')">×</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">કોઈ લોન રેકોર્ડ નથી.</div>';
+}
+function repayLoan(id){
+ let l=db.loans.find(x=>x.id===id),v=prompt('Enter repayment amount (₹):');if(v===null)return;
+ let n=Number(v);if(!(n>0)||n>l.amount-l.repaid){toast('Enter a valid amount');return}
+ l.repaid+=n;db.entries.push({id:'loanrepay-'+Date.now(),date:today(),type:l.type.startsWith('Loan Taken')?'Expense':'Income',party:l.party,details:'Loan repayment ('+(l.category||'')+')',site:'',accountType:'Bank',amount:n});
+ save();toast('Repayment recorded');
+}
+
+/* REPORTS, PROFILE, BACKUP */
+function renderReports(){
+ let from=document.getElementById('reportFrom').value,to=document.getElementById('reportTo').value;
+ let rows=db.entries.filter(e=>(!from||e.date>=from)&&(!to||e.date<=to));
+ let inc=rows.filter(e=>e.type==='Income').reduce((s,e)=>s+e.amount,0),exp=rows.filter(e=>e.type==='Expense').reduce((s,e)=>s+e.amount,0);
+ document.getElementById('reportStats').innerHTML=[['Total Income',inc],['Total Expenses',exp],['Net Profit / Loss',inc-exp]].map(([a,b])=>`<div class="stat"><div class="stat-top">${a}</div><strong class="${a.startsWith('Net')?(b>=0?'positive':'negative'):''}">${money(b)}</strong></div>`).join('');
+ let m={};rows.forEach(e=>{let k=e.date.slice(0,7);m[k]??={inc:0,exp:0};m[k][e.type==='Income'?'inc':'exp']+=e.amount});
+ document.getElementById('monthlyTable').innerHTML=Object.keys(m).sort().reverse().length?`<div class="tablewrap"><table><thead><tr><th>Month</th><th>Income</th><th>Expense</th><th>Net Profit / Loss</th></tr></thead><tbody>${Object.keys(m).sort().reverse().map(k=>`<tr><td>${k}</td><td class="positive">${money(m[k].inc)}</td><td class="negative">${money(m[k].exp)}</td><td class="amount">${money(m[k].inc-m[k].exp)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No report data.</div>';
+}
+function fillProfile(){let p=db.profile;['Name','Owner','Mobile','Address','Email','Cash','Bank'].forEach(k=>{let el=document.getElementById('p'+k);if(el)el.value=p[k.toLowerCase()]??''})}
+document.getElementById('profileForm').onsubmit=e=>{
+ e.preventDefault();
+ db.profile={...db.profile,name:pName.value,owner:pOwner.value,mobile:pMobile.value,address:pAddress.value,email:pEmail.value,cash:Number(pCash.value||0),bank:Number(pBank.value||0)};
+ save();toast('Company profile saved');
+};
+function exportBackup(){
+ let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='Brahmvir_Construction_Backup_'+today()+'.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importBackup(ev){
+ let f=ev.target.files[0];if(!f)return;let r=new FileReader();
+ r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.profile||!Array.isArray(x.entries))throw Error();if(confirm('Restore backup? Current data will be replaced.')){db={...db,...x,profile:{...db.profile,...x.profile},categoryTree:x.categoryTree||JSON.parse(JSON.stringify(DEFAULT_HIERARCHY)),workerCategories:x.workerCategories||[...DEFAULT_WORKER_CATS],parties:x.parties||[]};save();toast('Backup restored')}}catch(e){alert('Invalid backup file')}};
+ r.readAsText(f);ev.target.value='';
+}
+function exportCSV(filtered=false){
+ let data=filtered?getFilteredDaybook():db.entries;
+ let rows=[['Date','Type','Account','Details','Site','Mode','Amount'],...data.map(e=>[e.date,e.type,e.party,e.details,siteName(e.site),e.accountType,e.amount])];
+ let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('
+');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download='Brahmvir_Day_Book_'+today()+'.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function resetData(){
+ if(confirm('Delete ALL software data permanently?')){
+  localStorage.removeItem(KEY);
+  db={profile:{name:'Brahmvir Construction',owner:'',mobile:'',address:'',email:'',cash:0,bank:0,logo:''},categoryTree:JSON.parse(JSON.stringify(DEFAULT_HIERARCHY)),workerCategories:[...DEFAULT_WORKER_CATS],parties:[],entries:[],sites:[],workers:[],loans:[],attendance:[]};
+  save();go('dashboard');toast('All data reset');
+ }
+}
+document.getElementById('dayFrom').value=today();
+document.getElementById('dayTo').value=today();
+document.getElementById('attDate').value=today();
+document.getElementById('attDate').addEventListener('change',renderLabour);
+load();fillProfile();refreshAll();
+</script>
+</body>
+</html>
