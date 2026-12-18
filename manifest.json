@@ -1,9 +1,0 @@
-{
-  "name": "Brahmvir Construction Accounting",
-  "short_name": "Brahmvir",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#f5f2eb",
-  "theme_color": "#d95d24",
-  "icons": []
-}
