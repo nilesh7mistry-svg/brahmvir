@@ -1,0 +1,1893 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2d5f58">
+<title>Brahmvir Construction – Hisab v46.6</title>
+<style>
+:root{
+  --bg:#eaf3f0;--panel:#ffffff;--ink:#162d2a;--muted:#5c7470;--line:#cfe0da;
+  --accent:#2d6a62;--accent-dark:#244540;--accent2:#189b52;--soft:#e3f0ec;
+  --good:#157a4f;--bad:#c0392b;--bad-bg:#fdf0ef;--bad-line:#f3cbc7;
+  --amber:#b45309;--shadow:0 8px 24px rgba(36,69,64,0.08)
+}
+body[data-theme=emerald]{--bg:#ebf5ee;--panel:#fff;--ink:#162b20;--muted:#5b7365;--line:#cde0d4;--accent:#166534;--accent-dark:#14532d;--accent2:#16a34a;--soft:#e2f2e8}
+body[data-theme=navy]{--bg:#eef3f7;--panel:#fff;--ink:#172b3a;--muted:#647687;--line:#d4dfe8;--accent:#1e4666;--accent-dark:#17334a;--accent2:#c59b58;--soft:#e6eef4}
+body[data-theme=sage]{--bg:#eff4ef;--panel:#fff;--ink:#1f2c22;--muted:#637367;--line:#d5e0d6;--accent:#3f634c;--accent-dark:#2c4635;--accent2:#5f8d6e;--soft:#e5eee6}
+body[data-theme=ivory]{--bg:#f5f0e6;--panel:#fffdf9;--ink:#2d241b;--muted:#756758;--line:#e3d8c6;--accent:#6b523b;--accent-dark:#4c3928;--accent2:#b78c52;--soft:#eee5d8}
+body[data-theme=dark]{--bg:#121d21;--panel:#1a282e;--ink:#e8f0f2;--muted:#9fb2b8;--line:#2d4048;--accent:#2b6e65;--accent-dark:#182a2c;--accent2:#36a68d;--soft:#22343b;--bad-bg:#331e20;--bad-line:#5c2d31;--shadow:0 8px 24px rgba(0,0,0,0.35)}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Noto Sans Gujarati",Roboto,sans-serif;
+  background-image:radial-gradient(rgba(45,106,98,0.09) 1px, transparent 1px);
+  background-size:16px 16px;
+  padding-bottom:96px;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--accent);color:#fff;font-weight:500;transition:transform .18s ease, box-shadow .18s ease, opacity .15s ease}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(20,60,55,0.16)}
+button:active{transform:translateY(0)}
+button.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+button.green-pill{background:#189b52;color:#fff;border-radius:999px}
+button.teal-pill{background:#4f756e;color:#fff;border-radius:999px}
+button.danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+button.amber{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+button.sm{padding:5px 9px;font-size:12px;border-radius:7px}
+
+/* TOP HEADER (v43.7 STYLE) */
+.v43-header{
+  background:linear-gradient(180deg,var(--panel) 0%, var(--bg) 100%);
+  border-bottom:1px solid var(--line);
+  padding:10px 14px 14px;
+  max-width:1120px;margin:0 auto;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 4px 18px rgba(36,69,64,0.06);
+}
+.blessing{
+  text-align:center;color:#b91c1c;font-size:13.5px;font-weight:600;
+  padding-bottom:7px;margin-bottom:10px;
+  border-bottom:1px dashed var(--line);letter-spacing:.3px;
+}
+.profile-row{
+  display:flex;align-items:center;gap:13px;flex-wrap:wrap;
+}
+.logo-circle{
+  width:72px;height:72px;border-radius:50%;
+  background:#fff;border:3px solid #7f9e98;
+  box-shadow:0 4px 14px rgba(36,69,64,0.15);
+  display:grid;place-items:center;overflow:hidden;flex-shrink:0;
+  cursor:pointer;transition:transform .22s ease, box-shadow .22s ease;
+}
+.logo-circle:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 22px rgba(36,69,64,0.22)}
+.logo-circle img{width:100%;height:100%;object-fit:cover}
+.profile-info{flex:1;min-width:210px}
+.title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.title-line h1{margin:0;font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.owner-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:999px;
+  background:var(--soft);border:1px solid var(--line);
+  font-size:12.5px;color:var(--ink);font-weight:500;
+}
+.meta-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+.ver-pill{
+  padding:2px 10px;border-radius:999px;
+  background:var(--soft);border:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);font-weight:500;
+}
+.contact-line{
+  font-size:12.5px;color:var(--muted);margin-top:5px;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.date-pill{
+  display:inline-flex;align-items:center;gap:8px;margin-top:7px;
+  padding:5px 14px 5px 7px;border-radius:999px;
+  background:var(--accent);color:#fff;font-size:13px;font-weight:500;
+  box-shadow:0 4px 12px rgba(45,106,98,0.22);
+}
+.date-badge{
+  background:#fff;color:var(--accent-dark);border-radius:7px;
+  padding:2px 6px;text-align:center;line-height:1.05;font-weight:700;font-size:10px;
+}
+.date-badge b{display:block;font-size:12px}
+
+/* 2x2 KPI GRID IN HEADER */
+.kpi-2x2{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px;
+}
+.kbox{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:9px 12px;cursor:pointer;transition:transform .16s ease;
+}
+.kbox:hover{transform:translateY(-2px)}
+.kbox.mint{background:var(--soft)}
+.kbox.pink{background:var(--bad-bg);border-color:var(--bad-line)}
+.kbox small{display:block;font-size:11.5px;color:var(--muted)}
+.kbox strong{display:block;font-size:18px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kbox.mint strong{color:var(--good)}
+.kbox.pink strong{color:var(--bad)}
+
+/* ACTION ROW UNDER KPI */
+.header-actions{
+  display:flex;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap;
+}
+.header-actions .main-btn{flex:1;min-width:96px;padding:10px 14px;font-size:14px;font-weight:600}
+.icon-pill{
+  height:40px;min-width:40px;padding:0 12px;border-radius:999px;
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13.5px;
+}
+
+/* MAIN CONTAINER */
+.container{max-width:1120px;margin:14px auto 0;padding:0 12px}
+
+/* HOME WELCOME STAGE (v43.7 STYLE) */
+.home-stage{
+  text-align:center;padding:24px 12px 16px;
+}
+.big-logo-wrap{
+  width:210px;height:210px;margin:0 auto;border-radius:50%;
+  border:2px dashed rgba(45,106,98,0.35);padding:12px;
+  display:grid;place-items:center;cursor:pointer;
+  transition:transform .25s ease;
+}
+.big-logo-wrap:hover{transform:translateY(-4px) scale(1.02)}
+.big-logo-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:#f7f4ec;border:7px solid rgba(45,106,98,0.22);
+  display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 12px 30px rgba(36,69,64,0.12);
+}
+.big-logo-inner img{width:100%;height:100%;object-fit:cover}
+.spaced-brand{
+  margin:18px 0 14px;font-size:15px;font-weight:700;
+  letter-spacing:4px;color:var(--accent-dark);text-transform:uppercase;
+}
+.home-pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.home-pills button{border-radius:999px;padding:10px 18px;font-size:13.5px;background:#4e756e}
+
+/* PANELS & TABLES */
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow)}
+.panel+.panel{margin-top:13px}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}
+.pagehead h2{margin:0;font-size:18px;font-weight:600}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.formgrid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:66px;resize:vertical}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:11px}
+.toolbar .field{min-width:125px;flex:1;max-width:210px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;min-width:620px;background:var(--panel)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:12.5px;vertical-align:top}
+th{background:var(--soft);color:var(--muted);font-weight:600;white-space:nowrap}
+tfoot td,tfoot th{background:var(--soft);font-weight:600;border-top:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.pill{display:inline-block;border-radius:20px;padding:2px 8px;background:var(--soft);font-size:11px;white-space:nowrap}
+.pill.out{background:#fee2e2;color:#991b1b}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.checkrow{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.checkrow input{width:auto}
+.alert-item{padding:8px 11px;border-radius:8px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-size:12.5px;margin-bottom:6px}
+.importbox{border:1px dashed var(--accent);border-radius:10px;padding:12px;background:var(--soft)}
+.reportgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reportitem{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.reportitem h2{margin:4px 0 0;font-size:19px}
+.slip-box{border:1px solid var(--line);border-radius:11px;padding:15px;background:var(--panel)}
+.slip-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:11px;gap:10px;flex-wrap:wrap}
+.slip-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px;font-size:13px}
+.slip-sign{display:flex;justify-content:space-between;margin-top:26px;padding-top:10px;font-size:12px;color:var(--muted)}
+.erp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.erp-tile{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:12px 8px;text-align:center;color:var(--ink);font-size:12.5px;font-weight:500;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.erp-tile span{font-size:20px}
+
+/* FLOATING + BUTTON & ROUNDED DARK-TEAL BOTTOM BAR (v43.7 STYLE) */
+.fab{
+  position:fixed;right:18px;bottom:86px;z-index:30;
+  width:52px;height:52px;border-radius:50%;
+  background:#557a73;color:#fff;font-size:26px;line-height:1;
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(36,69,64,0.3);
+}
+.bottom-dock-wrap{
+  position:fixed;left:0;right:0;bottom:10px;z-index:25;
+  display:flex;justify-content:center;padding:0 10px;pointer-events:none;
+}
+.bottom-dock{
+  pointer-events:auto;
+  width:min(560px,100%);
+  background:var(--accent-dark);
+  border-radius:22px;padding:6px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  box-shadow:0 10px 28px rgba(15,35,32,0.32);
+}
+.dock-btn{
+  background:transparent;color:#cfe2de;border-radius:16px;
+  padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:11px;font-weight:500;box-shadow:none;
+}
+.dock-btn:hover{transform:none;box-shadow:none;background:rgba(255,255,255,0.08)}
+.dock-btn.active{background:rgba(255,255,255,0.16);color:#fff}
+.dock-btn .ico{font-size:18px;line-height:1.1}
+
+/* MODAL & TOAST */
+.modalback{position:fixed;inset:0;background:rgba(0,0,0,.46);display:none;align-items:center;justify-content:center;padding:12px;z-index:60}
+.modal{background:var(--panel);color:var(--ink);width:min(760px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:17px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.modalhead h2{margin:0;font-size:17px;font-weight:600}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#163834;color:#fff;padding:10px 16px;border-radius:10px;z-index:100;display:none;max-width:92vw;font-size:13px}
+.hide{display:none!important}
+
+@media(max-width:860px){
+  .kpi-2x2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .formgrid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+  .reportgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .v43-header{padding:8px 11px 12px}
+  .logo-circle{width:62px;height:62px}
+  .title-line h1{font-size:18px}
+  .kbox strong{font-size:16.5px}
+  .formgrid,.formgrid4{grid-template-columns:1fr}.field.full{grid-column:auto}
+  .reportgrid,.slip-grid{grid-template-columns:1fr}
+  .erp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ONE-TAP DAILY ATTENDANCE SHEET */
+.att-sheet-row{
+  display:grid;grid-template-columns:1.35fr auto 78px 86px auto;gap:8px;align-items:center;
+  padding:9px 10px;border-bottom:1px solid var(--line);background:var(--panel);
+}
+.att-done-row{
+  display:grid;grid-template-columns:1.35fr auto 80px 90px auto;gap:8px;align-items:center;
+  padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel);
+}
+.att-done-row:last-child{border-bottom:0}
+.badge-p{background:#dcfce7;color:#166534;font-weight:700;padding:3px 9px;border-radius:999px;font-size:12px}
+.badge-h{background:#fef3c7;color:#92400e;font-weight:700;padding:3px 9px;border-radius:999px;font-size:12px}
+.badge-a{background:#fee2e2;color:#991b1b;font-weight:700;padding:3px 9px;border-radius:999px;font-size:12px}
+.att-sheet-row:last-child{border-bottom:0}
+.att-toggle{display:inline-flex;gap:4px}
+.att-btn{
+  padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;
+  background:var(--soft);color:var(--ink);border:1px solid var(--line);
+  box-shadow:none;min-width:40px;
+}
+.att-btn:hover{transform:none;box-shadow:none}
+.att-btn.on-p{background:#189b52;color:#fff;border-color:#189b52}
+.att-btn.on-h{background:#d97706;color:#fff;border-color:#d97706}
+.att-btn.on-a{background:#c0392b;color:#fff;border-color:#c0392b}
+.att-mini-in{padding:6px 7px;font-size:12.5px;text-align:right}
+@media(max-width:640px){
+  .att-sheet-row,.att-done-row{grid-template-columns:1fr auto;gap:6px}
+  .att-sheet-row .att-mini-in,.att-sheet-row .att-save-one{width:100%}
+}
+
+@media print{
+  .v43-header .header-actions,.bottom-dock-wrap,.fab,.actions,.toolbar,.no-print,.toast{display:none!important}
+  body{background:#fff;padding-bottom:0}
+  .panel,.card{box-shadow:none;border:0;padding:4px}
+  .tablewrap{overflow:visible;border:0}
+  table{min-width:0}
+  th,td{font-size:10.5px;padding:5px 6px}
+  .modalback{position:static;background:none;padding:0;display:block}
+  .modal{box-shadow:none;max-height:none;width:100%;padding:0}
+}
+</style>
+</head>
+<body data-theme="mint">
+
+<!-- TOP v43.7 STYLE HEADER -->
+<header class="v43-header">
+  <div class="blessing">॥ શ્રી ગણેશાય નમઃ ॥</div>
+  <div class="profile-row">
+    <div class="logo-circle" id="topLogoBox" onclick="go('home')" title="Brahmvir Construction"></div>
+    <div class="profile-info">
+      <div class="title-line">
+        <h1 id="hdrCompany">Brahmvir Construction</h1>
+        <span class="owner-pill">👤 <span id="hdrOwner">Nilesh Mistry</span></span>
+      </div>
+      <div class="meta-pills">
+        <span class="ver-pill">Update v46.6 • <span id="hdrVerDate">22-12-2026</span></span>
+      </div>
+      <div class="contact-line">
+        <span>📞 <span id="hdrPhone">9427646437</span></span>
+        <span>•</span>
+        <span>📍 <span id="hdrAddress">Palanpur, Gujarat</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px">
+        <label class="date-pill" style="margin-top:0;cursor:pointer;position:relative" title="તારીખ બદલો (આખા સોફ્ટવેરમાં લાગુ પડશે)">
+          <span class="date-badge"><span id="hdrMon">DEC</span><b id="hdrDay">22</b></span>
+          <span id="hdrFullDate">Tuesday, 22 December 2026</span> ▾
+          <input type="date" id="globalDateInput" onchange="setWorkDate(this.value)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%">
+        </label>
+        <button type="button" id="btnResetToday" class="secondary sm hide" onclick="setWorkDate(today())" style="border-radius:999px;padding:4px 10px;font-size:11.5px">↺ આજની તારીખ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2x2 KPI SUMMARY CARDS -->
+  <div class="kpi-2x2">
+    <div class="kbox" onclick="go('cashbank')">
+      <small>💵 <span data-k="cash">રોકડ</span></small>
+      <strong id="kCash">₹0</strong>
+    </div>
+    <div class="kbox" onclick="go('cashbank')">
+      <small>🏦 <span data-k="bank">બેંક/UPI</span></small>
+      <strong id="kBank">₹0</strong>
+    </div>
+    <div class="kbox mint" onclick="go('accounts')">
+      <small>↙ <span data-k="inc">કુલ આવક</span></small>
+      <strong id="kInc">₹0</strong>
+    </div>
+    <div class="kbox pink" onclick="go('accounts')">
+      <small>↗ <span data-k="exp">કુલ ખર્ચ</span></small>
+      <strong id="kExp">₹0</strong>
+    </div>
+  </div>
+
+  <!-- QUICK ACTION BAR -->
+  <div class="header-actions no-print">
+    <button class="green-pill main-btn" onclick="openEntryModal('Income')">↙ <span id="lblJama">જમા</span></button>
+    <button class="teal-pill main-btn" onclick="openEntryModal('Expense')">↗ <span id="lblUdhar">ઉધાર</span></button>
+    <button class="icon-pill" onclick="toggleLang()" id="langPill">અ ગુજ</button>
+    <button class="icon-pill" onclick="cycleTheme()" title="Theme">🎨</button>
+    <button class="icon-pill" onclick="go('accounts');setTimeout(()=>{let s=document.getElementById('rojmelSearch');if(s)s.focus()},80)" title="Search">🔍</button>
+  </div>
+</header>
+
+<!-- DYNAMIC CONTENT -->
+<main class="container" id="view"></main>
+
+<!-- FLOATING + BUTTON -->
+<button class="fab no-print" onclick="openQuick()" title="Quick Entry">＋</button>
+
+<!-- FLOATING DARK-TEAL BOTTOM DOCK -->
+<div class="bottom-dock-wrap no-print">
+  <nav class="bottom-dock" id="bottomDock"></nav>
+</div>
+
+<!-- MODAL & TOAST -->
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modalhead">
+      <h2 id="modalTitle"></h2>
+      <button class="secondary sm no-print" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept=".json,application/json" class="hide">
+<input type="file" id="logoUpload" accept="image/*" class="hide">
+<datalist id="partyDatalist"></datalist>
+
+<script>
+"use strict";
+const KEY = "brahmvir_v46_6_data";
+const LEGACY_KEYS = [
+  "brahmvir_v46_5_data",
+  "brahmvir_v46_4_data",
+  "brahmvir_v46_3_data",
+  "brahmvir_v46_2_data",
+  "brahmvir_v46_1_data",
+  "brahmvir_merged_v46_data",
+  "brahmvir_unified_v45_data",
+  "brahmvir_premium_v44_data",
+  "brahmvir_unified_pro_v1",
+  "brahmvir_construction_v1"
+];
+
+const DEFAULT_SVG_LOGO = `<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf9f3"/>
+      <stop offset="100%" stop-color="#efe8d8"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b6e67"/>
+      <stop offset="100%" stop-color="#173e3a"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d49445"/>
+      <stop offset="100%" stop-color="#a86324"/>
+    </linearGradient>
+  </defs>
+  <circle cx="110" cy="110" r="106" fill="url(#bgGrad)" stroke="#c9b896" stroke-width="2"/>
+  <circle cx="110" cy="110" r="97" fill="none" stroke="#2d6a62" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+  <!-- Architectural Towers -->
+  <path d="M62 126 V72 L82 60 V126 Z" fill="url(#tealGrad)" opacity="0.88"/>
+  <path d="M86 126 V42 L108 32 V126 Z" fill="url(#tealGrad)"/>
+  <path d="M112 126 V54 L132 64 V126 Z" fill="#3a8078" opacity="0.9"/>
+  <!-- Window lines -->
+  <g fill="#f7f3e8" opacity="0.8">
+    <rect x="92" y="48" width="4" height="7" rx="1"/><rect x="99" y="48" width="4" height="7" rx="1"/>
+    <rect x="92" y="60" width="4" height="7" rx="1"/><rect x="99" y="60" width="4" height="7" rx="1"/>
+    <rect x="92" y="72" width="4" height="7" rx="1"/><rect x="99" y="72" width="4" height="7" rx="1"/>
+    <rect x="68" y="76" width="4" height="6" rx="1"/><rect x="74" y="76" width="4" height="6" rx="1"/>
+    <rect x="68" y="88" width="4" height="6" rx="1"/><rect x="74" y="88" width="4" height="6" rx="1"/>
+  </g>
+  <!-- Golden Roof / Arch Sweep -->
+  <path d="M46 130 L110 86 L174 130 L165 137 L110 99 L55 137 Z" fill="url(#goldGrad)"/>
+  <path d="M138 66 C158 66 168 78 168 92 C168 103 160 110 150 114 L138 106 C148 104 154 99 154 92 C154 84 148 79 138 79 Z" fill="url(#goldGrad)" opacity="0.92"/>
+  <!-- Base Line -->
+  <rect x="44" y="136" width="132" height="3" rx="1.5" fill="url(#tealGrad)"/>
+  <!-- Typography -->
+  <text x="110" y="160" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="18.5" fill="#173e3a" letter-spacing="2">BRAHMVIR</text>
+  <text x="110" y="176" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="600" font-size="9.5" fill="#b46927" letter-spacing="2.2">CONSTRUCTION</text>
+</svg>`;
+
+const today = () => new Date().toISOString().slice(0, 10);
+let workDate = today();
+const getWorkDate = () => workDate || today();
+const genId = () => (typeof crypto !== "undefined" && crypto.randomUUID)
+  ? crypto.randomUUID()
+  : Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const fmt = n => "₹" + num(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const fmt2 = n => "₹ " + num(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const fresh = () => ({
+  schemaVersion: 46,
+  profile: { name: "Brahmvir Construction", owner: "Nilesh Mistry", mobile: "9427646437", address: "Palanpur, Gujarat", email: "", cash: 0, bank: 0, logo: "" },
+  parties: [], entries: [], sites: [], workers: [], attendance: [],
+  materials: [], purchases: [], stockIssues: [], clientBills: [], documents: [], loans: [], loanTxns: [],
+  categories: ["ગ્રાહક", "કારીગર / મજૂર", "વેપારી / સપ્લાયર", "લોન / ઉછીના", "ઘર ખર્ચ", "સાઇટ ખર્ચ", "અન્ય આવક", "અન્ય ખર્ચ"],
+  createdAt: Date.now()
+});
+
+let db = fresh();
+let page = "home";
+let showFullDashboard = false;
+let theme = "mint";
+let lang = "gu";
+
+let inlineEditId = "";
+let fEntry = { from: "", to: "", site: "", type: "", q: "" };
+let attSheet = { date: today(), site: "", postRojmel: true };
+let attDraft = {};
+let fLedger = { party: "", from: "", to: "" };
+let fSiteReport = "";
+let fReport = { mode: "month", month: today().slice(0, 7), year: today().slice(0, 4) };
+let fLoan = { dir: "", cat: "", q: "" };
+const LOAN_CATS = ["બેંક લોન", "ગોલ્ડ લોન", "ઉછીના (વ્યક્તિગત)", "વાહન / મશીન લોન", "અન્ય લોન"];
+
+function t(en, gu) { return lang === "gu" ? gu : en; }
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => el.style.display = "none", 2600);
+}
+
+function save() {
+  try {
+    const prev = localStorage.getItem(KEY);
+    const next = JSON.stringify(db);
+    if (prev && prev !== next) {
+      try { localStorage.setItem(KEY + "_auto_prev", prev); } catch (_) {}
+    }
+    localStorage.setItem(KEY, next);
+    refreshDatalist();
+    updateTopHeader();
+    return true;
+  } catch (e) {
+    toast(t("Storage full! Download JSON backup now.", "સ્ટોરેજ ભરાઈ ગયું છે! તરત JSON બેકઅપ લો."));
+    return false;
+  }
+}
+
+function normalizeEntry(e) {
+  let type = e.type;
+  if (type === "in" || type === "Credit" || type === "જમા") type = "Income";
+  else if (type === "out" || type === "Debit" || type === "ઉધાર") type = "Expense";
+  let mode = e.mode || e.payment || e.accountType || "Cash";
+  if (mode === "રોકડ") mode = "Cash";
+  if (mode === "બેંક") mode = "Bank";
+  if (mode === "ચેક") mode = "Cheque";
+  let source = e.source || "manual";
+  if (e.kind === "loan-principal" || e.kind === "loan-repayment") source = "loan_principal";
+  else if (e.kind === "loan-interest") source = "loan_interest";
+  else if (String(e.id || "").startsWith("att-upad-")) source = "attendance";
+  return {
+    id: e.id || genId(), date: e.date || today(),
+    type: type === "Income" ? "Income" : "Expense",
+    category: e.category || (source === "loan_principal" ? "લોન / ઉછીના (મૂળ)" : (source === "loan_interest" ? "લોન વ્યાજ" : (source === "attendance" ? "કારીગર / મજૂર" : (type === "Income" ? "ગ્રાહક" : "સાઇટ ખર્ચ")))),
+    party: (e.party || e.account || "Other").trim(),
+    amount: num(e.amount), mode, site: e.site || "",
+    details: e.details || e.note || "", source,
+    refId: e.refId || e.loanId || "", created: e.created || new Date().toISOString()
+  };
+}
+
+function resolveSiteName(val, sitesArr) {
+  if (val === null || val === undefined) return "";
+  const str = String(val).trim();
+  if (!str) return "";
+  const list = Array.isArray(sitesArr) ? sitesArr : (db.sites || []);
+  const byId = list.find(s => String(s.id) === str);
+  if (byId && byId.name) return byId.name;
+  const byName = list.find(s => (s.name || "").toLowerCase() === str.toLowerCase());
+  if (byName && byName.name) return byName.name;
+  return str;
+}
+
+function normalizeAllSiteIds(targetDb) {
+  const sites = targetDb.sites || [];
+  if (!sites.length) return;
+  const fix = v => resolveSiteName(v, sites);
+  (targetDb.entries || []).forEach(e => { if (e.site) e.site = fix(e.site); });
+  (targetDb.attendance || []).forEach(a => { if (a.site) a.site = fix(a.site); });
+  (targetDb.purchases || []).forEach(p => { if (p.site) p.site = fix(p.site); });
+  (targetDb.stockIssues || []).forEach(i => { if (i.site) i.site = fix(i.site); });
+  (targetDb.clientBills || []).forEach(b => { if (b.site) b.site = fix(b.site); });
+}
+
+function setWorkDate(val) {
+  workDate = val || today();
+  attSheet.date = workDate;
+  updateTopHeader();
+  render();
+  toast(workDate === today()
+    ? t("Date set to Today (" + workDate + ")", "આજની તારીખ (" + workDate + ") સેટ થઈ ગઈ")
+    : t("Working date set to " + workDate + " across app", "આખા સોફ્ટવેરમાં તારીખ " + workDate + " સેટ થઈ ગઈ"));
+}
+
+function convertIncomingData(x) {
+  const z = fresh();
+  if (x.profile) z.profile = { ...z.profile, ...x.profile };
+  if (x.company) {
+    z.profile.name = x.company.name || z.profile.name;
+    z.profile.owner = x.company.owner || z.profile.owner;
+    z.profile.mobile = x.company.phone || z.profile.mobile;
+    z.profile.address = x.company.address || z.profile.address;
+  }
+  const rawParties = Array.isArray(x.parties) ? x.parties : (Array.isArray(x.accounts) ? x.accounts : []);
+  z.parties = rawParties.map(p => ({ id: p.id || genId(), name: (p.name || "").trim(), category: p.category || "ગ્રાહક", mobile: p.mobile || p.phone || "", address: p.address || "" })).filter(p => p.name);
+  z.entries = (Array.isArray(x.entries) ? x.entries : []).map(normalizeEntry);
+  z.sites = (Array.isArray(x.sites) ? x.sites : []).map(s => ({ id: s.id || genId(), name: (s.name || "").trim(), client: s.client || "", amount: num(s.amount || s.budget), date: s.date || today(), address: s.address || s.location || "" })).filter(s => s.name);
+
+  // Workers: support both v46 (work/rate) and v43.7 (role/wage)
+  z.workers = (Array.isArray(x.workers) ? x.workers : []).map(w => ({
+    id: String(w.id || genId()),
+    name: (w.name || "").trim(),
+    mobile: w.mobile || "",
+    work: w.work || w.role || "",
+    rate: num(w.rate || w.wage)
+  })).filter(w => w.name);
+
+  const workerMap = {};
+  z.workers.forEach(w => { workerMap[String(w.id)] = w; });
+
+  // Attendance: support both flat array (v44-v46) AND v43.7 nested { date, site, items: { workerId: { status, advance, note, site } } }
+  const flatAtt = [];
+  (Array.isArray(x.attendance) ? x.attendance : []).forEach(a => {
+    if (a && a.items && typeof a.items === "object" && !Array.isArray(a.items)) {
+      const attDate = a.date || today();
+      Object.entries(a.items).forEach(([wid, item]) => {
+        if (!item || typeof item !== "object") return;
+        const w = workerMap[String(wid)];
+        const adv = num(item.advance);
+        flatAtt.push({
+          id: "att-" + attDate + "-" + wid,
+          date: attDate,
+          workerId: String(wid),
+          workerName: w ? w.name : (item.workerName || String(wid)),
+          days: num(item.status !== undefined ? item.status : item.days),
+          ot: num(item.ot),
+          advance: adv,
+          site: item.site || a.site || "",
+          details: item.note || item.details || "",
+          postedToRojmel: adv > 0
+        });
+      });
+    } else if (a && (a.workerId || a.workerName)) {
+      flatAtt.push({
+        id: a.id || genId(),
+        date: a.date || today(),
+        workerId: String(a.workerId || ""),
+        workerName: a.workerName || (workerMap[String(a.workerId)] ? workerMap[String(a.workerId)].name : ""),
+        days: num(a.days !== undefined ? a.days : a.status),
+        ot: num(a.ot),
+        advance: num(a.advance),
+        site: a.site || "",
+        details: a.details || a.note || "",
+        postedToRojmel: !!a.postedToRojmel
+      });
+    }
+  });
+  z.attendance = flatAtt;
+
+  z.materials = Array.isArray(x.materials) ? x.materials : [];
+  z.purchases = Array.isArray(x.purchases) ? x.purchases : (Array.isArray(x.creditPurchases) ? x.creditPurchases : []);
+  z.stockIssues = Array.isArray(x.stockIssues) ? x.stockIssues : [];
+  z.clientBills = Array.isArray(x.clientBills) ? x.clientBills : [];
+  z.documents = Array.isArray(x.documents) ? x.documents : (Array.isArray(x.savedDocs) ? x.savedDocs : []);
+
+  // Loans: support both v46 (direction/category/principal) and v43.7 (type/cat/amount/notes)
+  z.loans = (Array.isArray(x.loans) ? x.loans : []).map(l => ({
+    id: String(l.id || genId()),
+    direction: (l.direction === "given" || String(l.type || "").toLowerCase() === "given") ? "given" : "taken",
+    category: l.category || l.cat || "ઉછીના (વ્યક્તિગત)",
+    party: (l.party || l.name || "Other").trim(),
+    principal: num(l.principal || l.amount),
+    rate: num(l.rate || l.interestRate),
+    rateType: l.rateType || "monthly",
+    date: l.date || today(),
+    mode: l.mode || l.accountType || "Cash",
+    note: l.note || l.notes || l.goldDetails || "",
+    postedToRojmel: l.postedToRojmel !== undefined ? !!l.postedToRojmel : true
+  })).filter(l => l.party);
+
+  // LoanTxns: use existing loanTxns, OR reconstruct from v43.7 entries (kind: loan-repayment / loan-interest)
+  if (Array.isArray(x.loanTxns) && x.loanTxns.length) {
+    z.loanTxns = x.loanTxns.map(tx => ({
+      id: tx.id || genId(),
+      loanId: String(tx.loanId || ""),
+      date: tx.date || today(),
+      principalPaid: num(tx.principalPaid),
+      interestPaid: num(tx.interestPaid),
+      mode: tx.mode || "Cash",
+      note: tx.note || "",
+      postedToRojmel: !!tx.postedToRojmel
+    }));
+  } else {
+    const reconstructed = [];
+    (Array.isArray(x.entries) ? x.entries : []).forEach(e => {
+      if ((e.kind === "loan-repayment" || e.kind === "loan-interest") && e.loanId) {
+        reconstructed.push({
+          id: e.id || genId(),
+          loanId: String(e.loanId),
+          date: e.date || today(),
+          principalPaid: e.kind === "loan-repayment" ? num(e.amount) : 0,
+          interestPaid: e.kind === "loan-interest" ? num(e.amount) : 0,
+          mode: e.accountType || e.mode || "Cash",
+          note: e.details || "",
+          postedToRojmel: true
+        });
+      }
+    });
+    z.loanTxns = reconstructed;
+  }
+
+  normalizeAllSiteIds(z);
+  return z;
+}
+
+function mergeData(incoming) {
+  ["parties", "entries", "sites", "workers", "attendance", "materials", "purchases", "stockIssues", "clientBills", "documents", "loans", "loanTxns"].forEach(k => {
+    const haveId = new Set((db[k] || []).map(r => r.id).filter(Boolean));
+    const haveName = (k === "parties" || k === "sites" || k === "workers") ? new Set((db[k] || []).map(r => (r.name || "").toLowerCase())) : null;
+    (incoming[k] || []).forEach(r => {
+      if (r.id && haveId.has(r.id)) return;
+      if (haveName && r.name && haveName.has(r.name.toLowerCase())) return;
+      db[k].push(r);
+      if (r.id) haveId.add(r.id);
+      if (haveName && r.name) haveName.add(r.name.toLowerCase());
+    });
+  });
+  normalizeAllSiteIds(db);
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { db = convertIncomingData(JSON.parse(raw)); return; }
+    for (const lk of LEGACY_KEYS) {
+      const oldRaw = localStorage.getItem(lk);
+      if (oldRaw) {
+        try {
+          db = convertIncomingData(JSON.parse(oldRaw));
+          localStorage.setItem(KEY, JSON.stringify(db));
+          toast(t("Previous version data imported safely!", "જૂના વર્ઝનનો ડેટા સુરક્ષિત રીતે Import થયો."));
+          return;
+        } catch (_) {}
+      }
+    }
+  } catch (e) { console.error(e); }
+}
+
+function sum(arr, fn) { return arr.reduce((a, x) => a + num(fn(x)), 0); }
+function totals() {
+  const inc = sum(db.entries.filter(e => e.type === "Income" && e.source !== "loan_principal"), e => e.amount);
+  const exp = sum(db.entries.filter(e => e.type === "Expense" && e.source !== "loan_principal"), e => e.amount);
+  let cash = num(db.profile.cash), bank = num(db.profile.bank);
+  db.entries.forEach(e => {
+    const d = e.type === "Income" ? 1 : -1;
+    if (["Bank", "UPI", "Cheque"].includes(e.mode)) bank += d * num(e.amount);
+    else cash += d * num(e.amount);
+  });
+  const receivable = sum(db.clientBills, b => Math.max(0, num(b.total) - num(b.received)));
+  const payable = sum(db.purchases, p => Math.max(0, num(p.total) - num(p.paid)));
+  return { inc, exp, profit: inc - exp, cash, bank, receivable, payable };
+}
+
+function getLogoHtml() {
+  return db.profile.logo ? `<img src="${db.profile.logo}" alt="Logo">` : DEFAULT_SVG_LOGO;
+}
+
+function updateTopHeader() {
+  const p = db.profile;
+  document.getElementById("hdrCompany").textContent = p.name || "Brahmvir Construction";
+  document.getElementById("hdrOwner").textContent = p.owner || "Nilesh Mistry";
+  document.getElementById("hdrPhone").textContent = p.mobile || "9427646437";
+  document.getElementById("hdrAddress").textContent = p.address || "Palanpur, Gujarat";
+  document.getElementById("topLogoBox").innerHTML = getLogoHtml();
+  document.title = (p.name || "Brahmvir Construction") + " – Hisab v46.6";
+
+  const wd = getWorkDate();
+  const parts = wd.split("-").map(Number);
+  const dObj = (parts.length === 3 && !isNaN(parts[0])) ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  document.getElementById("hdrMon").textContent = months[dObj.getMonth()];
+  document.getElementById("hdrDay").textContent = String(dObj.getDate()).padStart(2, "0");
+  document.getElementById("hdrFullDate").textContent = dObj.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const now = new Date();
+  document.getElementById("hdrVerDate").textContent = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+  const gIn = document.getElementById("globalDateInput");
+  if (gIn) gIn.value = wd;
+  const rBtn = document.getElementById("btnResetToday");
+  if (rBtn) rBtn.classList.toggle("hide", wd === today());
+
+  const a = totals();
+  document.getElementById("kCash").textContent = fmt(a.cash);
+  document.getElementById("kBank").textContent = fmt(a.bank);
+  document.getElementById("kInc").textContent = fmt(a.inc);
+  document.getElementById("kExp").textContent = fmt(a.exp);
+  document.getElementById("lblJama").textContent = t("Jama", "જમા");
+  document.getElementById("lblUdhar").textContent = t("Udhar", "ઉધાર");
+  document.getElementById("langPill").textContent = lang === "gu" ? "અ ગુજ" : "EN";
+}
+
+function renderDock() {
+  const items = [
+    ["home", "🏠", t("Home", "હોમ")],
+    ["accounts", "⇄", t("Rojmel", "રોજમેળ")],
+    ["labour", "👷", t("Hajri", "હાજરી")],
+    ["ledger", "📒", t("Ledger", "ખાતાવહી")],
+    ["all", "☰", t("All", "બધું")]
+  ];
+  const isAll = !["home", "accounts", "labour", "ledger"].includes(page);
+  document.getElementById("bottomDock").innerHTML = items.map(([k, ic, lbl]) => {
+    const active = (k === "all" && isAll) || page === k;
+    return `<button class="dock-btn ${active ? "active" : ""}" onclick="${k === "all" ? "openErpMenu()" : "go('" + k + "')"}"><span class="ico">${ic}</span><span>${lbl}</span></button>`;
+  }).join("");
+}
+
+function refreshDatalist() {
+  const names = new Set();
+  db.parties.forEach(p => names.add(p.name));
+  db.entries.forEach(e => { if (e.party) names.add(e.party); });
+  db.workers.forEach(w => names.add(w.name));
+  document.getElementById("partyDatalist").innerHTML = [...names].sort().map(n => `<option value="${esc(n)}"></option>`).join("");
+}
+
+function ensureParty(name, category) {
+  const clean = (name || "").trim();
+  if (!clean) return;
+  if (!db.parties.some(p => p.name.toLowerCase() === clean.toLowerCase())) {
+    db.parties.push({ id: genId(), name: clean, category: category || "ગ્રાહક", mobile: "", address: "" });
+  }
+}
+
+function go(p) {
+  page = p;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function head(title, sub, actions = "") {
+  return `<div class="pagehead"><div><h2>${title}</h2><div class="sub">${sub || ""}</div></div><div class="actions no-print">${actions}</div></div>`;
+}
+
+function render() {
+  updateTopHeader();
+  renderDock();
+  const v = document.getElementById("view");
+  switch (page) {
+    case "home": v.innerHTML = viewHome(); break;
+    case "accounts": v.innerHTML = viewAccounts(); bindInlineEntryForm(); break;
+    case "ledger": v.innerHTML = viewLedger(); break;
+    case "labour": v.innerHTML = viewLabour(); break;
+    case "sites": v.innerHTML = viewSites(); break;
+    case "materials": v.innerHTML = viewMaterials(); break;
+    case "clients": v.innerHTML = viewClients(); break;
+    case "loans": v.innerHTML = viewLoans(); break;
+    case "cashbank": v.innerHTML = viewCashBank(); break;
+    case "reports": v.innerHTML = viewReports(); break;
+    case "documents": v.innerHTML = viewDocuments(); break;
+    case "masters": v.innerHTML = viewMasters(); bindMastersForms(); break;
+    case "settings": v.innerHTML = viewSettings(); bindSettingsForm(); break;
+    default: v.innerHTML = viewHome();
+  }
+}
+
+/* ==================== HOME (v43.7 CENTER LOGO + FULL DASHBOARD TOGGLE) ==================== */
+function viewHome() {
+  const a = totals();
+  const recent = [...db.entries].sort((x, y) => (y.date || "").localeCompare(x.date || "") || (y.created || "").localeCompare(x.created || "")).slice(0, 7);
+  return `
+  <section class="home-stage">
+    <div class="big-logo-wrap" onclick="openErpMenu()" title="${t("Open ERP Menu", "ERP મેનુ ખોલો")}">
+      <div class="big-logo-inner">${getLogoHtml()}</div>
+    </div>
+    <div class="spaced-brand">${esc(db.profile.name || "BRAHMVIR CONSTRUCTION")}</div>
+    <div class="home-pills no-print">
+      <button onclick="openErpMenu()">⚡ ${t("Digital ERP Menu ▾", "ડિજિટલ ERP મેનુ ▾")}</button>
+      <button onclick="showFullDashboard=!showFullDashboard;render()">✨ ${showFullDashboard ? t("Hide Dashboard", "ડેશબોર્ડ છુપાવો") : t("Full Dashboard", "પૂરું ડેશબોર્ડ")}</button>
+    </div>
+  </section>
+  ${showFullDashboard ? `
+    <div class="cards" style="margin-bottom:13px">
+      <div class="card"><small class="sub">${t("Net Profit / Diff", "ચોખ્ખો નફો / તફાવત")}</small><h3 class="${a.profit >= 0 ? "good" : "bad"}" style="margin:6px 0 0">${fmt2(a.profit)}</h3></div>
+      <div class="card"><small class="sub">${t("Client Receivables", "ગ્રાહક પાસેથી લેવાના")}</small><h3 style="margin:6px 0 0">${fmt2(a.receivable)}</h3></div>
+      <div class="card"><small class="sub">${t("Supplier Payables", "વેપારીને આપવાના")}</small><h3 style="margin:6px 0 0">${fmt2(a.payable)}</h3></div>
+      <div class="card" style="cursor:pointer" onclick="go('loans')"><small class="sub">${t("Loans / Usina", "લોન / ઉછીના ખાતાં")}</small><h3 style="margin:6px 0 0">${(db.loans||[]).length}</h3></div>
+    </div>
+    <section class="panel">
+      <div class="pagehead"><h2>${t("Recent Entries", "તાજેતરની એન્ટ્રીઓ")}</h2><button class="secondary sm" onclick="go('accounts')">${t("View All", "બધું જુઓ")}</button></div>
+      ${renderEntryTable(recent, false)}
+    </section>
+  ` : ""}`;
+}
+
+function openErpMenu() {
+  const tiles = [
+    ["accounts", "⇄", t("Day Book (Rojmel)", "રોજમેળ")],
+    ["ledger", "📒", t("Party Ledger", "ખાતાવહી")],
+    ["labour", "👷", t("Labour & Payslip", "મજૂર અને પગાર")],
+    ["sites", "🏗️", t("Site Hisab", "સાઇટ હિસાબ")],
+    ["materials", "🧱", t("Materials & Stock", "માલસામાન")],
+    ["clients", "🧾", t("Clients & Billing", "ગ્રાહક બિલ")],
+    ["loans", "💳", t("Loans & Usina", "લોન અને ઉછીના")],
+    ["cashbank", "🏦", t("Cash & Bank", "રોકડ અને બેંક")],
+    ["reports", "📊", t("Monthly / Yearly Report", "રિપોર્ટ")],
+    ["documents", "📄", t("Letter Pad", "લેટરપેડ")],
+    ["masters", "🗂", t("Party / Site Master", "નામ / સાઇટ માસ્ટર")],
+    ["settings", "⚙️", t("Settings & Backup", "સેટિંગ્સ અને બેકઅપ")],
+    ["backup", "💾", t("Today's Backup", "આજનો બેકઅપ")]
+  ];
+  modal(t("Digital ERP Menu", "ડિજિટલ ERP મેનુ"), `<div class="erp-grid">${tiles.map(([k, ic, lbl]) =>
+    `<button class="erp-tile" onclick="closeModal();${k === "backup" ? "backup()" : "go('" + k + "')"}"><span>${ic}</span>${lbl}</button>`
+  ).join("")}</div>`);
+}
+
+/* ==================== 2. ROJMEL (FAST INLINE FORM + TABLE) ==================== */
+function getFilteredEntries() {
+  const q = (fEntry.q || "").trim().toLowerCase();
+  return [...db.entries].filter(e =>
+    (!fEntry.from || e.date >= fEntry.from) &&
+    (!fEntry.to || e.date <= fEntry.to) &&
+    (!fEntry.site || e.site === fEntry.site) &&
+    (!fEntry.type || e.type === fEntry.type) &&
+    (!q || [e.party, e.details, e.category, e.site, e.mode].join(" ").toLowerCase().includes(q))
+  ).sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.created || "").localeCompare(a.created || ""));
+}
+
+function renderEntryTable(rows, withActions = true) {
+  if (!rows.length) return `<div class="empty">${t("No transactions found.", "કોઈ એન્ટ્રી મળી નથી.")}</div>`;
+  const inc = sum(rows.filter(r => r.type === "Income"), r => r.amount);
+  const exp = sum(rows.filter(r => r.type === "Expense"), r => r.amount);
+  return `<div class="tablewrap"><table>
+    <thead><tr>
+      <th>${t("Date", "તારીખ")}</th><th>${t("Site", "સાઇટ")}</th><th>${t("Party", "નામ")}</th>
+      <th>${t("Details", "વિગત")}</th><th>${t("Mode", "માધ્યમ")}</th>
+      <th class="num">${t("Udhar", "ઉધાર")}</th><th class="num">${t("Jama", "જમા")}</th>
+      ${withActions ? `<th class="no-print">${t("Action", "ક્રિયા")}</th>` : ""}
+    </tr></thead>
+    <tbody>${rows.map(e => `<tr>
+      <td>${esc(e.date)}</td><td>${esc(resolveSiteName(e.site) || "—")}</td>
+      <td><b>${esc(e.party)}</b><div class="sub">${esc(e.category || "")}</div></td>
+      <td>${esc(e.details || "—")}</td><td><span class="pill">${esc(e.mode)}</span></td>
+      <td class="num bad">${e.type === "Expense" ? fmt2(e.amount) : "—"}</td>
+      <td class="num good">${e.type === "Income" ? fmt2(e.amount) : "—"}</td>
+      ${withActions ? `<td class="no-print" style="white-space:nowrap">
+        <button class="amber sm" onclick="startInlineEdit('${e.id}')">${t("Edit", "એડિટ")}</button>
+        <button class="danger sm" onclick="deleteEntry('${e.id}')">${t("Del", "ડિલીટ")}</button>
+      </td>` : ""}
+    </tr>`).join("")}</tbody>
+    <tfoot><tr>
+      <td colspan="5">${t("Total", "કુલ")} (${rows.length})</td>
+      <td class="num bad">${fmt2(exp)}</td><td class="num good">${fmt2(inc)}</td>
+      ${withActions ? `<td class="no-print"></td>` : ""}
+    </tr></tfoot>
+  </table></div>`;
+}
+
+function viewAccounts() {
+  const rows = getFilteredEntries();
+  const editItem = inlineEditId ? db.entries.find(e => e.id === inlineEditId) : null;
+  return head(
+    t("Day Book (Rojmel)", "રોજમેળ (Day Book)"),
+    t("Fast inline entry, Edit/Delete, Filters & Export", "ઝડપી સીધી એન્ટ્રી, એડિટ, ફિલ્ટર અને રિપોર્ટ"),
+    `<button class="secondary sm" onclick="exportEntriesCSV()">Excel</button>
+     <button class="secondary sm" onclick="shareEntriesWA()">WhatsApp</button>
+     <button class="secondary sm" onclick="window.print()">Print</button>`
+  ) + `
+  <section class="panel no-print">
+    <h3 style="margin:0 0 10px">${editItem ? t("Edit Rojmel Entry", "રોજમેળ એન્ટ્રી સુધારો") : t("New Rojmel Entry", "નવી રોજમેળ એન્ટ્રી")}</h3>
+    <form id="inlineEntryForm" class="formgrid4">
+      <div class="field"><label>${t("Date *", "તારીખ *")}</label><input name="date" type="date" value="${esc(editItem ? editItem.date : getWorkDate())}" required></div>
+      <div class="field"><label>${t("Site", "સાઇટ")}</label><select name="site"><option value="">સામાન્ય (General)</option>${db.sites.map(s => `<option value="${esc(s.name)}" ${editItem && editItem.site === s.name ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>${t("Category", "ખાતાનો પ્રકાર")}</label><select name="category">${db.categories.map(c => `<option ${editItem && editItem.category === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+      <div class="field"><label>${t("Party *", "ખાતાનું નામ *")}</label><input name="party" list="partyDatalist" value="${esc(editItem ? editItem.party : "")}" required placeholder="${t("Type or pick name", "નામ લખો / પસંદ કરો")}"></div>
+      <div class="field"><label>${t("Type", "પ્રકાર")}</label><select name="type">
+        <option value="Income" ${editItem && editItem.type === "Income" ? "selected" : ""}>${t("Income (Jama)", "જમા / આવક")}</option>
+        <option value="Expense" ${!editItem || editItem.type === "Expense" ? "selected" : ""}>${t("Expense (Udhar)", "ઉધાર / ખર્ચ")}</option>
+      </select></div>
+      <div class="field"><label>${t("Amount (₹) *", "રકમ (₹) *")}</label><input name="amount" type="number" min="0.01" step="0.01" value="${editItem ? editItem.amount : ""}" required placeholder="0.00"></div>
+      <div class="field"><label>${t("Mode", "માધ્યમ")}</label><select name="mode">${["Cash", "Bank", "UPI", "Cheque"].map(m => `<option value="${m}" ${editItem && editItem.mode === m ? "selected" : ""}>${m}</option>`).join("")}</select></div>
+      <div class="field"><label>${t("Details", "વિગત")}</label><input name="details" value="${esc(editItem ? editItem.details : "")}" placeholder="${t("Note / Bill no.", "કામની વિગત")}"></div>
+      <div class="field full actions" style="margin-top:4px">
+        <button type="submit">${editItem ? t("Update Entry", "🔄 સુધારો સેવ કરો") : t("Save Entry", "✓ એન્ટ્રી સેવ કરો")}</button>
+        <button type="button" class="secondary" onclick="inlineEditId='';render()">${t("Clear", "સાફ કરો")}</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar no-print">
+      <div class="field"><label>${t("From", "તારીખથી")}</label><input type="date" value="${esc(fEntry.from)}" onchange="fEntry.from=this.value;render()"></div>
+      <div class="field"><label>${t("To", "તારીખ સુધી")}</label><input type="date" value="${esc(fEntry.to)}" onchange="fEntry.to=this.value;render()"></div>
+      <div class="field"><label>${t("Site", "સાઇટ")}</label><select onchange="fEntry.site=this.value;render()"><option value="">${t("All Sites", "બધી સાઇટ")}</option>${db.sites.map(s => `<option value="${esc(s.name)}" ${fEntry.site === s.name ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>${t("Search", "શોધો")}</label><input id="rojmelSearch" placeholder="${t("Name / details", "નામ / વિગત")}" value="${esc(fEntry.q)}" oninput="fEntry.q=this.value;document.getElementById('entryTblWrap').innerHTML=renderEntryTable(getFilteredEntries(),true)"></div>
+      <button class="secondary sm" onclick="fEntry={from:'',to:'',site:'',type:'',q:''};render()">${t("Reset", "રીસેટ")}</button>
+    </div>
+    <div id="entryTblWrap">${renderEntryTable(rows, true)}</div>
+  </section>`;
+}
+
+function bindInlineEntryForm() {
+  const form = document.getElementById("inlineEntryForm"); if (!form) return;
+  enableEnterNav("inlineEntryForm");
+  form.onsubmit = ev => {
+    ev.preventDefault();
+    const f = new FormData(ev.target), party = (f.get("party") || "").trim(), amount = num(f.get("amount"));
+    if (!party || amount <= 0) { toast(t("Enter valid name and amount", "સાચું નામ અને રકમ લખો")); return; }
+    ensureParty(party, f.get("category"));
+    const payload = { date: f.get("date"), type: f.get("type"), category: f.get("category"), party, amount, mode: f.get("mode"), site: f.get("site"), details: (f.get("details") || "").trim() };
+    if (inlineEditId) {
+      const item = db.entries.find(e => e.id === inlineEditId);
+      if (item) Object.assign(item, payload);
+      inlineEditId = ""; toast(t("Entry updated", "એન્ટ્રી સુધારાઈ ગઈ"));
+    } else {
+      db.entries.push({ id: genId(), ...payload, source: "manual", created: new Date().toISOString() });
+      toast(t("Entry saved", "એન્ટ્રી સેવ થઈ"));
+    }
+    save(); render();
+  };
+}
+
+function startInlineEdit(eid) {
+  inlineEditId = eid;
+  if (page !== "accounts") go("accounts"); else render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openEntryModal(defaultType = "Expense") {
+  modal(defaultType === "Income" ? t("New Receipt (Jama)", "નવી જમા / આવક એન્ટ્રી") : t("New Payment (Udhar)", "નવી ઉધાર / ખર્ચ એન્ટ્રી"), `<form id="modalEntryForm" class="formgrid">
+    <div class="field"><label>${t("Date *", "તારીખ *")}</label><input name="date" type="date" value="${getWorkDate()}" required></div>
+    <div class="field"><label>${t("Type", "પ્રકાર")}</label><select name="type">
+      <option value="Income" ${defaultType === "Income" ? "selected" : ""}>${t("Income (Jama)", "જમા / આવક")}</option>
+      <option value="Expense" ${defaultType === "Expense" ? "selected" : ""}>${t("Expense (Udhar)", "ઉધાર / ખર્ચ")}</option>
+    </select></div>
+    <div class="field"><label>${t("Category", "ખાતાનો પ્રકાર")}</label><select name="category">${db.categories.map(c => `<option>${esc(c)}</option>`).join("")}</select></div>
+    <div class="field"><label>${t("Party *", "ખાતાનું નામ *")}</label><input name="party" list="partyDatalist" required></div>
+    <div class="field"><label>${t("Amount (₹) *", "રકમ (₹) *")}</label><input name="amount" type="number" min="0.01" step="0.01" required></div>
+    <div class="field"><label>${t("Mode", "માધ્યમ")}</label><select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div>
+    <div class="field"><label>${t("Site", "સાઇટ")}</label><select name="site"><option value="">સામાન્ય (General)</option>${db.sites.map(s => `<option>${esc(s.name)}</option>`).join("")}</select></div>
+    <div class="field"><label>${t("Details", "વિગત")}</label><input name="details"></div>
+    <div class="field full"><button type="submit">${t("Save Entry", "✓ એન્ટ્રી સેવ કરો")}</button></div>
+  </form>`);
+  enableEnterNav("modalEntryForm");
+  document.getElementById("modalEntryForm").onsubmit = ev => {
+    ev.preventDefault();
+    const f = new FormData(ev.target), party = (f.get("party") || "").trim(), amount = num(f.get("amount"));
+    if (!party || amount <= 0) return;
+    ensureParty(party, f.get("category"));
+    db.entries.push({ id: genId(), date: f.get("date"), type: f.get("type"), category: f.get("category"), party, amount, mode: f.get("mode"), site: f.get("site"), details: (f.get("details") || "").trim(), source: "manual", created: new Date().toISOString() });
+    save(); closeModal(); render(); toast(t("Entry saved", "એન્ટ્રી સેવ થઈ"));
+  };
+}
+
+function deleteEntry(eid) {
+  if (!confirm(t("Delete this entry permanently?", "આ એન્ટ્રી કાયમી ડિલીટ કરવી છે?"))) return;
+  db.entries = db.entries.filter(e => e.id !== eid);
+  if (inlineEditId === eid) inlineEditId = "";
+  save(); render(); toast(t("Entry deleted", "એન્ટ્રી ડિલીટ થઈ"));
+}
+
+/* ==================== 3. PARTY LEDGER ==================== */
+function getLedgerRows() {
+  const name = (fLedger.party || "").trim(); if (!name) return [];
+  const arr = db.entries.filter(e => e.party.toLowerCase() === name.toLowerCase() && (!fLedger.from || e.date >= fLedger.from) && (!fLedger.to || e.date <= fLedger.to))
+    .sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.created || "").localeCompare(b.created || ""));
+  let bal = 0;
+  return arr.map(e => { bal += (e.type === "Income" ? e.amount : -e.amount); return { ...e, balance: bal }; });
+}
+function viewLedger() {
+  const rows = getLedgerRows(), inc = sum(rows.filter(r => r.type === "Income"), r => r.amount), exp = sum(rows.filter(r => r.type === "Expense"), r => r.amount);
+  const finalBal = rows.length ? rows[rows.length - 1].balance : 0;
+  const pMap = {};
+  db.entries.forEach(e => { const k = e.party || "Other"; if (!pMap[k]) pMap[k] = { inc: 0, exp: 0 }; if (e.type === "Income") pMap[k].inc += num(e.amount); else pMap[k].exp += num(e.amount); });
+  const summaryRows = Object.entries(pMap).sort((a, b) => a[0].localeCompare(b[0]));
+
+  return head(t("Party Ledger (Khatavahi)", "ખાતાવહી (Party Ledger)"), t("Running balance statement, Excel & WhatsApp", "ચાલુ બેલેન્સ સાથે ખાતાવહી"), `<button class="secondary sm" onclick="exportLedgerCSV()">Excel</button><button class="secondary sm" onclick="shareLedgerWA()">WhatsApp</button><button class="secondary sm" onclick="window.print()">Print</button>`) + `
+  <section class="panel">
+    <div class="toolbar no-print">
+      <div class="field" style="max-width:250px"><label>${t("Party Name", "ખાતાનું નામ")}</label><input list="partyDatalist" id="ledgerPartyIn" value="${esc(fLedger.party)}" onchange="fLedger.party=this.value;render()"></div>
+      <div class="field"><label>${t("From", "તારીખથી")}</label><input type="date" value="${esc(fLedger.from)}" onchange="fLedger.from=this.value;render()"></div>
+      <div class="field"><label>${t("To", "તારીખ સુધી")}</label><input type="date" value="${esc(fLedger.to)}" onchange="fLedger.to=this.value;render()"></div>
+      <button class="sm" onclick="fLedger.party=document.getElementById('ledgerPartyIn').value;render()">${t("View", "જુઓ")}</button>
+      <button class="secondary sm" onclick="fLedger={party:'',from:'',to:''};render()">${t("Clear", "સાફ")}</button>
+    </div>
+    ${fLedger.party ? `<h3>${esc(fLedger.party)} — ${t("Balance", "અંતિમ સિલક")}: <span class="${finalBal >= 0 ? "good" : "bad"}">${fmt2(finalBal)}</span></h3>
+      ${rows.length ? `<div class="tablewrap"><table><thead><tr><th>${t("Date", "તારીખ")}</th><th>${t("Site", "સાઇટ")}</th><th>${t("Details", "વિગત")}</th><th>${t("Mode", "માધ્યમ")}</th><th class="num">${t("Jama", "જમા")}</th><th class="num">${t("Udhar", "ઉધાર")}</th><th class="num">${t("Balance", "ચાલુ બેલેન્સ")}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(resolveSiteName(r.site) || "—")}</td><td>${esc(r.details || r.category)}</td><td>${esc(r.mode)}</td><td class="num good">${r.type === "Income" ? fmt2(r.amount) : "—"}</td><td class="num bad">${r.type === "Expense" ? fmt2(r.amount) : "—"}</td><td class="num"><b>${fmt2(r.balance)}</b></td></tr>`).join("")}</tbody>
+      <tfoot><tr><td colspan="4">${t("Total", "કુલ")}</td><td class="num good">${fmt2(inc)}</td><td class="num bad">${fmt2(exp)}</td><td class="num">${fmt2(finalBal)}</td></tr></tfoot></table></div>` : `<div class="empty">${t("No entries found.", "એન્ટ્રી નથી.")}</div>`}` : `<div class="sub">${t("Click any party below to open ledger.", "ખાતાવહી જોવા નીચેના કોઈપણ નામ પર ક્લિક કરો.")}</div>`}
+  </section>
+  <section class="panel no-print">
+    <h3 style="margin:0 0 10px">${t("All Party Balances", "બધા ખાતાની સિલક")}</h3>
+    ${summaryRows.length ? `<div class="tablewrap"><table><thead><tr><th>${t("Party", "નામ")}</th><th class="num">${t("Jama", "જમા")}</th><th class="num">${t("Udhar", "ઉધાર")}</th><th class="num">${t("Net", "ચોખ્ખું")}</th></tr></thead>
+    <tbody>${summaryRows.map(([k, v]) => `<tr style="cursor:pointer" onclick="fLedger.party='${esc(k).replace(/'/g, "\\'")}';render()"><td><b>${esc(k)}</b></td><td class="num good">${fmt2(v.inc)}</td><td class="num bad">${fmt2(v.exp)}</td><td class="num"><b>${fmt2(v.inc - v.exp)}</b></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">${t("No ledger data.", "ખાતાવહી નથી.")}</div>`}
+  </section>`;
+}
+
+/* ==================== 4. LABOUR & PAYSLIP ==================== */
+function getWorkerStats(w, monthPrefix = "") {
+  const rows = db.attendance.filter(a => a.workerId === w.id && (!monthPrefix || (a.date || "").startsWith(monthPrefix)));
+  const days = sum(rows, a => a.days), ot = sum(rows, a => a.ot), attAdv = sum(rows, a => a.advance);
+  const rojmelAdv = sum(db.entries.filter(e => e.type === "Expense" && e.source !== "attendance" && e.party.toLowerCase() === w.name.toLowerCase() && (!monthPrefix || (e.date || "").startsWith(monthPrefix))), e => e.amount);
+  const gross = days * num(w.rate) + ot, totalAdv = attAdv + rojmelAdv;
+  return { rows, days, ot, attAdv, rojmelAdv, totalAdv, gross, net: gross - totalAdv };
+}
+function loadAttDraftForDate() {
+  attDraft = {};
+  db.workers.forEach(w => {
+    const existing = db.attendance.find(a => a.workerId === w.id && a.date === attSheet.date);
+    if (!existing) {
+      // Default to Absent (0) on open so accidental extra attendance is never recorded
+      attDraft[w.id] = { days: 0, ot: 0, advance: 0 };
+    }
+  });
+}
+
+function setAttDay(wid, val) {
+  if (!attDraft[wid]) attDraft[wid] = { days: val, ot: 0, advance: 0 };
+  attDraft[wid].days = val;
+  renderAttSheetRows();
+}
+
+function setAllAtt(val) {
+  db.workers.forEach(w => {
+    const existing = db.attendance.find(a => a.workerId === w.id && a.date === attSheet.date);
+    if (!existing) {
+      if (!attDraft[w.id]) attDraft[w.id] = { days: val, ot: 0, advance: 0 };
+      else attDraft[w.id].days = val;
+    }
+  });
+  renderAttSheetRows();
+}
+
+function saveSingleWorkerAtt(wid) {
+  const w = db.workers.find(x => x.id === wid);
+  if (!w) return;
+  const d = attDraft[wid] || { days: 0, ot: 0, advance: 0 };
+  const date = attSheet.date || getWorkDate();
+  const site = attSheet.site || "";
+  const adv = num(d.advance);
+  const ot = num(d.ot);
+  const days = num(d.days);
+
+  const existingIdx = db.attendance.findIndex(a => a.workerId === w.id && a.date === date);
+  const attId = existingIdx !== -1 ? db.attendance[existingIdx].id : genId();
+  const record = {
+    id: attId, date, workerId: w.id, workerName: w.name,
+    days, ot, advance: adv, site, details: "",
+    postedToRojmel: adv > 0
+  };
+  if (existingIdx !== -1) db.attendance[existingIdx] = record;
+  else db.attendance.push(record);
+
+  // Automatically record Upad in Rojmel (synced cleanly without duplicates)
+  db.entries = db.entries.filter(e => e.refId !== attId);
+  if (adv > 0) {
+    db.entries.push({
+      id: genId(), date, type: "Expense", category: "કારીગર / મજૂર",
+      party: w.name, amount: adv, mode: "Cash", site,
+      details: "મજૂર ઉપાડ (હાજરી)", source: "attendance", refId: attId,
+      created: new Date().toISOString()
+    });
+  }
+  delete attDraft[wid];
+  save();
+  render();
+  const stLbl = days === 1 ? "P" : (days === 0.5 ? "H" : "A");
+  toast(t(`${w.name} saved (${stLbl})${adv > 0 ? " + Upad in Rojmel" : ""}`, `${w.name} ની હાજરી (${stLbl}) સેવ થઈ${adv > 0 ? " અને ઉપાડ રોજમેળમાં નોંધાયો" : ""}!`));
+}
+
+function saveBulkAttendance() {
+  const pendingWorkers = db.workers.filter(w => !db.attendance.some(a => a.workerId === w.id && a.date === attSheet.date));
+  if (!pendingWorkers.length) { toast(t("All workers are already marked for this date.", "આ તારીખે બધા મજૂરોની હાજરી પૂરાઈ ગઈ છે.")); return; }
+  const date = attSheet.date || getWorkDate();
+  const site = attSheet.site || "";
+  let count = 0;
+  pendingWorkers.forEach(w => {
+    const d = attDraft[w.id] || { days: 0, ot: 0, advance: 0 };
+    const adv = num(d.advance);
+    const attId = genId();
+    db.attendance.push({
+      id: attId, date, workerId: w.id, workerName: w.name,
+      days: num(d.days), ot: num(d.ot), advance: adv,
+      site, details: "", postedToRojmel: adv > 0
+    });
+    if (adv > 0) {
+      db.entries.push({
+        id: genId(), date, type: "Expense", category: "કારીગર / મજૂર",
+        party: w.name, amount: adv, mode: "Cash", site,
+        details: "મજૂર ઉપાડ (હાજરી)", source: "attendance", refId: attId,
+        created: new Date().toISOString()
+      });
+    }
+    count++;
+  });
+  save();
+  render();
+  toast(t(`Saved attendance for ${count} pending workers!`, `${count} બાકી મજૂરોની હાજરી સેવ થઈ ગઈ!`));
+}
+
+function editCompletedAtt(aid) {
+  const rec = db.attendance.find(a => a.id === aid);
+  if (!rec) return;
+  // Move back to pending box with its values pre-filled for quick editing
+  db.attendance = db.attendance.filter(a => a.id !== aid);
+  db.entries = db.entries.filter(e => e.refId !== aid);
+  save();
+  render();
+  attDraft[rec.workerId] = { days: num(rec.days), ot: num(rec.ot), advance: num(rec.advance) };
+  renderAttSheetRows();
+  toast(t("Moved back to pending box for editing.", "સુધારા માટે ઉપરના બાકી બોક્સમાં લાવવામાં આવ્યું."));
+}
+
+function renderAttSheetRows() {
+  const wrap = document.getElementById("attSheetRows");
+  const doneWrap = document.getElementById("attDoneRows");
+  const pendingBadge = document.getElementById("attPendingCount");
+  const doneBadge = document.getElementById("attDoneCount");
+  if (!wrap || !doneWrap) return;
+
+  if (!db.workers.length) {
+    wrap.innerHTML = `<div class="empty">${t("Add workers first to mark attendance.", "હાજરી ભરવા માટે પહેલા મજૂર ઉમેરો.")}</div>`;
+    doneWrap.innerHTML = `<div class="empty">${t("No attendance marked yet.", "હજુ કોઈ હાજરી પૂરાઈ નથી.")}</div>`;
+    if (pendingBadge) pendingBadge.textContent = "0";
+    if (doneBadge) doneBadge.textContent = "0";
+    return;
+  }
+
+  const doneForDate = db.attendance.filter(a => a.date === attSheet.date);
+  const doneWorkerIds = new Set(doneForDate.map(a => a.workerId));
+  const pendingWorkers = db.workers.filter(w => !doneWorkerIds.has(w.id));
+
+  if (pendingBadge) pendingBadge.textContent = String(pendingWorkers.length);
+  if (doneBadge) doneBadge.textContent = String(doneForDate.length);
+
+  if (!pendingWorkers.length) {
+    wrap.innerHTML = `<div class="empty good">✅ ${t("All workers' attendance completed for this date!", "આ તારીખના બધા મજૂરોની હાજરી પૂરાઈ ગઈ છે!")}</div>`;
+  } else {
+    wrap.innerHTML = pendingWorkers.map(w => {
+      if (!attDraft[w.id]) attDraft[w.id] = { days: 0, ot: 0, advance: 0 };
+      const d = attDraft[w.id];
+      return `<div class="att-sheet-row">
+        <div>
+          <b>${esc(w.name)}</b>
+          <div class="sub">${esc(w.work || "મજૂર")} • ${fmt(w.rate)}/${t("day", "દિવસ")}</div>
+        </div>
+        <div class="att-toggle">
+          <button type="button" class="att-btn ${d.days === 1 ? "on-p" : ""}" onclick="setAttDay('${w.id}',1)">P</button>
+          <button type="button" class="att-btn ${d.days === 0.5 ? "on-h" : ""}" onclick="setAttDay('${w.id}',0.5)">H</button>
+          <button type="button" class="att-btn ${d.days === 0 ? "on-a" : ""}" onclick="setAttDay('${w.id}',0)">A</button>
+        </div>
+        <input type="number" class="att-mini-in" min="0" step="1" placeholder="OT ₹" value="${d.ot || ""}" oninput="attDraft['${w.id}'].ot=num(this.value)">
+        <input type="number" class="att-mini-in" min="0" step="1" placeholder="${t("Upad ₹", "ઉપાડ ₹")}" value="${d.advance || ""}" oninput="attDraft['${w.id}'].advance=num(this.value)">
+        <button type="button" class="green-pill sm att-save-one" onclick="saveSingleWorkerAtt('${w.id}')">✓ ${t("Save", "સેવ")}</button>
+      </div>`;
+    }).join("");
+  }
+
+  if (!doneForDate.length) {
+    doneWrap.innerHTML = `<div class="empty">${t("Marked workers will automatically move here.", "જે મજૂરની હાજરી પૂરાશે તે આપમેળે અહીં નીચે આવી જશે.")}</div>`;
+  } else {
+    doneWrap.innerHTML = doneForDate.map(a => {
+      const cls = a.days === 1 ? "badge-p" : (a.days === 0.5 ? "badge-h" : "badge-a");
+      const lbl = a.days === 1 ? "P (હાજર)" : (a.days === 0.5 ? "H (અડધો)" : "A (રજા)");
+      return `<div class="att-done-row">
+        <div>
+          <b>${esc(a.workerName)}</b>
+          <div class="sub">${esc(a.site || "સામાન્ય")}</div>
+        </div>
+        <div><span class="${cls}">${lbl}</span></div>
+        <div style="text-align:right;font-size:12.5px">${a.ot ? "OT: " + fmt(a.ot) : "—"}</div>
+        <div style="text-align:right;font-size:12.5px" class="${a.advance ? "bad" : ""}">${a.advance ? "ઉપાડ: " + fmt(a.advance) : "—"}</div>
+        <div style="white-space:nowrap">
+          <button type="button" class="amber sm" onclick="editCompletedAtt('${a.id}')">✎</button>
+          <button type="button" class="danger sm" onclick="deleteAttendance('${a.id}')">✕</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+}
+
+function viewLabour() {
+  loadAttDraftForDate();
+  setTimeout(renderAttSheetRows, 0);
+  return head(
+    t("Labour, Attendance & Payslip", "મજૂર હાજરી અને પગાર સ્લિપ"),
+    t("Defaults to A (Absent). Marked workers move to the completed box & Upad auto-posts to Rojmel.", "ખૂલતાની સાથે A (રજા) પર રહેશે. હાજરી પૂરાતાં જ નીચેના બોક્સમાં જશે અને ઉપાડ રોજમેળમાં આપમેળે નોંધાશે."),
+    `<button class="sm" onclick="openWorker()">＋ ${t("Add Worker", "મજૂર ઉમેરો")}</button>
+     <button class="secondary sm" onclick="openSalaryModal()">🧾 ${t("Salary Sheet", "માસિક પગાર પત્રક")}</button>`
+  ) + `
+  <!-- BOX 1: PENDING ATTENDANCE FOR SELECTED DATE -->
+  <section class="panel no-print">
+    <div class="pagehead" style="margin-bottom:10px">
+      <h2 style="font-size:16px">⏳ ${t("Pending Attendance", "બાકી હાજરી")} (<span id="attPendingCount">0</span>)</h2>
+      <div class="actions">
+        <button type="button" class="secondary sm" onclick="setAllAtt(1)">✓ ${t("All P", "બધા P")}</button>
+        <button type="button" class="secondary sm" onclick="setAllAtt(0)">✕ ${t("All A", "બધા A")}</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="field"><label>${t("Date", "તારીખ")}</label><input type="date" value="${esc(attSheet.date)}" onchange="attSheet.date=this.value;render()"></div>
+      <div class="field"><label>${t("Site", "સાઇટ")}</label><select onchange="attSheet.site=this.value"><option value="">સામાન્ય (General)</option>${db.sites.map(s => `<option value="${esc(s.name)}" ${attSheet.site === s.name ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:11px;overflow:hidden">
+      <div class="att-sheet-row" style="background:var(--soft);font-size:11.5px;color:var(--muted);font-weight:600">
+        <div>${t("Worker", "મજૂર")}</div>
+        <div>P / H / A</div>
+        <div style="text-align:right">OT (₹)</div>
+        <div style="text-align:right">${t("Upad (₹)", "ઉપાડ (₹)")}</div>
+        <div>${t("Save", "સેવ")}</div>
+      </div>
+      <div id="attSheetRows"></div>
+    </div>
+    <div class="actions" style="margin-top:11px">
+      <button class="green-pill" onclick="saveBulkAttendance()">✓ ${t("Save All Remaining", "બધા બાકી એકસાથે સેવ કરો")}</button>
+      <span class="sub">💡 ${t("Upad is automatically added to Rojmel.", "ઉપાડ લખશો તો રોજમેળમાં આપમેળે નોંધાઈ જશે.")}</span>
+    </div>
+  </section>
+
+  <!-- BOX 2: COMPLETED ATTENDANCE FOR SELECTED DATE -->
+  <section class="panel no-print">
+    <div class="pagehead" style="margin-bottom:10px">
+      <h2 style="font-size:16px">✅ ${t("Completed Attendance", "આજની પૂરાયેલી હાજરી")} (${esc(attSheet.date)} • <span id="attDoneCount">0</span>)</h2>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:11px;overflow:hidden">
+      <div id="attDoneRows"></div>
+    </div>
+  </section>
+
+  <!-- WORKERS SUMMARY & PAYSLIP -->
+  <section class="panel">
+    <h3 style="margin:0 0 10px">${t("Workers Summary & Payslip", "મજૂર હિસાબ અને પગાર સ્લિપ")}</h3>
+    ${db.workers.length ? `<div class="tablewrap"><table><thead><tr><th>${t("Name", "નામ")}</th><th>${t("Work", "કામ")}</th><th class="num">${t("Rate", "દર")}</th><th class="num">${t("Days", "દિવસ")}</th><th class="num">${t("Gross", "કુલ")}</th><th class="num">${t("Upad", "ઉપાડ")}</th><th class="num">${t("Net", "બાકી")}</th><th class="no-print">${t("Action", "ક્રિયા")}</th></tr></thead>
+    <tbody>${db.workers.map(w => {
+      const st = getWorkerStats(w);
+      return `<tr><td><b>${esc(w.name)}</b><div class="sub">${esc(w.mobile || "")}</div></td><td>${esc(w.work || "—")}</td><td class="num">${fmt2(w.rate)}</td><td class="num">${st.days}</td><td class="num">${fmt2(st.gross)}</td><td class="num bad">${fmt2(st.totalAdv)}</td><td class="num ${st.net >= 0 ? "good" : "bad"}"><b>${fmt2(st.net)}</b></td><td class="no-print" style="white-space:nowrap"><button class="secondary sm" onclick="openWorkerPayslip('${w.id}')">🧾 ${t("Slip", "સ્લિપ")}</button> <button class="amber sm" onclick="openWorker('${w.id}')">${t("Edit", "એડિટ")}</button> <button class="danger sm" onclick="deleteWorker('${w.id}')">${t("Del", "ડિલીટ")}</button></td></tr>`;
+    }).join("")}</tbody></table></div>` : `<div class="empty">${t("No workers added yet.", "હજુ કોઈ મજૂર ઉમેર્યા નથી.")}</div>`}
+  </section>
+
+  <section class="panel">
+    <h3 style="margin:0 0 10px">${t("Recent Attendance History", "તાજેતરની હાજરી યાદી")}</h3>
+    ${db.attendance.length ? `<div class="tablewrap"><table><thead><tr><th>${t("Date", "તારીખ")}</th><th>${t("Worker", "મજૂર")}</th><th>${t("Status", "હાજરી")}</th><th class="num">OT</th><th class="num">${t("Upad", "ઉપાડ")}</th><th>${t("Site", "સાઇટ")}</th><th class="no-print">${t("Action", "ક્રિયા")}</th></tr></thead>
+    <tbody>${[...db.attendance].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 35).map(a => `<tr><td>${esc(a.date)}</td><td><b>${esc(a.workerName)}</b></td><td>${a.days === 1 ? "P" : (a.days === 0.5 ? "H" : "A")}</td><td class="num">${a.ot ? fmt2(a.ot) : "—"}</td><td class="num bad">${a.advance ? fmt2(a.advance) : "—"}</td><td>${esc(resolveSiteName(a.site) || "—")}</td><td class="no-print"><button class="danger sm" onclick="deleteAttendance('${a.id}')">${t("Del", "ડિલીટ")}</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">${t("No attendance.", "હાજરી નથી.")}</div>`}
+  </section>`;
+}
+function openWorker(editId = null) {
+  const item = editId ? db.workers.find(w => w.id === editId) : null;
+  modal(item ? t("Edit Worker", "મજૂર સુધારો") : t("Add Worker", "મજૂર ઉમેરો"), `<form id="workerForm" class="formgrid">
+    <div class="field"><label>${t("Name *", "નામ *")}</label><input name="name" value="${esc(item ? item.name : "")}" required></div>
+    <div class="field"><label>${t("Mobile", "મોબાઇલ")}</label><input name="mobile" value="${esc(item ? item.mobile : "")}"></div>
+    <div class="field"><label>${t("Work", "કામ")}</label><input name="work" value="${esc(item ? item.work : "")}" placeholder="કડિયા / મજૂર"></div>
+    <div class="field"><label>${t("Daily Rate (₹) *", "દૈનિક દર (₹) *")}</label><input name="rate" type="number" step="0.01" min="1" value="${item ? item.rate : ""}" required></div>
+    <div class="field full"><button type="submit">${t("Save Worker", "મજૂર સેવ કરો")}</button></div>
+  </form>`);
+  enableEnterNav("workerForm");
+  document.getElementById("workerForm").onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target), name = (f.get("name") || "").trim(); if (!name) return;
+    if (item) { const old = item.name; item.name = name; item.mobile = (f.get("mobile") || "").trim(); item.work = (f.get("work") || "").trim(); item.rate = num(f.get("rate")); if (old !== name) db.attendance.forEach(a => { if (a.workerId === item.id) a.workerName = name; }); }
+    else { db.workers.push({ id: genId(), name, mobile: (f.get("mobile") || "").trim(), work: (f.get("work") || "").trim(), rate: num(f.get("rate")) }); ensureParty(name, "કારીગર / મજૂર"); }
+    save(); closeModal(); render(); toast(t("Worker saved", "મજૂર સેવ થયો"));
+  };
+}
+function deleteWorker(wid) { if (!confirm(t("Delete worker?", "મજૂર ડિલીટ કરવા છે?"))) return; db.workers = db.workers.filter(w => w.id !== wid); save(); render(); }
+function openAttendance() {
+  if (!db.workers.length) { toast(t("Add worker first.", "પહેલા મજૂર ઉમેરો.")); return; }
+  modal(t("Daily Attendance & Upad", "દૈનિક હાજરી અને ઉપાડ"), `<form id="attForm" class="formgrid">
+    <div class="field"><label>${t("Date", "તારીખ")}</label><input name="date" type="date" value="${getWorkDate()}" required></div>
+    <div class="field"><label>${t("Worker", "મજૂર")}</label><select name="worker">${db.workers.map(w => `<option value="${w.id}">${esc(w.name)} (${fmt(w.rate)})</option>`).join("")}</select></div>
+    <div class="field"><label>${t("Attendance", "હાજરી")}</label><select name="days"><option value="0" selected>A - રજા (0)</option><option value="1">P - પૂરો દિવસ (1)</option><option value="0.5">H - અડધો દિવસ (0.5)</option></select></div>
+    <div class="field"><label>${t("OT (₹)", "ઓવરટાઇમ (₹)")}</label><input name="ot" type="number" step="0.01" min="0" value="0"></div>
+    <div class="field"><label>${t("Upad (₹)", "ઉપાડ (₹)")}</label><input name="advance" type="number" step="0.01" min="0" value="0"></div>
+    <div class="field"><label>${t("Site", "સાઇટ")}</label><select name="site"><option value="">સામાન્ય</option>${db.sites.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("")}</select></div>
+    <div class="field full"><label>${t("Note", "નોંધ")}</label><input name="details"></div>
+    <div class="field full"><label class="checkrow"><input type="checkbox" name="postRojmel" checked> ${t("Auto-record Upad in Day Book", "ઉપાડ રોજમેળમાં આપમેળે નોંધો")}</label></div>
+    <div class="field full"><button type="submit">${t("Save Attendance", "હાજરી સેવ કરો")}</button></div>
+  </form>`);
+  enableEnterNav("attForm");
+  document.getElementById("attForm").onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target), w = db.workers.find(x => x.id === f.get("worker")), date = f.get("date");
+    if (db.attendance.some(a => a.workerId === w.id && a.date === date) && !confirm(t("Already marked today. Add again?", "આ તારીખે હાજરી પહેલેથી છે. ફરી ઉમેરવી છે?"))) return;
+    const adv = num(f.get("advance")), postR = f.get("postRojmel") === "on" && adv > 0, attId = genId();
+    db.attendance.push({ id: attId, date, workerId: w.id, workerName: w.name, days: num(f.get("days")), ot: num(f.get("ot")), advance: adv, site: f.get("site"), details: (f.get("details") || "").trim(), postedToRojmel: postR });
+    if (postR) db.entries.push({ id: genId(), date, type: "Expense", category: "કારીગર / મજૂર", party: w.name, amount: adv, mode: "Cash", site: f.get("site"), details: "મજૂર ઉપાડ (હાજરી): " + (f.get("details") || ""), source: "attendance", refId: attId, created: new Date().toISOString() });
+    save(); closeModal(); render(); toast(t("Attendance saved", "હાજરી સેવ થઈ"));
+  };
+}
+function deleteAttendance(aid) { if (!confirm(t("Delete attendance?", "હાજરી ડિલીટ કરવી છે?"))) return; db.attendance = db.attendance.filter(a => a.id !== aid); db.entries = db.entries.filter(e => e.refId !== aid); save(); render(); }
+function openSalaryModal(monthVal = today().slice(0, 7)) {
+  const rowsHtml = db.workers.map(w => {
+    const st = getWorkerStats(w, monthVal);
+    return `<tr><td><b>${esc(w.name)}</b></td><td class="num">${st.days}</td><td class="num">${fmt2(w.rate)}</td><td class="num">${fmt2(st.ot)}</td><td class="num">${fmt2(st.gross)}</td><td class="num bad">${fmt2(st.totalAdv)}</td><td class="num"><b>${fmt2(st.net)}</b></td><td class="no-print"><button class="secondary sm" onclick="openWorkerPayslip('${w.id}','${esc(monthVal)}')">🧾</button></td></tr>`;
+  }).join("");
+  const totG = sum(db.workers, w => getWorkerStats(w, monthVal).gross), totA = sum(db.workers, w => getWorkerStats(w, monthVal).totalAdv);
+  modal(t("Monthly Salary Sheet", "માસિક પગાર પત્રક"), `<div class="toolbar no-print"><div class="field"><label>${t("Month", "મહિનો")}</label><input type="month" value="${esc(monthVal)}" onchange="openSalaryModal(this.value)"></div><button class="sm" onclick="window.print()">🖨️ Print</button></div>
+    <div class="slip-box"><div class="slip-head"><div><b>${esc(db.profile.name)}</b><div class="sub">${esc(db.profile.address)}</div></div><div><b>${esc(monthVal)}</b></div></div>
+    <div class="tablewrap"><table><thead><tr><th>${t("Worker", "મજૂર")}</th><th class="num">${t("Days", "દિવસ")}</th><th class="num">${t("Rate", "દર")}</th><th class="num">OT</th><th class="num">${t("Gross", "કુલ")}</th><th class="num">${t("Upad", "ઉપાડ")}</th><th class="num">${t("Net", "બાકી")}</th><th class="no-print">Slip</th></tr></thead><tbody>${rowsHtml || `<tr><td colspan="8" class="empty">No workers</td></tr>`}</tbody><tfoot><tr><td colspan="4">${t("Total", "કુલ")}</td><td class="num">${fmt2(totG)}</td><td class="num bad">${fmt2(totA)}</td><td class="num">${fmt2(totG - totA)}</td><td class="no-print"></td></tr></tfoot></table></div></div>`);
+}
+function openWorkerPayslip(wid, monthVal = today().slice(0, 7)) {
+  const w = db.workers.find(x => x.id === wid); if (!w) return;
+  const st = getWorkerStats(w, monthVal);
+  const attRows = st.rows.sort((a, b) => (a.date || "").localeCompare(b.date || "")).map(a => `<tr><td>${esc(a.date)}</td><td>${esc(resolveSiteName(a.site) || "—")}</td><td class="num">${a.days}</td><td class="num">${a.ot ? fmt2(a.ot) : "—"}</td><td class="num bad">${a.advance ? fmt2(a.advance) : "—"}</td></tr>`).join("");
+  window._lastPayslipWA = `${db.profile.name}\nપગાર સ્લિપ (${monthVal})\nમજૂર: ${w.name}\nદૈનિક દર: ${fmt2(w.rate)}\nહાજરી: ${st.days} દિવસ\nOT: ${fmt2(st.ot)}\nકુલ પગાર: ${fmt2(st.gross)}\nકુલ ઉપાડ: ${fmt2(st.totalAdv)}\nબાકી પગાર: ${fmt2(st.net)}`;
+  modal(t("Worker Payslip", "મજૂર પગાર સ્લિપ"), `<div class="toolbar no-print"><div class="field"><label>${t("Month", "મહિનો")}</label><input type="month" value="${esc(monthVal)}" onchange="openWorkerPayslip('${w.id}',this.value)"></div><button class="sm" onclick="window.print()">🖨️ Print</button><button class="secondary sm" onclick="shareWhatsApp(window._lastPayslipWA)">WhatsApp</button></div>
+    <div class="slip-box"><div class="slip-head"><div><h3 style="margin:0">${esc(db.profile.name)}</h3><div class="sub">${esc(db.profile.address)} | ${esc(db.profile.mobile)}</div></div><div style="text-align:right"><b>પગાર સ્લિપ</b><div class="sub">${esc(monthVal)}</div></div></div>
+    <div class="slip-grid"><div><b>મજૂર:</b> ${esc(w.name)}</div><div><b>કામ:</b> ${esc(w.work || "—")}</div><div><b>મોબાઇલ:</b> ${esc(w.mobile || "—")}</div><div><b>દૈનિક દર:</b> ${fmt2(w.rate)}</div></div>
+    <div class="tablewrap" style="margin-bottom:10px"><table><tbody>
+      <tr><td>કુલ હાજરી દિવસ</td><td class="num"><b>${st.days}</b></td></tr>
+      <tr><td>મૂળ પગાર</td><td class="num">${fmt2(st.days * num(w.rate))}</td></tr>
+      <tr><td>ઓવરટાઇમ (OT)</td><td class="num">${fmt2(st.ot)}</td></tr>
+      <tr><td><b>કુલ પગાર</b></td><td class="num"><b>${fmt2(st.gross)}</b></td></tr>
+      <tr><td>હાજરી ઉપાડ</td><td class="num bad">− ${fmt2(st.attAdv)}</td></tr>
+      ${st.rojmelAdv ? `<tr><td>રોજમેળ ઉપાડ</td><td class="num bad">− ${fmt2(st.rojmelAdv)}</td></tr>` : ""}
+      <tr><th>ચોખ્ખો બાકી પગાર</th><th class="num ${st.net >= 0 ? "good" : "bad"}">${fmt2(st.net)}</th></tr>
+    </tbody></table></div>
+    ${attRows ? `<div class="tablewrap"><table><thead><tr><th>તારીખ</th><th>સાઇટ</th><th class="num">દિવસ</th><th class="num">OT</th><th class="num">ઉપાડ</th></tr></thead><tbody>${attRows}</tbody></table></div>` : ""}
+    <div class="slip-sign"><span>મજૂરની સહી</span><span>માલિકની સહી (${esc(db.profile.owner)})</span></div></div>`);
+}
+
+/* ==================== 5. SITES, MATERIALS, CLIENTS, CASHBANK, REPORTS, DOCS, MASTERS, SETTINGS ==================== */
+function viewSites() {
+  const siteEntries = fSiteReport ? db.entries.filter(e => e.site === fSiteReport).sort((a, b) => (a.date || "").localeCompare(b.date || "")) : [];
+  const sInc = sum(siteEntries.filter(e => e.type === "Income"), e => e.amount), sExp = sum(siteEntries.filter(e => e.type === "Expense"), e => e.amount);
+  return head(t("Site Management", "સાઇટ હિસાબ"), t("Site-wise P&L and statements", "સાઇટ પ્રમાણે આવક, ખર્ચ અને નફો"), `<button class="sm" onclick="openSiteModal()">＋ ${t("Add Site", "નવી સાઇટ")}</button>`) + `
+  <div class="cards" style="margin-bottom:12px">${db.sites.map(s => {
+    const inc = sum(db.entries.filter(e => e.site === s.name && e.type === "Income"), e => e.amount), exp = sum(db.entries.filter(e => e.site === s.name && e.type === "Expense"), e => e.amount);
+    return `<div class="card"><div style="display:flex;justify-content:space-between"><b>${esc(s.name)}</b><span class="no-print"><button class="amber sm" onclick="openSiteModal('${s.id}')">✎</button> <button class="danger sm" onclick="deleteSite('${s.id}')">✕</button></span></div><div class="sub">${esc(s.client || "")}</div><div style="margin-top:6px;font-size:12.5px">આવક: <span class="good">${fmt(inc)}</span><br>ખર્ચ: <span class="bad">${fmt(exp)}</span><br><b>નફો: ${fmt(inc - exp)}</b></div><button class="secondary sm no-print" style="margin-top:7px;width:100%" onclick="fSiteReport='${esc(s.name).replace(/'/g, "\\'")}';render()">હિસાબ જુઓ</button></div>`;
+  }).join("") || `<div class="empty card" style="grid-column:1/-1">કોઈ સાઇટ નથી.</div>`}</div>
+  <section class="panel"><div class="toolbar no-print"><div class="field" style="max-width:240px"><label>સાઇટ પસંદ કરો</label><select onchange="fSiteReport=this.value;render()"><option value="">સાઇટ પસંદ કરો</option>${db.sites.map(s => `<option value="${esc(s.name)}" ${fSiteReport === s.name ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>${fSiteReport ? `<button class="secondary sm" onclick="exportSiteCSV()">Excel</button><button class="secondary sm" onclick="shareSiteWA()">WhatsApp</button><button class="secondary sm" onclick="window.print()">Print</button>` : ""}</div>${fSiteReport ? `<h3>${esc(fSiteReport)} — આવક: <span class="good">${fmt2(sInc)}</span> | ખર્ચ: <span class="bad">${fmt2(sExp)}</span> | ચોખ્ખું: <b>${fmt2(sInc - sExp)}</b></h3>${renderEntryTable(siteEntries, false)}` : ""}</section>`;
+}
+function openSiteModal(editId = null) {
+  const item = editId ? db.sites.find(s => s.id === editId) : null;
+  modal(item ? "સાઇટ સુધારો" : "નવી સાઇટ ઉમેરો", `<form id="siteForm" class="formgrid"><div class="field"><label>સાઇટનું નામ *</label><input name="name" value="${esc(item ? item.name : "")}" required></div><div class="field"><label>ગ્રાહક</label><input name="client" value="${esc(item ? item.client : "")}"></div><div class="field"><label>કોન્ટ્રાક્ટ રકમ</label><input name="amount" type="number" step="0.01" value="${item ? item.amount : ""}"></div><div class="field"><label>તારીખ</label><input name="date" type="date" value="${esc(item ? item.date : getWorkDate())}"></div><div class="field full"><label>સરનામું</label><textarea name="address">${esc(item ? item.address : "")}</textarea></div><div class="field full"><button type="submit">સાઇટ સેવ કરો</button></div></form>`);
+  document.getElementById("siteForm").onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target), name = (f.get("name") || "").trim(); if (!name) return;
+    if (item) { const old = item.name; item.name = name; item.client = (f.get("client") || "").trim(); item.amount = num(f.get("amount")); item.date = f.get("date"); item.address = (f.get("address") || "").trim(); if (old !== name) db.entries.forEach(en => { if (en.site === old) en.site = name; }); }
+    else { db.sites.push({ id: genId(), name, client: (f.get("client") || "").trim(), amount: num(f.get("amount")), date: f.get("date"), address: (f.get("address") || "").trim() }); }
+    save(); closeModal(); render();
+  };
+}
+function deleteSite(sid) { if (!confirm("સાઇટ દૂર કરવી છે?")) return; db.sites = db.sites.filter(s => s.id !== sid); save(); render(); }
+
+function viewMaterials() {
+  const stock = {}; db.materials.forEach(m => stock[m.name] = num(m.opening)); db.purchases.forEach(p => stock[p.material] = (stock[p.material] || 0) + num(p.qty)); (db.stockIssues || []).forEach(i => stock[i.material] = (stock[i.material] || 0) - num(i.qty));
+  const alerts = db.materials.filter(m => num(m.min) > 0 && (stock[m.name] || 0) < num(m.min));
+  return head("માલસામાન અને સ્ટોક", "સ્ટોક, વેપારી ખરીદી અને સાઇટ વપરાશ", `<button class="sm" onclick="openMaterial()">＋ માલ</button><button class="green-pill sm" onclick="openPurchase()">＋ ખરીદી</button><button class="secondary sm" onclick="openStockIssue()">− વપરાશ</button>`) +
+  (alerts.length ? `<section class="panel" style="margin-bottom:12px"><h3>⚠ ઓછા સ્ટોકનું એલર્ટ</h3>${alerts.map(m => `<div class="alert-item"><b>${esc(m.name)}</b>: ${stock[m.name] || 0} ${esc(m.unit)} (Min: ${m.min})</div>`).join("")}</section>` : "") +
+  `<div class="grid2"><section class="panel"><h3 style="margin:0 0 10px">માલનો સ્ટોક</h3>${db.materials.length ? `<div class="tablewrap"><table><thead><tr><th>માલ</th><th>એકમ</th><th class="num">સ્ટોક</th><th class="no-print">ક્રિયા</th></tr></thead><tbody>${db.materials.map(m => `<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.unit)}</td><td class="num"><b>${stock[m.name] || 0}</b></td><td class="no-print"><button class="danger sm" onclick="deleteMaterial('${m.id}')">ડિલીટ</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">માલ ઉમેર્યો નથી.</div>`}</section>
+  <section class="panel"><h3 style="margin:0 0 10px">વેપારી ખરીદી</h3>${db.purchases.length ? `<div class="tablewrap"><table><thead><tr><th>તારીખ</th><th>વેપારી</th><th>માલ</th><th class="num">કુલ</th><th class="num">બાકી</th><th class="no-print">ક્રિયા</th></tr></thead><tbody>${[...db.purchases].reverse().slice(0, 20).map(p => `<tr><td>${esc(p.date)}</td><td>${esc(p.supplier)}</td><td>${esc(p.material)} (${p.qty})</td><td class="num">${fmt(p.total)}</td><td class="num bad">${fmt(num(p.total) - num(p.paid))}</td><td class="no-print"><button class="danger sm" onclick="deletePurchase('${p.id}')">ડિલીટ</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">ખરીદી નથી.</div>`}</section></div>`;
+}
+function openMaterial() { modal("માલ ઉમેરો", `<form id="matForm" class="formgrid"><div class="field"><label>નામ *</label><input name="name" required></div><div class="field"><label>એકમ</label><select name="unit"><option>Bag</option><option>Kg</option><option>Ton</option><option>CFT</option><option>Brass</option><option>Nos</option></select></div><div class="field"><label>શરૂઆતનો સ્ટોક</label><input name="opening" type="number" step="0.01" value="0"></div><div class="field"><label>ન્યૂનતમ એલર્ટ</label><input name="min" type="number" step="0.01" value="0"></div><div class="field full"><button type="submit">સેવ કરો</button></div></form>`); document.getElementById("matForm").onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); db.materials.push({ id: genId(), name: (f.get("name") || "").trim(), unit: f.get("unit"), opening: num(f.get("opening")), min: num(f.get("min")) }); save(); closeModal(); render(); }; }
+function deleteMaterial(mid) { if (!confirm("માલ ડિલીટ કરવો છે?")) return; db.materials = db.materials.filter(m => m.id !== mid); save(); render(); }
+function openPurchase() { if (!db.materials.length) { toast("પહેલા માલ ઉમેરો"); return; } modal("માલ ખરીદી", `<form id="purForm" class="formgrid"><div class="field"><label>તારીખ</label><input name="date" type="date" value="${getWorkDate()}"></div><div class="field"><label>વેપારી *</label><input name="supplier" list="partyDatalist" required></div><div class="field"><label>માલ</label><select name="material">${db.materials.map(m => `<option>${esc(m.name)}</option>`).join("")}</select></div><div class="field"><label>જથ્થો *</label><input name="qty" type="number" step="0.01" required></div><div class="field"><label>ભાવ *</label><input name="rate" type="number" step="0.01" required></div><div class="field"><label>ચૂકવેલ (₹)</label><input name="paid" type="number" step="0.01" value="0"></div><div class="field"><label>માધ્યમ</label><select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option></select></div><div class="field"><label>સાઇટ</label><select name="site"><option value="">—</option>${db.sites.map(s => `<option>${esc(s.name)}</option>`).join("")}</select></div><div class="field full"><button type="submit">ખરીદી સેવ કરો</button></div></form>`); document.getElementById("purForm").onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), qty = num(f.get("qty")), rate = num(f.get("rate")), total = qty * rate, paid = num(f.get("paid")), pid = genId(), supplier = (f.get("supplier") || "").trim(); ensureParty(supplier, "વેપારી / સપ્લાયર"); db.purchases.push({ id: pid, date: f.get("date"), supplier, material: f.get("material"), qty, rate, total, paid, mode: f.get("mode"), site: f.get("site") }); if (paid > 0) db.entries.push({ id: genId(), date: f.get("date"), type: "Expense", category: "વેપારી / સપ્લાયર", party: supplier, amount: paid, mode: f.get("mode"), site: f.get("site"), details: `માલ ખરીદી: ${f.get("material")} (${qty})`, source: "purchase", refId: pid, created: new Date().toISOString() }); save(); closeModal(); render(); }; }
+function deletePurchase(pid) { if (!confirm("ખરીદી ડિલીટ કરવી છે?")) return; db.purchases = db.purchases.filter(p => p.id !== pid); db.entries = db.entries.filter(e => e.refId !== pid); save(); render(); }
+function openStockIssue() { if (!db.materials.length) { toast("પહેલા માલ ઉમેરો"); return; } modal("સાઇટને માલ આપો", `<form id="issueForm" class="formgrid"><div class="field"><label>તારીખ</label><input name="date" type="date" value="${getWorkDate()}"></div><div class="field"><label>માલ</label><select name="material">${db.materials.map(m => `<option>${esc(m.name)}</option>`).join("")}</select></div><div class="field"><label>જથ્થો *</label><input name="qty" type="number" step="0.01" required></div><div class="field"><label>સાઇટ</label><select name="site"><option value="">—</option>${db.sites.map(s => `<option>${esc(s.name)}</option>`).join("")}</select></div><div class="field full"><button type="submit">સેવ કરો</button></div></form>`); document.getElementById("issueForm").onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); db.stockIssues = db.stockIssues || []; db.stockIssues.push({ id: genId(), date: f.get("date"), material: f.get("material"), qty: num(f.get("qty")), site: f.get("site") }); save(); closeModal(); render(); }; }
+
+function viewClients() {
+  return head("ગ્રાહક બિલિંગ", "બિલ, મળેલ રકમ અને બાકી લેણું", `<button class="sm" onclick="openBill()">＋ નવું બિલ</button>`) +
+  `<section class="panel">${db.clientBills.length ? `<div class="tablewrap"><table><thead><tr><th>તારીખ</th><th>ગ્રાહક</th><th>સાઇટ</th><th class="num">બિલ</th><th class="num">મળેલ</th><th class="num">બાકી</th><th class="no-print">ક્રિયા</th></tr></thead><tbody>${[...db.clientBills].reverse().map(b => `<tr><td>${esc(b.date)}</td><td><b>${esc(b.client)}</b></td><td>${esc(b.site || "—")}</td><td class="num">${fmt(b.total)}</td><td class="num good">${fmt(b.received)}</td><td class="num bad"><b>${fmt(num(b.total) - num(b.received))}</b></td><td class="no-print"><button class="secondary sm" onclick="shareBillWA('${b.id}')">WA</button> <button class="danger sm" onclick="deleteBill('${b.id}')">ડિલીટ</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">કોઈ ગ્રાહક બિલ નથી.</div>`}</section>`;
+}
+function openBill() { modal("નવું ગ્રાહક બિલ", `<form id="billForm" class="formgrid"><div class="field"><label>તારીખ</label><input name="date" type="date" value="${getWorkDate()}"></div><div class="field"><label>ગ્રાહક *</label><input name="client" list="partyDatalist" required></div><div class="field"><label>સાઇટ</label><select name="site"><option value="">—</option>${db.sites.map(s => `<option>${esc(s.name)}</option>`).join("")}</select></div><div class="field"><label>બિલ રકમ *</label><input name="total" type="number" step="0.01" required></div><div class="field"><label>મળેલ રકમ</label><input name="received" type="number" step="0.01" value="0"></div><div class="field"><label>માધ્યમ</label><select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option></select></div><div class="field full"><label>વિગત</label><textarea name="details"></textarea></div><div class="field full"><button type="submit">બિલ સેવ કરો</button></div></form>`); document.getElementById("billForm").onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), client = (f.get("client") || "").trim(), total = num(f.get("total")), received = num(f.get("received")), bid = genId(); ensureParty(client, "ગ્રાહક"); db.clientBills.push({ id: bid, date: f.get("date"), client, site: f.get("site"), total, received, details: (f.get("details") || "").trim() }); if (received > 0) db.entries.push({ id: genId(), date: f.get("date"), type: "Income", category: "ગ્રાહક", party: client, amount: received, mode: f.get("mode"), site: f.get("site"), details: "ગ્રાહક બિલ જમા", source: "clientbill", refId: bid, created: new Date().toISOString() }); save(); closeModal(); render(); }; }
+function shareBillWA(bid) { const b = db.clientBills.find(x => x.id === bid); if (!b) return; shareWhatsApp(`${db.profile.name}\nગ્રાહક બિલ (${b.date})\nગ્રાહક: ${b.client}\nકુલ બિલ: ${fmt2(b.total)}\nમળેલ: ${fmt2(b.received)}\nબાકી: ${fmt2(num(b.total) - num(b.received))}`); }
+function deleteBill(bid) { if (!confirm("બિલ ડિલીટ કરવું છે?")) return; db.clientBills = db.clientBills.filter(b => b.id !== bid); db.entries = db.entries.filter(e => e.refId !== bid); save(); render(); }
+
+
+/* ==================== 5B. LOANS & USINA (લોન અને ઉછીના) ==================== */
+function getLoanSummary(loan) {
+  const txns = (db.loanTxns || []).filter(tx => tx.loanId === loan.id).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+  const principalPaid = sum(txns, tx => tx.principalPaid);
+  const interestPaid = sum(txns, tx => tx.interestPaid);
+  const remaining = Math.max(0, num(loan.principal) - principalPaid);
+  return { txns, principalPaid, interestPaid, remaining };
+}
+
+function getAllLoanTotals() {
+  let takenDue = 0, givenDue = 0, intPaid = 0, intRec = 0;
+  (db.loans || []).forEach(l => {
+    const s = getLoanSummary(l);
+    if (l.direction === "taken") {
+      takenDue += s.remaining;
+      intPaid += s.interestPaid;
+    } else {
+      givenDue += s.remaining;
+      intRec += s.interestPaid;
+    }
+  });
+  return { takenDue, givenDue, intPaid, intRec };
+}
+
+function viewLoans() {
+  const lt = getAllLoanTotals();
+  const q = (fLoan.q || "").trim().toLowerCase();
+  const list = (db.loans || []).filter(l =>
+    (!fLoan.dir || l.direction === fLoan.dir) &&
+    (!fLoan.cat || l.category === fLoan.cat) &&
+    (!q || [l.party, l.category, l.note].join(" ").toLowerCase().includes(q))
+  ).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+  const recentTxns = [...(db.loanTxns || [])].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 30);
+
+  return head(
+    t("Loans & Usina (Borrow / Lend)", "લોન અને ઉછીના ખાતાં"),
+    t("Separate principal & interest tracking for Bank, Gold & Personal Usina", "બેંક લોન, ગોલ્ડ લોન અને ઉછીનામાં મૂળ રકમ અને વ્યાજનો અલગ હિસાબ"),
+    `<button class="sm" onclick="openLoanModal()">＋ ${t("New Loan / Usina", "નવી લોન / ઉછીના")}</button>
+     <button class="secondary sm" onclick="exportLoansCSV()">Excel</button>
+     <button class="secondary sm" onclick="window.print()">Print</button>`
+  ) + `
+  <div class="cards" style="margin-bottom:13px">
+    <div class="card"><small class="sub">📤 ${t("Taken Loan Due", "લીધેલ લોન / ઉછીના બાકી")}</small><h3 class="bad" style="margin:5px 0 0">${fmt2(lt.takenDue)}</h3></div>
+    <div class="card"><small class="sub">📥 ${t("Given Usina Due", "આપેલ ઉછીના લેવાના")}</small><h3 class="good" style="margin:5px 0 0">${fmt2(lt.givenDue)}</h3></div>
+    <div class="card"><small class="sub">💸 ${t("Total Interest Paid", "કુલ ચૂકવેલ વ્યાજ")}</small><h3 class="bad" style="margin:5px 0 0">${fmt2(lt.intPaid)}</h3></div>
+    <div class="card"><small class="sub">💰 ${t("Total Interest Received", "કુલ મળેલ વ્યાજ")}</small><h3 class="good" style="margin:5px 0 0">${fmt2(lt.intRec)}</h3></div>
+  </div>
+
+  <section class="panel">
+    <div class="toolbar no-print">
+      <div class="field"><label>${t("Type", "પ્રકાર")}</label>
+        <select onchange="fLoan.dir=this.value;render()">
+          <option value="">${t("All", "બધા")}</option>
+          <option value="taken" ${fLoan.dir === "taken" ? "selected" : ""}>${t("Taken (Payable)", "લીધેલ લોન / ઉછીના")}</option>
+          <option value="given" ${fLoan.dir === "given" ? "selected" : ""}>${t("Given (Receivable)", "આપેલ ઉછીના")}</option>
+        </select>
+      </div>
+      <div class="field"><label>${t("Category", "કેટેગરી")}</label>
+        <select onchange="fLoan.cat=this.value;render()">
+          <option value="">${t("All Categories", "બધી કેટેગરી")}</option>
+          ${LOAN_CATS.map(c => `<option value="${esc(c)}" ${fLoan.cat === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field"><label>${t("Search", "શોધો")}</label>
+        <input placeholder="${t("Party / Bank / Note", "નામ / બેંક / નોંધ")}" value="${esc(fLoan.q)}" oninput="fLoan.q=this.value;render()">
+      </div>
+      <button class="secondary sm" onclick="fLoan={dir:'',cat:'',q:''};render()">${t("Reset", "રીસેટ")}</button>
+    </div>
+
+    ${list.length ? `<div class="tablewrap"><table>
+      <thead><tr>
+        <th>${t("Date", "તારીખ")}</th>
+        <th>${t("Type / Category", "પ્રકાર / કેટેગરી")}</th>
+        <th>${t("Party / Bank", "નામ / બેંક")}</th>
+        <th class="num">${t("Principal", "મૂળ રકમ")}</th>
+        <th class="num">${t("Paid/Rec", "જમા મૂળ")}</th>
+        <th class="num">${t("Remaining", "બાકી મૂળ")}</th>
+        <th class="num">${t("Interest", "વ્યાજ")}</th>
+        <th class="no-print">${t("Action", "ક્રિયા")}</th>
+      </tr></thead>
+      <tbody>${list.map(l => {
+        const s = getLoanSummary(l);
+        const dirLbl = l.direction === "taken" ? t("Taken", "લીધેલ") : t("Given", "આપેલ");
+        const pillCls = l.direction === "taken" ? "out" : "";
+        return `<tr>
+          <td>${esc(l.date)}</td>
+          <td><span class="pill ${pillCls}">${dirLbl}</span><div class="sub">${esc(l.category)}</div></td>
+          <td><b>${esc(l.party)}</b><div class="sub">${l.rate ? l.rate + "% (" + (l.rateType === "monthly" ? "માસિક" : "વાર્ષિક") + ")" : ""}${l.note ? (l.rate ? " • " : "") + esc(l.note) : ""}</div></td>
+          <td class="num">${fmt2(l.principal)}</td>
+          <td class="num">${fmt2(s.principalPaid)}</td>
+          <td class="num ${l.direction === "taken" ? "bad" : "good"}"><b>${fmt2(s.remaining)}</b></td>
+          <td class="num">${fmt2(s.interestPaid)}</td>
+          <td class="no-print" style="white-space:nowrap">
+            <button class="green-pill sm" onclick="openLoanTxnModal('${l.id}')">＋ ${t("Pay/Int", "હપ્તો/વ્યાજ")}</button>
+            <button class="secondary sm" onclick="openLoanStatement('${l.id}')">${t("View", "વિગત")}</button>
+            <button class="amber sm" onclick="openLoanModal('${l.id}')">✎</button>
+            <button class="danger sm" onclick="deleteLoan('${l.id}')">✕</button>
+          </td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table></div>` : `<div class="empty">${t("No loan or usina accounts added yet.", "હજુ કોઈ લોન કે ઉછીના ખાતું ઉમેર્યું નથી.")}</div>`}
+  </section>
+
+  <section class="panel">
+    <h3 style="margin:0 0 10px">${t("Recent Loan / Usina Payments & Interest", "તાજેતરના હપ્તા, ઉછીના જમા અને વ્યાજ")}</h3>
+    ${recentTxns.length ? `<div class="tablewrap"><table>
+      <thead><tr><th>${t("Date", "તારીખ")}</th><th>${t("Party / Bank", "નામ / બેંક")}</th><th>${t("Type", "પ્રકાર")}</th><th class="num">${t("Principal", "મૂળ રકમ")}</th><th class="num">${t("Interest", "વ્યાજ")}</th><th>${t("Mode", "માધ્યમ")}</th><th>${t("Note", "નોંધ")}</th><th class="no-print">${t("Action", "ક્રિયા")}</th></tr></thead>
+      <tbody>${recentTxns.map(tx => {
+        const l = (db.loans || []).find(x => x.id === tx.loanId);
+        return `<tr>
+          <td>${esc(tx.date)}</td>
+          <td><b>${esc(l ? l.party : "—")}</b></td>
+          <td>${l ? (l.direction === "taken" ? "ચુકવણી" : "જમા મળ્યા") : "—"}</td>
+          <td class="num">${fmt2(tx.principalPaid)}</td>
+          <td class="num">${fmt2(tx.interestPaid)}</td>
+          <td><span class="pill">${esc(tx.mode)}</span></td>
+          <td>${esc(tx.note || "—")}</td>
+          <td class="no-print"><button class="danger sm" onclick="deleteLoanTxn('${tx.id}')">${t("Del", "ડિલીટ")}</button></td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table></div>` : `<div class="empty">${t("No loan payments recorded yet.", "હજુ કોઈ હપ્તો કે વ્યાજ નોંધાયું નથી.")}</div>`}
+  </section>`;
+}
+
+function openLoanModal(editId = null) {
+  const item = editId ? (db.loans || []).find(l => l.id === editId) : null;
+  modal(item ? t("Edit Loan / Usina", "લોન / ઉછીના સુધારો") : t("Add Loan / Usina Account", "નવું લોન / ઉછીના ખાતું"), `<form id="loanForm" class="formgrid">
+    <div class="field"><label>${t("Loan / Usina Type *", "પ્રકાર *")}</label>
+      <select name="direction">
+        <option value="taken" ${!item || item.direction === "taken" ? "selected" : ""}>${t("Loan / Usina Taken (To Pay)", "લીધેલ લોન / ઉછીના લીધા (આપવાના)")}</option>
+        <option value="given" ${item && item.direction === "given" ? "selected" : ""}>${t("Usina Given (To Receive)", "આપેલ ઉછીના (લેવાના)")}</option>
+      </select>
+    </div>
+    <div class="field"><label>${t("Category", "કેટેગરી")}</label>
+      <select name="category">${LOAN_CATS.map(c => `<option value="${esc(c)}" ${item && item.category === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+    </div>
+    <div class="field"><label>${t("Bank / Person Name *", "બેંક / વ્યક્તિનું નામ *")}</label><input name="party" list="partyDatalist" value="${esc(item ? item.party : "")}" required placeholder="SBI / રમેશભાઈ / ગોલ્ડ લોન"></div>
+    <div class="field"><label>${t("Start Date *", "તારીખ *")}</label><input name="date" type="date" value="${esc(item ? item.date : getWorkDate())}" required></div>
+    <div class="field"><label>${t("Principal Amount (₹) *", "મૂળ રકમ (₹) *")}</label><input name="principal" type="number" min="1" step="0.01" value="${item ? item.principal : ""}" required></div>
+    <div class="field"><label>${t("Payment Mode", "માધ્યમ")}</label>
+      <select name="mode">${["Cash", "Bank", "UPI", "Cheque"].map(m => `<option value="${m}" ${item && item.mode === m ? "selected" : ""}>${m}</option>`).join("")}</select>
+    </div>
+    <div class="field"><label>${t("Interest Rate % (Optional)", "વ્યાજ દર % (મરજિયાત)")}</label><input name="rate" type="number" min="0" step="0.01" value="${item ? item.rate : 0}"></div>
+    <div class="field"><label>${t("Rate Period", "વ્યાજ પ્રકાર")}</label>
+      <select name="rateType">
+        <option value="monthly" ${!item || item.rateType === "monthly" ? "selected" : ""}>${t("Monthly (% per month)", "માસિક (મહિને %)")}</option>
+        <option value="yearly" ${item && item.rateType === "yearly" ? "selected" : ""}>${t("Yearly (% per year)", "વાર્ષિક (વર્ષે %)")}</option>
+      </select>
+    </div>
+    <div class="field full"><label>${t("Details / Gold Weight / Account No.", "વિગત / સોનાનું વજન / ખાતા નં.")}</label><input name="note" value="${esc(item ? item.note : "")}" placeholder="નોંધ / મુદત / ગીરો વિગત"></div>
+    ${!item ? `<div class="field full"><label class="checkrow"><input type="checkbox" name="postRojmel" checked> ${t("Record principal in Cash/Bank (Rojmel) without affecting business profit", "મૂળ રકમ રોકડ/બેંક (રોજમેળ) માં નોંધો (ધંધાના નફામાં ગણાશે નહીં)")}</label></div>` : ""}
+    <div class="field full"><button type="submit">${item ? t("Update Loan", "સુધારો સેવ કરો") : t("Save Loan / Usina", "✓ લોન / ઉછીના સેવ કરો")}</button></div>
+  </form>`);
+  enableEnterNav("loanForm");
+  document.getElementById("loanForm").onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const party = (f.get("party") || "").trim();
+    const principal = num(f.get("principal"));
+    if (!party || principal <= 0) { toast(t("Enter valid name and amount", "સાચું નામ અને રકમ લખો")); return; }
+    ensureParty(party, "લોન / ઉછીના");
+    db.loans = db.loans || [];
+    if (item) {
+      Object.assign(item, {
+        direction: f.get("direction"), category: f.get("category"), party,
+        date: f.get("date"), principal, mode: f.get("mode"),
+        rate: num(f.get("rate")), rateType: f.get("rateType"), note: (f.get("note") || "").trim()
+      });
+      toast(t("Loan updated", "લોન વિગત સુધારાઈ"));
+    } else {
+      const lid = genId();
+      const postR = f.get("postRojmel") === "on";
+      const dir = f.get("direction");
+      db.loans.push({
+        id: lid, direction: dir, category: f.get("category"), party,
+        date: f.get("date"), principal, mode: f.get("mode"),
+        rate: num(f.get("rate")), rateType: f.get("rateType"),
+        note: (f.get("note") || "").trim(), postedToRojmel: postR
+      });
+      if (postR) {
+        db.entries.push({
+          id: genId(), date: f.get("date"),
+          type: dir === "taken" ? "Income" : "Expense",
+          category: "લોન / ઉછીના (મૂળ)", party, amount: principal, mode: f.get("mode"), site: "",
+          details: (dir === "taken" ? "લોન / ઉછીના લીધા: " : "ઉછીના આપ્યા: ") + f.get("category") + (f.get("note") ? " (" + f.get("note") + ")" : ""),
+          source: "loan_principal", refId: lid, created: new Date().toISOString()
+        });
+      }
+      toast(t("Loan / Usina saved!", "લોન / ઉછીના ખાતું સેવ થઈ ગયું!"));
+    }
+    save(); closeModal(); render();
+  };
+}
+
+function openLoanTxnModal(loanId) {
+  const l = (db.loans || []).find(x => x.id === loanId);
+  if (!l) return;
+  const s = getLoanSummary(l);
+  const actionTitle = l.direction === "taken" ? t("Record Payment / Interest Paid", "હપ્તો / મૂળ / વ્યાજ ચુકવણી") : t("Record Recovery / Interest Received", "ઉછીના પરત જમા / વ્યાજ મળ્યા");
+  modal(actionTitle, `
+    <div class="sub" style="margin-bottom:10px"><b>${esc(l.party)}</b> (${esc(l.category)}) • ${t("Remaining Principal", "બાકી મૂળ રકમ")}: <b>${fmt2(s.remaining)}</b></div>
+    <form id="loanTxnForm" class="formgrid">
+      <div class="field"><label>${t("Date *", "તારીખ *")}</label><input name="date" type="date" value="${getWorkDate()}" required></div>
+      <div class="field"><label>${t("Mode", "માધ્યમ")}</label><select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div>
+      <div class="field"><label>${t("Principal Amount (₹)", "મૂળ રકમ (₹)")}</label><input name="principalPaid" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>${t("Interest Amount (₹)", "વ્યાજ રકમ (₹)")}</label><input name="interestPaid" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field full"><label>${t("Note / Receipt No.", "નોંધ / રસીદ નં.")}</label><input name="note" placeholder="હપ્તો નં. / વ્યાજ મહિનો"></div>
+      <div class="field full"><label class="checkrow"><input type="checkbox" name="postRojmel" checked> ${t("Auto-post to Rojmel (Principal & Interest separately)", "રોજમેળમાં આપમેળે નોંધો (મૂળ રકમ અને વ્યાજ અલગ-અલગ)")}</label></div>
+      <div class="field full"><button type="submit">${t("Save Payment", "✓ નોંધ સેવ કરો")}</button></div>
+    </form>
+  `);
+  enableEnterNav("loanTxnForm");
+  document.getElementById("loanTxnForm").onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const pAmt = num(f.get("principalPaid")), iAmt = num(f.get("interestPaid"));
+    if (pAmt <= 0 && iAmt <= 0) { toast(t("Enter principal or interest amount", "મૂળ રકમ અથવા વ્યાજ રકમ લખો")); return; }
+    const tid = genId(), postR = f.get("postRojmel") === "on";
+    db.loanTxns = db.loanTxns || [];
+    db.loanTxns.push({ id: tid, loanId: l.id, date: f.get("date"), principalPaid: pAmt, interestPaid: iAmt, mode: f.get("mode"), note: (f.get("note") || "").trim(), postedToRojmel: postR });
+    if (postR) {
+      const entryType = l.direction === "taken" ? "Expense" : "Income";
+      if (pAmt > 0) {
+        db.entries.push({
+          id: genId(), date: f.get("date"), type: entryType, category: "લોન / ઉછીના (મૂળ)",
+          party: l.party, amount: pAmt, mode: f.get("mode"), site: "",
+          details: (l.direction === "taken" ? "લોન મૂળ ચુકવણી: " : "ઉછીના મૂળ પરત: ") + (f.get("note") || l.category),
+          source: "loan_principal", refId: tid, created: new Date().toISOString()
+        });
+      }
+      if (iAmt > 0) {
+        db.entries.push({
+          id: genId(), date: f.get("date"), type: entryType, category: "લોન વ્યાજ",
+          party: l.party, amount: iAmt, mode: f.get("mode"), site: "",
+          details: (l.direction === "taken" ? "લોન વ્યાજ ખર્ચ: " : "ઉછીના વ્યાજ આવક: ") + (f.get("note") || l.category),
+          source: "loan_interest", refId: tid, created: new Date().toISOString()
+        });
+      }
+    }
+    save(); closeModal(); render(); toast(t("Loan transaction saved!", "હપ્તો / વ્યાજ સેવ થઈ ગયું!"));
+  };
+}
+
+function openLoanStatement(loanId) {
+  const l = (db.loans || []).find(x => x.id === loanId);
+  if (!l) return;
+  const s = getLoanSummary(l);
+  window._lastLoanWA = `${db.profile.name}\nલોન / ઉછીના હિસાબ\nનામ: ${l.party} (${l.category})\nપ્રકાર: ${l.direction === "taken" ? "લીધેલ લોન / ઉછીના" : "આપેલ ઉછીના"}\nમૂળ રકમ: ${fmt2(l.principal)}\nજમા/ચૂકવેલ મૂળ: ${fmt2(s.principalPaid)}\nબાકી મૂળ રકમ: ${fmt2(s.remaining)}\nકુલ વ્યાજ: ${fmt2(s.interestPaid)}`;
+  modal(t("Loan / Usina Statement", "લોન / ઉછીના વિગત"), `
+    <div class="toolbar no-print">
+      <button class="green-pill sm" onclick="closeModal();openLoanTxnModal('${l.id}')">＋ ${t("Add Payment", "હપ્તો / વ્યાજ ઉમેરો")}</button>
+      <button class="secondary sm" onclick="shareWhatsApp(window._lastLoanWA)">WhatsApp</button>
+      <button class="secondary sm" onclick="window.print()">🖨️ Print</button>
+    </div>
+    <div class="slip-box">
+      <div class="slip-head">
+        <div><h3 style="margin:0">${esc(l.party)}</h3><div class="sub">${esc(l.category)} • ${l.direction === "taken" ? "લીધેલ લોન / ઉછીના" : "આપેલ ઉછીના"}</div></div>
+        <div style="text-align:right"><b>${t("Start", "તારીખ")}: ${esc(l.date)}</b><div class="sub">${l.rate ? l.rate + "% (" + (l.rateType === "monthly" ? "માસિક" : "વાર્ષિક") + ")" : ""}</div></div>
+      </div>
+      <div class="slip-grid">
+        <div><b>મૂળ રકમ:</b> ${fmt2(l.principal)}</div>
+        <div><b>ચૂકવેલ / મળેલ મૂળ:</b> ${fmt2(s.principalPaid)}</div>
+        <div><b>બાકી મૂળ રકમ:</b> <b class="${l.direction === "taken" ? "bad" : "good"}">${fmt2(s.remaining)}</b></div>
+        <div><b>કુલ વ્યાજ:</b> ${fmt2(s.interestPaid)}</div>
+      </div>
+      ${l.note ? `<div class="sub" style="margin-bottom:10px"><b>નોંધ:</b> ${esc(l.note)}</div>` : ""}
+      ${s.txns.length ? `<div class="tablewrap"><table>
+        <thead><tr><th>તારીખ</th><th class="num">મૂળ રકમ</th><th class="num">વ્યાજ</th><th>માધ્યમ</th><th>નોંધ</th></tr></thead>
+        <tbody>${s.txns.map(tx => `<tr><td>${esc(tx.date)}</td><td class="num">${fmt2(tx.principalPaid)}</td><td class="num">${fmt2(tx.interestPaid)}</td><td>${esc(tx.mode)}</td><td>${esc(tx.note || "—")}</td></tr>`).join("")}</tbody>
+      </table></div>` : `<div class="empty">હજુ કોઈ હપ્તો કે વ્યાજ નોંધાયું નથી.</div>`}
+    </div>
+  `);
+}
+
+function deleteLoan(lid) {
+  if (!confirm(t("Delete this loan account, all its payments, and linked Rojmel entries?", "આ લોન / ઉછીના ખાતું, તેના બધા હપ્તા અને રોજમેળ એન્ટ્રી ડિલીટ કરવી છે?"))) return;
+  const txnIds = new Set((db.loanTxns || []).filter(tx => tx.loanId === lid).map(tx => tx.id));
+  db.loans = (db.loans || []).filter(l => l.id !== lid);
+  db.loanTxns = (db.loanTxns || []).filter(tx => tx.loanId !== lid);
+  db.entries = db.entries.filter(e => e.refId !== lid && !txnIds.has(e.refId));
+  save(); render(); toast(t("Loan account deleted", "લોન ખાતું ડિલીટ થયું"));
+}
+
+function deleteLoanTxn(tid) {
+  if (!confirm(t("Delete this loan payment and linked Rojmel entry?", "આ હપ્તો / વ્યાજ અને જોડાયેલ રોજમેળ એન્ટ્રી ડિલીટ કરવી છે?"))) return;
+  db.loanTxns = (db.loanTxns || []).filter(tx => tx.id !== tid);
+  db.entries = db.entries.filter(e => e.refId !== tid);
+  save(); render(); toast(t("Payment deleted", "નોંધ ડિલીટ થઈ"));
+}
+
+function exportLoansCSV() {
+  const rows = (db.loans || []).map(l => {
+    const s = getLoanSummary(l);
+    return [l.date, l.direction === "taken" ? "Taken (લીધેલ)" : "Given (આપેલ)", l.category, l.party, l.principal, s.principalPaid, s.remaining, s.interestPaid, l.rate || 0, l.note || "-"];
+  });
+  exportCSV("Brahmvir_Loans_Usina", ["Date", "Type", "Category", "Party/Bank", "Principal", "Principal Paid/Rec", "Remaining", "Total Interest", "Rate %", "Note"], rows);
+}
+
+function viewCashBank() {
+  const a = totals();
+  return head("રોકડ અને બેંક ખાતું", "શરૂઆતની સિલક અને વ્યવહાર મુજબ બેલેન્સ", `<button class="secondary sm" onclick="go('settings')">⚙ શરૂઆતનું બેલેન્સ</button>`) +
+  `<div class="cards" style="margin-bottom:12px"><div class="card"><small class="sub">હાલની રોકડ</small><h3>${fmt2(a.cash)}</h3></div><div class="card"><small class="sub">હાલની બેંક/UPI</small><h3>${fmt2(a.bank)}</h3></div><div class="card"><small class="sub">શરૂઆતની રોકડ</small><h3>${fmt2(db.profile.cash)}</h3></div><div class="card"><small class="sub">શરૂઆતની બેંક</small><h3>${fmt2(db.profile.bank)}</h3></div></div>
+  <section class="panel">${renderEntryTable([...db.entries].sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 30), false)}</section>`;
+}
+
+function getReportEntries() { return db.entries.filter(e => fReport.mode === "month" ? (!fReport.month || (e.date || "").startsWith(fReport.month)) : (!fReport.year || (e.date || "").startsWith(String(fReport.year)))).sort((a, b) => (a.date || "").localeCompare(b.date || "")); }
+function viewReports() {
+  const a = totals(), rows = getReportEntries(), rInc = sum(rows.filter(e => e.type === "Income"), e => e.amount), rExp = sum(rows.filter(e => e.type === "Expense"), e => e.amount);
+  return head("માસિક / વાર્ષિક રિપોર્ટ", "આવક, ખર્ચ અને નફાનો હિસાબ", `<button class="secondary sm" onclick="exportReportCSV()">Excel</button><button class="secondary sm" onclick="shareReportWA()">WhatsApp</button><button class="secondary sm" onclick="window.print()">Print</button>`) +
+  `<div class="reportgrid" style="margin-bottom:12px"><div class="reportitem"><small class="sub">કુલ આવક</small><h2 class="good">${fmt2(a.inc)}</h2></div><div class="reportitem"><small class="sub">કુલ ખર્ચ</small><h2 class="bad">${fmt2(a.exp)}</h2></div><div class="reportitem"><small class="sub">ચોખ્ખો તફાવત</small><h2 class="${a.profit >= 0 ? "good" : "bad"}">${fmt2(a.profit)}</h2></div></div>
+  <section class="panel"><div class="toolbar no-print"><div class="field"><label>પ્રકાર</label><select onchange="fReport.mode=this.value;render()"><option value="month" ${fReport.mode === "month" ? "selected" : ""}>માસિક</option><option value="year" ${fReport.mode === "year" ? "selected" : ""}>વાર્ષિક</option></select></div>${fReport.mode === "month" ? `<div class="field"><label>મહિનો</label><input type="month" value="${esc(fReport.month)}" onchange="fReport.month=this.value;render()"></div>` : `<div class="field"><label>વર્ષ</label><input type="number" value="${esc(fReport.year)}" onchange="fReport.year=this.value;render()"></div>`}</div><h3>${fReport.mode === "month" ? esc(fReport.month) : esc(fReport.year)} — આવક: <span class="good">${fmt2(rInc)}</span> | ખર્ચ: <span class="bad">${fmt2(rExp)}</span> | ચોખ્ખું: <b>${fmt2(rInc - rExp)}</b></h3>${renderEntryTable(rows, false)}</section>`;
+}
+
+function viewDocuments() {
+  return head("લેટરપેડ અને દસ્તાવેજ", "ક્વોટેશન અને કંપની લેટર", `<button class="sm" onclick="openLetterPad()">＋ નવો દસ્તાવેજ</button>`) +
+  `<section class="panel">${db.documents.length ? `<div class="tablewrap"><table><thead><tr><th>તારીખ</th><th>શીર્ષક</th><th>ગ્રાહક</th><th class="no-print">ક્રિયા</th></tr></thead><tbody>${[...db.documents].reverse().map(d => `<tr><td>${esc(d.date)}</td><td><b>${esc(d.title)}</b></td><td>${esc(d.to || "—")}</td><td class="no-print"><button class="secondary sm" onclick="printDoc('${d.id}')">Print</button> <button class="danger sm" onclick="deleteDoc('${d.id}')">ડિલીટ</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">કોઈ દસ્તાવેજ નથી.</div>`}</section>`;
+}
+function openLetterPad() { modal("નવો દસ્તાવેજ", `<form id="docForm" class="formgrid"><div class="field"><label>શીર્ષક</label><input name="title" value="ક્વોટેશન" required></div><div class="field"><label>તારીખ</label><input name="date" type="date" value="${getWorkDate()}"></div><div class="field"><label>ગ્રાહક</label><input name="to"></div><div class="field"><label>વિષય</label><input name="subject"></div><div class="field full"><label>વિગત</label><textarea name="body" rows="5"></textarea></div><div class="field full"><button type="submit">સેવ કરો</button></div></form>`); document.getElementById("docForm").onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); db.documents.push({ id: genId(), title: f.get("title"), date: f.get("date"), to: f.get("to"), subject: f.get("subject"), body: f.get("body") }); save(); closeModal(); render(); }; }
+function printDoc(did) { const d = db.documents.find(x => x.id === did); if (!d) return; const w = window.open("", "_blank"); w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(d.title)}</title><style>body{font-family:sans-serif;padding:30px;line-height:1.6}</style></head><body><h1>${esc(db.profile.name)}</h1><div>${esc(db.profile.address)} | ${esc(db.profile.mobile)}</div><hr><h2>${esc(d.title)}</h2><p><b>Date:</b> ${esc(d.date)}<br><b>To:</b> ${esc(d.to)}<br><b>Subject:</b> ${esc(d.subject)}</p><p>${esc(d.body).replace(/\n/g, "<br>")}</p><br><p>For <b>${esc(db.profile.name)}</b><br><br>${esc(db.profile.owner)}</p></body></html>`); w.document.close(); w.print(); }
+function deleteDoc(did) { if (!confirm("દસ્તાવેજ ડિલીટ કરવો છે?")) return; db.documents = db.documents.filter(d => d.id !== did); save(); render(); }
+
+function viewMasters() {
+  return head("નામ / સાઇટ માસ્ટર", "ખાતાં અને સાઇટ ઉમેરો") +
+  `<div class="grid2"><section class="panel"><h3>નવું ખાતું</h3><form id="mPartyForm" class="formgrid"><div class="field"><label>પ્રકાર</label><select name="category">${db.categories.map(c => `<option>${esc(c)}</option>`).join("")}</select></div><div class="field"><label>નામ *</label><input name="name" required></div><div class="field"><label>મોબાઇલ</label><input name="mobile"></div><div class="field"><label>સરનામું</label><input name="address"></div><div class="field full"><button type="submit">ખાતું ઉમેરો</button></div></form></section>
+  <section class="panel"><h3>નવી સાઇટ</h3><form id="mSiteForm" class="formgrid"><div class="field"><label>સાઇટનું નામ *</label><input name="name" required></div><div class="field"><label>ગ્રાહક</label><input name="client"></div><div class="field"><label>કોન્ટ્રાક્ટ (₹)</label><input name="amount" type="number" step="0.01"></div><div class="field"><label>સરનામું</label><input name="address"></div><div class="field full"><button type="submit">સાઇટ ઉમેરો</button></div></form></section></div>`;
+}
+function bindMastersForms() {
+  const pf = document.getElementById("mPartyForm"), sf = document.getElementById("mSiteForm");
+  if (pf) pf.onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), name = (f.get("name") || "").trim(); if (!name) return; db.parties.push({ id: genId(), category: f.get("category"), name, mobile: (f.get("mobile") || "").trim(), address: (f.get("address") || "").trim() }); save(); render(); toast("ખાતું ઉમેરાયું"); };
+  if (sf) sf.onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), name = (f.get("name") || "").trim(); if (!name) return; db.sites.push({ id: genId(), name, client: (f.get("client") || "").trim(), amount: num(f.get("amount")), date: getWorkDate(), address: (f.get("address") || "").trim() }); save(); render(); toast("સાઇટ ઉમેરાઈ"); };
+}
+
+function viewSettings() {
+  return head("સેટિંગ્સ, લોગો અને બેકઅપ", "કંપની પ્રોફાઇલ, લોગો અપલોડ અને જૂનો ડેટા મર્જ") + `
+  <div class="grid2">
+    <section class="panel">
+      <h3 style="margin:0 0 10px">કંપની વિગત અને શરૂઆતનું બેલેન્સ</h3>
+      <form id="profileForm" class="formgrid">
+        <div class="field"><label>કંપનીનું નામ</label><input name="name" value="${esc(db.profile.name)}"></div>
+        <div class="field"><label>માલિકનું નામ</label><input name="owner" value="${esc(db.profile.owner)}"></div>
+        <div class="field"><label>મોબાઇલ નંબર</label><input name="mobile" value="${esc(db.profile.mobile)}"></div>
+        <div class="field"><label>શહેર / સરનામું</label><input name="address" value="${esc(db.profile.address)}"></div>
+        <div class="field"><label>રોકડ શરૂઆતનું બેલેન્સ (₹)</label><input name="cash" type="number" step="0.01" value="${num(db.profile.cash)}"></div>
+        <div class="field"><label>બેંક શરૂઆતનું બેલેન્સ (₹)</label><input name="bank" type="number" step="0.01" value="${num(db.profile.bank)}"></div>
+        <div class="field full actions">
+          <button type="submit">✓ વિગત સેવ કરો</button>
+          <button type="button" class="secondary" onclick="document.getElementById('logoUpload').click()">🖼️ કસ્ટમ લોગો અપલોડ</button>
+          ${db.profile.logo ? `<button type="button" class="danger sm" onclick="db.profile.logo='';save();render()">લોગો રીસેટ</button>` : ""}
+        </div>
+      </form>
+    </section>
+    <section class="panel">
+      <h3 style="margin:0 0 10px">બેકઅપ અને જૂનો ડેટા મર્જ</h3>
+      <div class="actions">
+        <button onclick="backup()">💾 JSON બેકઅપ લો</button>
+        <button class="secondary" onclick="document.getElementById('importFile').click()">📂 JSON બેકઅપ ખોલો</button>
+        <button class="secondary" onclick="exportAllCSV()">📊 બધો Excel</button>
+      </div>
+      <div class="importbox" style="margin-top:12px">
+        <b>આ બ્રાઉઝરમાંથી જૂનો ડેટા લાવો (v1 / v43 / v44 / v45 / v46)</b>
+        <p class="sub">જૂનો ડેટા મૂળ ફાઇલને નુકસાન કર્યા વગર સુરક્ષિત રીતે જોડાઈ જશે.</p>
+        <button class="secondary sm" onclick="importAllLocalLegacy()">જૂનો ડેટા ચેક કરો અને જોડો</button>
+      </div>
+    </section>
+  </div>`;
+}
+function bindSettingsForm() {
+  const form = document.getElementById("profileForm"); if (!form) return;
+  form.onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    db.profile = { ...db.profile, name: (f.get("name") || "Brahmvir Construction").trim(), owner: (f.get("owner") || "").trim(), mobile: (f.get("mobile") || "").trim(), address: (f.get("address") || "").trim(), cash: num(f.get("cash")), bank: num(f.get("bank")) };
+    save(); render(); toast("વિગત અને બેલેન્સ સેવ થઈ ગયું!");
+  };
+}
+
+document.getElementById("logoUpload").addEventListener("change", ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { db.profile.logo = r.result; save(); render(); toast("કંપની લોગો અપડેટ થઈ ગયો!"); };
+  r.readAsDataURL(f); ev.target.value = "";
+});
+
+/* ==================== EXPORTS, BACKUP & KEYBOARD ==================== */
+function csvEscape(v) { return '"' + String(v ?? "").replace(/"/g, '""') + '"'; }
+function exportCSV(filename, headers, rows) {
+  let c = "\ufeff" + headers.map(csvEscape).join(",") + "\r\n";
+  rows.forEach(r => { c += r.map(csvEscape).join(",") + "\r\n"; });
+  downloadBlob(new Blob([c], { type: "text/csv;charset=utf-8;" }), filename + "_" + today() + ".csv");
+}
+function downloadBlob(blob, name) { const a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1500); }
+function entriesToRows(arr) { return arr.map(e => [e.date, e.site || "-", e.category || "-", e.party, e.details || "-", e.mode, e.type === "Expense" ? e.amount : "", e.type === "Income" ? e.amount : ""]); }
+function exportAllCSV() { exportCSV("Brahmvir_All_Hisab", ["Date", "Site", "Category", "Party", "Details", "Mode", "Udhar", "Jama"], entriesToRows(db.entries)); }
+function exportEntriesCSV() { exportCSV("Brahmvir_Rojmel", ["Date", "Site", "Category", "Party", "Details", "Mode", "Udhar", "Jama"], entriesToRows(getFilteredEntries())); }
+function exportLedgerCSV() { if (!fLedger.party) return; exportCSV("Brahmvir_Ledger", ["Date", "Site", "Details", "Mode", "Jama", "Udhar", "Balance"], getLedgerRows().map(r => [r.date, r.site || "-", r.details || "-", r.mode, r.type === "Income" ? r.amount : "", r.type === "Expense" ? r.amount : "", r.balance])); }
+function exportSiteCSV() { if (!fSiteReport) return; exportCSV("Brahmvir_Site", ["Date", "Site", "Category", "Party", "Details", "Mode", "Udhar", "Jama"], entriesToRows(db.entries.filter(e => e.site === fSiteReport))); }
+function exportReportCSV() { exportCSV("Brahmvir_Report", ["Date", "Site", "Category", "Party", "Details", "Mode", "Udhar", "Jama"], entriesToRows(getReportEntries())); }
+
+function shareWhatsApp(text) { window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener"); }
+function makeSummaryText(title, arr) { const inc = sum(arr.filter(e => e.type === "Income"), e => e.amount), exp = sum(arr.filter(e => e.type === "Expense"), e => e.amount); return `${db.profile.name}\n${title}\nજમા: ${fmt2(inc)}\nઉધાર: ${fmt2(exp)}\nસિલક: ${fmt2(inc - exp)}\n\n` + arr.slice(0, 25).map(e => `${e.date} | ${e.party} | ${e.type === "Income" ? "જમા" : "ઉધાર"} ${fmt2(e.amount)}`).join("\n"); }
+function shareEntriesWA() { shareWhatsApp(makeSummaryText("રોજમેળ", getFilteredEntries())); }
+function shareLedgerWA() { if (fLedger.party) shareWhatsApp(makeSummaryText("ખાતાવહી: " + fLedger.party, getLedgerRows())); }
+function shareSiteWA() { if (fSiteReport) shareWhatsApp(makeSummaryText("સાઇટ: " + fSiteReport, db.entries.filter(e => e.site === fSiteReport))); }
+function shareReportWA() { shareWhatsApp(makeSummaryText("રિપોર્ટ", getReportEntries())); }
+
+function backup() { downloadBlob(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }), "Brahmvir_v46_6_Backup_" + today() + ".json"); toast("બેકઅપ ડાઉનલોડ થયો!"); }
+function importAllLocalLegacy() {
+  let found = 0;
+  LEGACY_KEYS.forEach(k => { const raw = localStorage.getItem(k); if (raw) { try { mergeData(convertIncomingData(JSON.parse(raw))); found++; } catch (_) {} } });
+  if (!found) { toast("આ બ્રાઉઝરમાં જૂનો ડેટા મળ્યો નથી."); return; }
+  save(); render(); toast("જૂનો ડેટા સુરક્ષિત રીતે જોડાઈ ગયો!");
+}
+document.getElementById("importFile").addEventListener("change", ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const inc = convertIncomingData(JSON.parse(r.result));
+      if (db.entries.length || db.sites.length || db.workers.length) {
+        if (confirm("હાલના ડેટા સાથે જોડવા (Merge) OK દબાવો, અથવા બધો ડેટા બદલવા Cancel દબાવો.")) mergeData(inc);
+        else db = inc;
+      } else db = inc;
+      save(); render(); toast("બેકઅપ Import થયો!");
+    } catch (_) { toast("માન્ય JSON ફાઇલ નથી"); }
+    ev.target.value = "";
+  };
+  r.readAsText(f);
+});
+
+function setTheme(x) { theme = x; document.body.dataset.theme = x; localStorage.setItem(KEY + "_theme", x); }
+function cycleTheme() { const a = ["mint", "sage", "emerald", "navy", "ivory", "dark"]; setTheme(a[(a.indexOf(theme) + 1) % a.length]); toast("Theme: " + theme); }
+function toggleLang() { lang = lang === "gu" ? "en" : "gu"; localStorage.setItem(KEY + "_lang", lang); render(); toast(lang === "gu" ? "ગુજરાતી ભાષા" : "English"); }
+function openQuick() {
+  modal(t("Quick Entry", "ઝડપી એન્ટ્રી"), `<div class="actions">
+    <button class="green-pill" onclick="closeModal();openEntryModal('Income')">↙ જમા / આવક</button>
+    <button class="teal-pill" onclick="closeModal();openEntryModal('Expense')">↗ ઉધાર / ખર્ચ</button>
+    <button class="secondary" onclick="closeModal();openAttendance()">👷 મજૂર હાજરી</button>
+    <button class="secondary" onclick="closeModal();openSalaryModal()">🧾 પગાર સ્લિપ</button>
+    <button class="secondary" onclick="closeModal();openPurchase()">🧱 માલ ખરીદી</button>
+    <button class="secondary" onclick="closeModal();openBill()">📄 ગ્રાહક બિલ</button>
+    <button class="secondary" onclick="closeModal();openLoanModal()">💳 લોન / ઉછીના</button>
+  </div>`);
+}
+function modal(title, body) { document.getElementById("modalTitle").textContent = title; document.getElementById("modalBody").innerHTML = body; document.getElementById("modalBack").style.display = "flex"; }
+function closeModal() { document.getElementById("modalBack").style.display = "none"; }
+
+function enableEnterNav(formId) {
+  const form = document.getElementById(formId); if (!form) return;
+  const inputs = [...form.querySelectorAll("input,select,textarea")];
+  inputs.forEach((el, idx) => {
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" && el.tagName !== "TEXTAREA") { e.preventDefault(); if (idx + 1 < inputs.length) inputs[idx + 1].focus(); else form.requestSubmit(); }
+      else if (e.key === "Backspace" && el.value === "" && idx > 0 && el.tagName === "INPUT") inputs[idx - 1].focus();
+    });
+  });
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    const mb = document.getElementById("modalBack");
+    if (mb && mb.style.display === "flex") closeModal();
+    else if (page !== "home") go("home");
+  }
+});
+
+load();
+theme = localStorage.getItem(KEY + "_theme") || "mint";
+lang = localStorage.getItem(KEY + "_lang") || "gu";
+setTheme(theme);
+refreshDatalist();
+render();
+</script>
+</body>
+</html>
