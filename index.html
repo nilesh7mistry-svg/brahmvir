@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2d5f58">
-<title>Brahmvir Construction – Hisab v46.6</title>
+<title>Brahmvir Construction – Hisab v46.7</title>
 <style>
 :root{
   --bg:#eaf3f0;--panel:#ffffff;--ink:#162d2a;--muted:#5c7470;--line:#cfe0da;
@@ -279,6 +279,35 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   .att-sheet-row .att-mini-in,.att-sheet-row .att-save-one{width:100%}
 }
 
+
+/* v46.7 ENHANCED COMPLETED ATTENDANCE BOX (BIG & BOLD) */
+.att-done-panel{border:2.5px solid #15803d !important;background:#f0fdf4 !important}
+.att-done-banner{
+  background:#14532d;color:#ffffff;padding:12px 14px;border-radius:11px;
+  font-size:15.5px;font-weight:700;margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.att-done-row{
+  display:grid;grid-template-columns:1.35fr auto 84px 96px auto;gap:10px;align-items:center;
+  padding:12px 12px;border-bottom:1.5px solid #bbf7d0;background:#ffffff;
+}
+.att-done-row b{font-size:15.5px;color:#0f291e;font-weight:700}
+.badge-p{background:#15803d;color:#ffffff;font-weight:700;padding:6px 13px;border-radius:10px;font-size:14px;letter-spacing:.2px;display:inline-block}
+.badge-h{background:#b45309;color:#ffffff;font-weight:700;padding:6px 13px;border-radius:10px;font-size:14px;letter-spacing:.2px;display:inline-block}
+.badge-a{background:#b91c1c;color:#ffffff;font-weight:700;padding:6px 13px;border-radius:10px;font-size:14px;letter-spacing:.2px;display:inline-block}
+.date-nav-btn{
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;
+}
+.audit-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;
+  color:#7f1d1d;margin-bottom:8px;font-size:13px;
+}
+.app-footer{
+  text-align:center;color:var(--muted);font-size:11.5px;padding:18px 12px 8px;
+}
+
 @media print{
   .v43-header .header-actions,.bottom-dock-wrap,.fab,.actions,.toolbar,.no-print,.toast{display:none!important}
   body{background:#fff;padding-bottom:0}
@@ -304,7 +333,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
         <span class="owner-pill">👤 <span id="hdrOwner">Nilesh Mistry</span></span>
       </div>
       <div class="meta-pills">
-        <span class="ver-pill">Update v46.6 • <span id="hdrVerDate">22-12-2026</span></span>
+        <span class="ver-pill">Update v46.7 • <span id="hdrVerDate">22-12-2026 • 11:08 AM</span></span>
       </div>
       <div class="contact-line">
         <span>📞 <span id="hdrPhone">9427646437</span></span>
@@ -312,11 +341,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
         <span>📍 <span id="hdrAddress">Palanpur, Gujarat</span></span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px">
+        <button type="button" class="date-nav-btn no-print" onclick="shiftWorkDate(-1)" title="ગઈકાલ">◀</button>
         <label class="date-pill" style="margin-top:0;cursor:pointer;position:relative" title="તારીખ બદલો (આખા સોફ્ટવેરમાં લાગુ પડશે)">
           <span class="date-badge"><span id="hdrMon">DEC</span><b id="hdrDay">22</b></span>
           <span id="hdrFullDate">Tuesday, 22 December 2026</span> ▾
           <input type="date" id="globalDateInput" onchange="setWorkDate(this.value)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%">
         </label>
+        <button type="button" class="date-nav-btn no-print" onclick="shiftWorkDate(1)" title="આવતીકાલ">▶</button>
         <button type="button" id="btnResetToday" class="secondary sm hide" onclick="setWorkDate(today())" style="border-radius:999px;padding:4px 10px;font-size:11.5px">↺ આજની તારીખ</button>
       </div>
     </div>
@@ -348,12 +379,14 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     <button class="teal-pill main-btn" onclick="openEntryModal('Expense')">↗ <span id="lblUdhar">ઉધાર</span></button>
     <button class="icon-pill" onclick="toggleLang()" id="langPill">અ ગુજ</button>
     <button class="icon-pill" onclick="cycleTheme()" title="Theme">🎨</button>
+    <button class="icon-pill" onclick="openAuditModal()" title="ભૂલ તપાસ (Error Check)">🛡️ ભૂલ</button>
     <button class="icon-pill" onclick="go('accounts');setTimeout(()=>{let s=document.getElementById('rojmelSearch');if(s)s.focus()},80)" title="Search">🔍</button>
   </div>
 </header>
 
 <!-- DYNAMIC CONTENT -->
 <main class="container" id="view"></main>
+<footer class="app-footer no-print">Brahmvir Construction • Update v46.7 (22-12-2026 • 11:08 AM)</footer>
 
 <!-- FLOATING + BUTTON -->
 <button class="fab no-print" onclick="openQuick()" title="Quick Entry">＋</button>
@@ -380,8 +413,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 
 <script>
 "use strict";
-const KEY = "brahmvir_v46_6_data";
+const KEY = "brahmvir_v46_7_data";
 const LEGACY_KEYS = [
+  "brahmvir_v46_6_data",
   "brahmvir_v46_5_data",
   "brahmvir_v46_4_data",
   "brahmvir_v46_3_data",
@@ -539,6 +573,86 @@ function normalizeAllSiteIds(targetDb) {
   (targetDb.purchases || []).forEach(p => { if (p.site) p.site = fix(p.site); });
   (targetDb.stockIssues || []).forEach(i => { if (i.site) i.site = fix(i.site); });
   (targetDb.clientBills || []).forEach(b => { if (b.site) b.site = fix(b.site); });
+}
+
+
+function shiftWorkDate(delta) {
+  const parts = getWorkDate().split("-").map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2] + delta);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  setWorkDate(`${y}-${m}-${day}`);
+}
+
+function runErrorAudit() {
+  const issues = [];
+  const a = totals();
+  if (a.cash < 0) {
+    issues.push({
+      msg: `રોકડ સિલક માઇનસ (${fmt2(a.cash)}) છે. શરૂઆતની રોકડ અથવા રોજમેળ તપાસો.`,
+      btn: "સેટિંગ્સ ખોલો",
+      action: "closeModal();go('settings')"
+    });
+  }
+  if (a.bank < 0) {
+    issues.push({
+      msg: `બેંક/UPI સિલક માઇનસ (${fmt2(a.bank)}) છે. શરૂઆતની બેંક સિલક અથવા રોજમેળ તપાસો.`,
+      btn: "સેટિંગ્સ ખોલો",
+      action: "closeModal();go('settings')"
+    });
+  }
+  db.entries.forEach(e => {
+    if (!e.party || !e.party.trim() || num(e.amount) <= 0) {
+      issues.push({
+        msg: `રોજમેળ એન્ટ્રી (${esc(e.date)}) માં નામ અથવા રકમ ખોટી/ખાલી છે.`,
+        btn: "સીધો સુધારો",
+        action: `closeModal();startInlineEdit('${e.id}')`
+      });
+    }
+  });
+  const attSeen = new Map();
+  db.attendance.forEach(at => {
+    const k = `${at.workerId}_${at.date}`;
+    if (attSeen.has(k)) {
+      issues.push({
+        msg: `ડબલ હાજરી: ${esc(at.workerName)} ની તારીખ ${esc(at.date)} પર એકથી વધુ હાજરી છે.`,
+        btn: "હાજરી સુધારો",
+        action: `closeModal();setWorkDate('${esc(at.date)}');go('labour')`
+      });
+    } else {
+      attSeen.set(k, true);
+    }
+  });
+  (db.loans || []).forEach(l => {
+    const s = getLoanSummary(l);
+    if (s.principalPaid > num(l.principal) + 0.01) {
+      issues.push({
+        msg: `લોન ખાતું (${esc(l.party)}): મૂળ રકમ (${fmt2(l.principal)}) કરતાં વધુ જમા (${fmt2(s.principalPaid)}) નોંધાયું છે.`,
+        btn: "લોન તપાસો",
+        action: `closeModal();go('loans');openLoanStatement('${l.id}')`
+      });
+    }
+  });
+  return issues;
+}
+
+function openAuditModal() {
+  const issues = runErrorAudit();
+  if (!issues.length) {
+    modal(t("Account Error Check", "🔍 હિસાબ ભૂલ તપાસ"), `<div class="slip-box" style="text-align:center;border-color:#86efac;background:#f0fdf4">
+      <h3 class="good" style="margin:0 0 6px">✅ કોઈ ભૂલ મળી નથી!</h3>
+      <p class="sub" style="margin:0">રોજમેળ, રોકડ/બેંક સિલક, મજૂર હાજરી અને લોન ખાતાં બધું બરાબર છે.</p>
+    </div>`);
+    return;
+  }
+  modal(t("Account Error Check", `🔍 હિસાબમાં ${issues.length} ભૂલ મળી`), `
+    <p class="sub" style="margin:0 0 10px">નીચેની કોઈપણ ભૂલની બાજુના બટન પર ક્લિક કરીને સીધો સુધારો કરી શકો છો:</p>
+    ${issues.map(it => `<div class="audit-item">
+      <span>⚠️ ${it.msg}</span>
+      <button class="amber sm" onclick="${it.action}">${it.btn}</button>
+    </div>`).join("")}
+  `);
 }
 
 function setWorkDate(val) {
@@ -731,7 +845,7 @@ function updateTopHeader() {
   document.getElementById("hdrPhone").textContent = p.mobile || "9427646437";
   document.getElementById("hdrAddress").textContent = p.address || "Palanpur, Gujarat";
   document.getElementById("topLogoBox").innerHTML = getLogoHtml();
-  document.title = (p.name || "Brahmvir Construction") + " – Hisab v46.6";
+  document.title = (p.name || "Brahmvir Construction") + " – Hisab v46.7";
 
   const wd = getWorkDate();
   const parts = wd.split("-").map(Number);
@@ -741,7 +855,7 @@ function updateTopHeader() {
   document.getElementById("hdrDay").textContent = String(dObj.getDate()).padStart(2, "0");
   document.getElementById("hdrFullDate").textContent = dObj.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const now = new Date();
-  document.getElementById("hdrVerDate").textContent = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+  document.getElementById("hdrVerDate").textContent = "22-12-2026 • 11:08 AM";
   const gIn = document.getElementById("globalDateInput");
   if (gIn) gIn.value = wd;
   const rBtn = document.getElementById("btnResetToday");
@@ -863,10 +977,11 @@ function openErpMenu() {
     ["documents", "📄", t("Letter Pad", "લેટરપેડ")],
     ["masters", "🗂", t("Party / Site Master", "નામ / સાઇટ માસ્ટર")],
     ["settings", "⚙️", t("Settings & Backup", "સેટિંગ્સ અને બેકઅપ")],
+    ["audit", "🛡️", t("Error Check", "ભૂલ તપાસ")],
     ["backup", "💾", t("Today's Backup", "આજનો બેકઅપ")]
   ];
   modal(t("Digital ERP Menu", "ડિજિટલ ERP મેનુ"), `<div class="erp-grid">${tiles.map(([k, ic, lbl]) =>
-    `<button class="erp-tile" onclick="closeModal();${k === "backup" ? "backup()" : "go('" + k + "')"}"><span>${ic}</span>${lbl}</button>`
+    `<button class="erp-tile" onclick="closeModal();${k === "backup" ? "backup()" : (k === "audit" ? "openAuditModal()" : "go('" + k + "')")}"><span>${ic}</span>${lbl}</button>`
   ).join("")}</div>`);
 }
 
@@ -1217,7 +1332,7 @@ function renderAttSheetRows() {
   } else {
     doneWrap.innerHTML = doneForDate.map(a => {
       const cls = a.days === 1 ? "badge-p" : (a.days === 0.5 ? "badge-h" : "badge-a");
-      const lbl = a.days === 1 ? "P (હાજર)" : (a.days === 0.5 ? "H (અડધો)" : "A (રજા)");
+      const lbl = a.days === 1 ? "✔ હાજર (P)" : (a.days === 0.5 ? "◐ અડધો (H)" : "✖ રજા (A)");
       return `<div class="att-done-row">
         <div>
           <b>${esc(a.workerName)}</b>
@@ -1273,12 +1388,13 @@ function viewLabour() {
     </div>
   </section>
 
-  <!-- BOX 2: COMPLETED ATTENDANCE FOR SELECTED DATE -->
-  <section class="panel no-print">
-    <div class="pagehead" style="margin-bottom:10px">
-      <h2 style="font-size:16px">✅ ${t("Completed Attendance", "આજની પૂરાયેલી હાજરી")} (${esc(attSheet.date)} • <span id="attDoneCount">0</span>)</h2>
+  <!-- BOX 2: COMPLETED ATTENDANCE FOR SELECTED DATE (v46.7 BIG & DARK) -->
+  <section class="panel att-done-panel no-print">
+    <div class="att-done-banner">
+      <span>✅ ${t("Completed Attendance", "ભરાઈ ગયેલી હાજરી")} — 📅 ${esc(attSheet.date)}</span>
+      <span>${t("Total", "કુલ")}: <span id="attDoneCount">0</span></span>
     </div>
-    <div style="border:1px solid var(--line);border-radius:11px;overflow:hidden">
+    <div style="border:1.5px solid #86efac;border-radius:11px;overflow:hidden">
       <div id="attDoneRows"></div>
     </div>
   </section>
@@ -1823,7 +1939,7 @@ function shareLedgerWA() { if (fLedger.party) shareWhatsApp(makeSummaryText("ખ
 function shareSiteWA() { if (fSiteReport) shareWhatsApp(makeSummaryText("સાઇટ: " + fSiteReport, db.entries.filter(e => e.site === fSiteReport))); }
 function shareReportWA() { shareWhatsApp(makeSummaryText("રિપોર્ટ", getReportEntries())); }
 
-function backup() { downloadBlob(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }), "Brahmvir_v46_6_Backup_" + today() + ".json"); toast("બેકઅપ ડાઉનલોડ થયો!"); }
+function backup() { downloadBlob(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }), "Brahmvir_v46_7_Backup_" + today() + ".json"); toast("બેકઅપ ડાઉનલોડ થયો!"); }
 function importAllLocalLegacy() {
   let found = 0;
   LEGACY_KEYS.forEach(k => { const raw = localStorage.getItem(k); if (raw) { try { mergeData(convertIncomingData(JSON.parse(raw))); found++; } catch (_) {} } });
